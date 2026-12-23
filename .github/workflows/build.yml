@@ -13,20 +13,9 @@ concurrency:
   cancel-in-progress: true
 
 # Standard runners are free for public repositories only. In a private
-# repository these jobs are skipped, so they can never use paid Mac minutes.
-# Keep them on standard runners: larger ones are billed even when public.
+# repository this job is skipped, so it can never use paid Mac minutes.
+# Keep it on a standard runner: larger ones are billed even when public.
 jobs:
-  rules:
-    if: ${{ github.event.repository.private == false }}
-    runs-on: macos-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Test the rules engines
-        run: swift test -c release --package-path Packages/GameCore
-
   app:
     if: ${{ github.event.repository.private == false }}
     runs-on: macos-latest
@@ -40,6 +29,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+
+      - name: Test the rules engines
+        run: swift test -c release --package-path Packages/GameCore
 
       - name: Build the app and its UI tests
         run: |
