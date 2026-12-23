@@ -19,7 +19,7 @@ jobs:
   app:
     if: ${{ github.event.repository.private == false }}
     runs-on: macos-26-intel
-    timeout-minutes: 40
+    timeout-minutes: 60
     permissions:
       # Needed only to publish logs and screenshots to the ci-results branch.
       contents: write
@@ -55,13 +55,20 @@ jobs:
           print(device['name'], newest, file=sys.stderr)
           print(device['udid'])" "$1"
           }
-          PHONE=$(pick iPhone)
-          PAD=$(pick iPad)
           set -o pipefail
-          TEST_RUNNER_SCREENSHOT_DIR="$RESULTS" xcodebuild test-without-building \
-            -project ChessCheckers.xcodeproj -scheme ChessCheckers -derivedDataPath build \
-            -destination "id=$PHONE" -destination "id=$PAD" \
-            2>&1 | tee test.log | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST"
+          status=0
+          # One simulator at a time: these machines are too slow to start two at once.
+          for kind in iPhone iPad; do
+            device=$(pick "$kind")
+            xcrun simctl boot "$device"
+            xcrun simctl bootstatus "$device"
+            TEST_RUNNER_SCREENSHOT_DIR="$RESULTS" xcodebuild test-without-building \
+              -project ChessCheckers.xcodeproj -scheme ChessCheckers -derivedDataPath build \
+              -destination "id=$device" -collect-test-diagnostics never \
+              2>&1 | tee -a test.log | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST" || status=1
+            xcrun simctl shutdown "$device"
+          done
+          exit $status
 
       - name: Publish logs and screenshots
         if: ${{ !cancelled() }}
@@ -73,8 +80,8 @@ jobs:
           {
             echo "commit: $GITHUB_SHA"
             echo "result: ${{ job.status }}"
-            grep -hE 'error:|warning:|BUILD|Test Case.*(passed|failed)|\*\* TEST' ../build.log ../test.log 2>/dev/null | sort -u
-            tail -60 ../test.log 2>/dev/null
+            grep -hE 'error:|\.swift.*warning:|BUILD|encountered an error|Test Case.*(passed|failed)|\*\* TEST' ../build.log ../test.log 2>/dev/null | sort -u
+            tail -30 ../test.log 2>/dev/null
           } > summary.txt
           git init -q -b ci-results
           git add -A
