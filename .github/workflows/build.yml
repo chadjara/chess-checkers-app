@@ -18,7 +18,7 @@ concurrency:
 jobs:
   app:
     if: ${{ github.event.repository.private == false }}
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 40
     permissions:
       # Needed only to publish logs and screenshots to the ci-results branch.
@@ -40,7 +40,7 @@ jobs:
           xcodebuild build-for-testing \
             -project ChessCheckers.xcodeproj -scheme ChessCheckers \
             -destination 'generic/platform=iOS Simulator' \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath build ARCHS="$(uname -m)" CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee build.log | grep -E 'error:|warning:|BUILD' || { tail -40 build.log; exit 1; }
 
       - name: Test on an iPhone and an iPad
