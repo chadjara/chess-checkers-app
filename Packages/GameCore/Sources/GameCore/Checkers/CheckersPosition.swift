@@ -35,6 +35,24 @@ public struct CheckersPosition: GamePosition {
         return CheckersPiece(side: dark & bit != 0 ? .dark : .light, isKing: kings & bit != 0)
     }
 
+    public var layout: [BoardPoint: BoardPiece] {
+        var layout: [BoardPoint: BoardPiece] = [:]
+        forEachBit(in: dark | light) { index in
+            let square = CheckersSquare(index: index)
+            guard let piece = self[square] else { return }
+            layout[square.point] = BoardPiece(
+                shape: piece.isKing ? .crownedChecker : .checker, side: piece.side
+            )
+        }
+        return layout
+    }
+
+    public static func name(of point: BoardPoint) -> String? {
+        CheckersSquare(point)?.description
+    }
+
+    public func text(for move: CheckersMove) -> String { move.notation }
+
     static func kingRow(for side: Side) -> UInt32 {
         side == .dark ? 0xF000_0000 : 0x0000_000F
     }

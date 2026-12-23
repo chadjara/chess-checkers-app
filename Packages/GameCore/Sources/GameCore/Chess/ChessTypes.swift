@@ -40,6 +40,19 @@ public enum ChessPieceKind: String, CaseIterable, Sendable {
     public static let promotionChoices: [ChessPieceKind] = [.queen, .rook, .bishop, .knight]
 }
 
+extension ChessPieceKind {
+    public var shape: PieceShape {
+        switch self {
+        case .pawn: .pawn
+        case .knight: .knight
+        case .bishop: .bishop
+        case .rook: .rook
+        case .queen: .queen
+        case .king: .king
+        }
+    }
+}
+
 public struct ChessPiece: Hashable, Sendable {
     public let kind: ChessPieceKind
     public let side: Side
@@ -77,6 +90,8 @@ public struct ChessMove: GameMove {
         }
         self.init(from: from, to: to, promotion: promotion)
     }
+
+    public var points: [BoardPoint] { [from.point, to.point] }
 
     public var notation: String {
         "\(from)\(to)\(promotion?.rawValue ?? "")"

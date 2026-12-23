@@ -83,6 +83,9 @@ public struct CheckersMove: GameMove {
         }
     }
 
+    public var points: [BoardPoint] { path.map(\.point) }
+    public var jumped: [BoardPoint] { captured.map(\.point) }
+
     public var notation: String {
         path.map(\.description).joined(separator: isJump ? "x" : "-")
     }

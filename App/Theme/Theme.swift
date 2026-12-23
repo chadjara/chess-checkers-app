@@ -1,0 +1,94 @@
+import GameCore
+import SwiftUI
+
+/// Every color and piece drawing in the app. A new look is a new `Theme` value;
+/// no screen needs to change.
+struct Theme: Sendable {
+    struct Board: Sendable {
+        var lightSquare: Color
+        var darkSquare: Color
+        /// Marks the selected piece, its moves, and the last move.
+        var highlight: Color
+        /// Outlines marks so they stand out without relying on color.
+        var highlightEdge: Color
+        var check: Color
+    }
+
+    struct PieceStyle: Sendable {
+        var fill: Color
+        var outline: Color
+        var accent: Color
+    }
+
+    var background: Color
+    var panel: Color
+    var tint: Color
+    var accent: Color
+    var titleDesign: Font.Design
+    var board: Board
+    /// White in chess and Light in checkers.
+    var palePieces: PieceStyle
+    /// Black in chess and Dark in checkers.
+    var deepPieces: PieceStyle
+    var artwork: @Sendable (PieceShape) -> [ArtworkLayer]
+
+    func style(for piece: BoardPiece) -> PieceStyle {
+        let isPale: Bool = switch piece.shape {
+        case .checker, .crownedChecker: piece.side == .light
+        default: piece.side == .white
+        }
+        return isPale ? palePieces : deepPieces
+    }
+}
+
+extension Theme {
+    static let crownhead = Theme(
+        background: Color(light: 0xF6F3F8, dark: 0x17121F),
+        panel: Color(light: 0xFFFFFF, dark: 0x251D32),
+        tint: Color(light: 0x5A467F, dark: 0xCDBDEB),
+        accent: Color(light: 0x8A5D0F, dark: 0xE3B04B),
+        titleDesign: .serif,
+        board: Board(
+            lightSquare: Color(light: 0xE8E2EC, dark: 0xCFC6D8),
+            darkSquare: Color(light: 0x85779C, dark: 0x75678C),
+            highlight: Color(hex: 0xF0BC4E),
+            highlightEdge: Color(hex: 0x33264A),
+            check: Color(hex: 0xC2264B)
+        ),
+        palePieces: PieceStyle(
+            fill: Color(hex: 0xFBF7EE), outline: Color(hex: 0x33264A), accent: Color(hex: 0xC08A2B)
+        ),
+        deepPieces: PieceStyle(
+            fill: Color(hex: 0x33264A), outline: Color(hex: 0xEDE6F5), accent: Color(hex: 0xE3B04B)
+        ),
+        artwork: { PieceArtwork.layers(for: $0) }
+    )
+}
+
+extension EnvironmentValues {
+    @Entry var theme = Theme.crownhead
+}
+
+extension Color {
+    init(hex: UInt32) {
+        self.init(uiColor: UIColor(hex: hex))
+    }
+
+    /// A color that follows light and dark mode.
+    init(light: UInt32, dark: UInt32) {
+        self.init(uiColor: UIColor { traits in
+            UIColor(hex: traits.userInterfaceStyle == .dark ? dark : light)
+        })
+    }
+}
+
+extension UIColor {
+    fileprivate convenience init(hex: UInt32) {
+        self.init(
+            red: CGFloat(hex >> 16 & 0xFF) / 255,
+            green: CGFloat(hex >> 8 & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255,
+            alpha: 1
+        )
+    }
+}

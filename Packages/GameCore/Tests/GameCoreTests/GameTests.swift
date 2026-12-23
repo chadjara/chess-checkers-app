@@ -22,7 +22,7 @@ import Testing
         #expect(game.isOver)
         game.undo()
         #expect(!game.isOver)
-        #expect(game.moveTexts.contains("d8h4"))
+        #expect(game.legalTexts.contains("d8h4"))
     }
 
     @Test func resigningEndsTheGameAndCanBeUndone() throws {

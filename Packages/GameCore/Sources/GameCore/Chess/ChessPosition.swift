@@ -60,6 +60,16 @@ public struct ChessPosition: GamePosition {
         return nil
     }
 
+    public var layout: [BoardPoint: BoardPiece] {
+        var layout: [BoardPoint: BoardPiece] = [:]
+        forEachBit(in: occupied) { index in
+            let square = ChessSquare(index: index)
+            guard let piece = self[square] else { return }
+            layout[square.point] = BoardPiece(shape: piece.kind.shape, side: piece.side)
+        }
+        return layout
+    }
+
     /// Whether `side` attacks `square`, by any piece, pinned or not.
     public func isAttacked(_ square: ChessSquare, by side: Side) -> Bool {
         isAttacked(square.index, by: side)
@@ -83,6 +93,15 @@ public struct ChessPosition: GamePosition {
     }
 
     public var isCheck: Bool { isInCheck(sideToMove) }
+
+    public var checkedKing: BoardPoint? {
+        guard isCheck else { return nil }
+        return ChessSquare(index: (kings & pieces(of: sideToMove)).trailingZeroBitCount).point
+    }
+
+    public static func name(of point: BoardPoint) -> String? {
+        ChessSquare(file: point.file, rank: point.rank)?.description
+    }
 
     // MARK: Results
 

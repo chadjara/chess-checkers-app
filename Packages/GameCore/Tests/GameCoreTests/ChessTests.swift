@@ -46,7 +46,7 @@ private func square(_ name: String) -> ChessSquare { ChessSquare(name)! }
         ("4k3/8/8/8/8/8/8/R3K2R w - - 0 1", false, false),  // rights already lost
     ])
     func castlingConditions(fen: String, kingside: Bool, queenside: Bool) throws {
-        let moves = try ChessGame(fen).moveTexts
+        let moves = try ChessGame(fen).legalTexts
         #expect(moves.contains("e1g1") == kingside)
         #expect(moves.contains("e1c1") == queenside)
     }
@@ -62,7 +62,7 @@ private func square(_ name: String) -> ChessSquare { ChessSquare(name)! }
     @Test func enPassantRemovesThePassedPawn() throws {
         var game = ChessGame()
         try game.play("e2e4 a7a6 e4e5 d7d5")
-        #expect(game.moveTexts.contains("e5d6"))
+        #expect(game.legalTexts.contains("e5d6"))
         try game.play("e5d6")
         #expect(game.position[square("d5")] == nil)
         #expect(game.position[square("d6")] == ChessPiece(kind: .pawn, side: .white))
@@ -77,18 +77,18 @@ private func square(_ name: String) -> ChessSquare { ChessSquare(name)! }
     @Test func enPassantLastsOneMove() throws {
         var game = ChessGame()
         try game.play("e2e4 a7a6 e4e5 d7d5 h2h3 h7h6")
-        #expect(!game.moveTexts.contains("e5d6"))
+        #expect(!game.legalTexts.contains("e5d6"))
     }
 
     @Test func enPassantCannotExposeTheKing() throws {
         let game = try ChessGame("8/8/8/8/k2Pp2Q/8/8/3K4 b - d3 0 1")
-        #expect(!game.moveTexts.contains("e4d3"))
-        #expect(game.moveTexts.contains("e4e3"))
+        #expect(!game.legalTexts.contains("e4d3"))
+        #expect(game.legalTexts.contains("e4e3"))
     }
 
     @Test func promotionOffersFourPieces() throws {
         let fen = "1n5k/P7/8/8/8/8/8/K7 w - - 0 1"
-        let moves = try ChessGame(fen).moveTexts
+        let moves = try ChessGame(fen).legalTexts
         for target in ["a7a8", "a7b8"] {
             for piece in ["q", "r", "b", "n"] { #expect(moves.contains(target + piece)) }
             #expect(!moves.contains(target))
@@ -100,11 +100,11 @@ private func square(_ name: String) -> ChessSquare { ChessSquare(name)! }
     @Test func pinnedPiecesAndChecksLimitMoves() throws {
         // The knight on e2 is pinned to the king by the rook on e8.
         let pinned = try ChessGame("k3r3/8/8/8/8/8/4N3/4K3 w - - 0 1")
-        #expect(!pinned.moveTexts.contains { $0.hasPrefix("e2") })
+        #expect(!pinned.legalTexts.contains { $0.hasPrefix("e2") })
         // In double check only the king may move.
         let double = try ChessGame("k3r3/8/8/8/8/3n4/8/1Q2K3 w - - 0 1")
-        #expect(double.moveTexts.allSatisfy { $0.hasPrefix("e1") })
-        #expect(!double.moveTexts.isEmpty)
+        #expect(double.legalTexts.allSatisfy { $0.hasPrefix("e1") })
+        #expect(!double.legalTexts.isEmpty)
     }
 }
 

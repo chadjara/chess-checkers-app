@@ -121,3 +121,39 @@ extension ChessPosition {
         }
     }
 }
+
+/// Standard algebraic notation, the usual way to write moves down.
+extension ChessPosition {
+    public func text(for move: ChessMove) -> String {
+        guard let piece = self[move.from] else { return move.notation }
+        let next = applying(move)
+        var text: String
+        if piece.kind == .king, abs(move.to.file - move.from.file) == 2 {
+            text = move.to.file == 6 ? "O-O" : "O-O-O"
+        } else if piece.kind == .pawn {
+            let captures = move.from.file != move.to.file
+            text = captures ? "\(move.from.description.prefix(1))x\(move.to)" : "\(move.to)"
+            if let promotion = move.promotion {
+                text += "=" + promotion.rawValue.uppercased()
+            }
+        } else {
+            text = piece.kind.rawValue.uppercased() + origin(of: move, piece: piece)
+                + (self[move.to] == nil ? "" : "x") + "\(move.to)"
+        }
+        if next.isCheck { text += next.hasLegalMove ? "+" : "#" }
+        return text
+    }
+
+    /// The file, rank, or square needed to tell apart two matching pieces that
+    /// can both reach the target.
+    private func origin(of move: ChessMove, piece: ChessPiece) -> String {
+        let rivals = legalMoves().filter {
+            $0.to == move.to && $0.from != move.from && self[$0.from] == piece
+        }
+        if rivals.isEmpty { return "" }
+        let name = move.from.description
+        if !rivals.contains(where: { $0.from.file == move.from.file }) { return String(name.prefix(1)) }
+        if !rivals.contains(where: { $0.from.rank == move.from.rank }) { return String(name.suffix(1)) }
+        return name
+    }
+}

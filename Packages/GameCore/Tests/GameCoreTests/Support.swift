@@ -19,11 +19,15 @@ extension Game {
     }
 
     init(_ notation: String, playing line: String = "") throws {
-        self.init(start: try Position(notation: notation))
+        try self.init(start: Position(notation: notation), playing: line)
+    }
+
+    init(start: Position, playing line: String) throws {
+        self.init(start: start)
         try play(line)
     }
 
-    var moveTexts: Set<String> { Set(legalMoves.map(\.notation)) }
+    var legalTexts: Set<String> { Set(legalMoves.map(\.notation)) }
 }
 
 /// A small repeatable random number generator, so failures can be reproduced.

@@ -29,6 +29,23 @@ public struct BoardPoint: Hashable, Sendable {
     }
 }
 
+/// What a piece looks like, across both games.
+public enum PieceShape: String, CaseIterable, Sendable {
+    case pawn, knight, bishop, rook, queen, king
+    case checker, crownedChecker
+}
+
+/// A piece as the board draws it.
+public struct BoardPiece: Hashable, Sendable {
+    public let shape: PieceShape
+    public let side: Side
+
+    public init(shape: PieceShape, side: Side) {
+        self.shape = shape
+        self.side = side
+    }
+}
+
 /// How a game ended.
 public enum GameOutcome: Hashable, Sendable {
     public enum WinReason: String, Sendable {
@@ -53,6 +70,15 @@ public enum GameOutcome: Hashable, Sendable {
 public protocol GameMove: Hashable, Sendable {
     var notation: String { get }
     init?(notation: String)
+
+    /// Every square the piece visits, from its start to its final square.
+    var points: [BoardPoint] { get }
+    /// The squares jumped over, one for each step. Empty when nothing is jumped.
+    var jumped: [BoardPoint] { get }
+}
+
+extension GameMove {
+    public var jumped: [BoardPoint] { [] }
 }
 
 /// An immutable position that knows its own rules.
@@ -68,6 +94,18 @@ public protocol GamePosition: Hashable, Sendable {
 
     var sideToMove: Side { get }
 
+    /// What players call a square, or nil for one the game does not use.
+    static func name(of point: BoardPoint) -> String?
+
+    /// The king now in check, if the game has check.
+    var checkedKing: BoardPoint? { get }
+
+    /// Every piece on the board.
+    var layout: [BoardPoint: BoardPiece] { get }
+
+    /// A legal move as players write it, such as "Nf3" or "11-15".
+    func text(for move: Move) -> String
+
     /// Every legal move, ignoring draws that depend on the game's history.
     func legalMoves() -> [Move]
 
@@ -81,6 +119,10 @@ public protocol GamePosition: Hashable, Sendable {
     /// The result, if the game is over. `repetitions` is how many times this
     /// position has occurred so far, including now.
     func outcome(repetitions: Int) -> GameOutcome?
+}
+
+extension GamePosition {
+    public var checkedKing: BoardPoint? { nil }
 }
 
 /// Why a position's text form could not be read.

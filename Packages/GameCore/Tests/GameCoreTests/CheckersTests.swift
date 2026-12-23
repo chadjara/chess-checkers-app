@@ -43,12 +43,12 @@ private func square(_ number: Int) -> CheckersSquare { CheckersSquare(number)! }
 
 @Suite struct CheckersMoveTests {
     @Test func capturesAreMandatory() throws {
-        #expect(try CheckersGame("B:W15:B1,11").moveTexts == ["11x18"])
+        #expect(try CheckersGame("B:W15:B1,11").legalTexts == ["11x18"])
     }
 
     @Test func multiJumpsMustBeCompleted() throws {
         var game = try CheckersGame("B:W15,22,32:B11")
-        #expect(game.moveTexts == ["11x18x25"])
+        #expect(game.legalTexts == ["11x18x25"])
         #expect(throws: GameError.illegalMove("11x18")) { try game.play("11x18") }
         try game.play("11x18x25")
         #expect(game.position.notation == "W:W32:B25")
@@ -56,19 +56,19 @@ private func square(_ number: Int) -> CheckersSquare { CheckersSquare(number)! }
 
     @Test func playerMayChooseAnyJump() throws {
         // The shorter jump is allowed even though a double jump exists.
-        #expect(try CheckersGame("B:W15,16,22:B11").moveTexts == ["11x18x25", "11x20"])
+        #expect(try CheckersGame("B:W15,16,22:B11").legalTexts == ["11x18x25", "11x20"])
         // A jump that branches offers each route.
-        #expect(try CheckersGame("B:W15,22,23:B11").moveTexts == ["11x18x25", "11x18x27"])
+        #expect(try CheckersGame("B:W15,22,23:B11").legalTexts == ["11x18x25", "11x18x27"])
     }
 
     @Test func regularPiecesOnlyGoForward() throws {
-        #expect(try CheckersGame("B:W10:B15").moveTexts == ["15-18", "15-19"])
-        #expect(try CheckersGame("W:W15:B18").moveTexts == ["15-10", "15-11"])
+        #expect(try CheckersGame("B:W10:B15").legalTexts == ["15-18", "15-19"])
+        #expect(try CheckersGame("W:W15:B18").legalTexts == ["15-10", "15-11"])
     }
 
     @Test func kingsMoveAndJumpBothWays() throws {
-        #expect(try CheckersGame("B:W32:BK15").moveTexts == ["15-10", "15-11", "15-18", "15-19"])
-        #expect(try CheckersGame("B:W10:BK15").moveTexts == ["15x6"])
+        #expect(try CheckersGame("B:W32:BK15").legalTexts == ["15-10", "15-11", "15-18", "15-19"])
+        #expect(try CheckersGame("B:W10:BK15").legalTexts == ["15x6"])
     }
 
     @Test func movingToTheKingRowCrowns() throws {
@@ -80,17 +80,17 @@ private func square(_ number: Int) -> CheckersSquare { CheckersSquare(number)! }
 
     @Test func crowningEndsAJump() throws {
         var game = try CheckersGame("B:W26,27:B22")
-        #expect(game.moveTexts == ["22x31"])
+        #expect(game.legalTexts == ["22x31"])
         try game.play("22x31")
         #expect(game.position.sideToMove == .light)
         #expect(game.position[square(31)]?.isKing == true)
         // A piece that is already a king carries on.
-        #expect(try CheckersGame("B:W26,27:BK22").moveTexts == ["22x31x24"])
+        #expect(try CheckersGame("B:W26,27:BK22").legalTexts == ["22x31x24"])
     }
 
     @Test func aKingCanJumpInACircle() throws {
         var game = try CheckersGame("B:W18,19,26,27:BK15")
-        #expect(game.moveTexts == ["15x24x31x22x15", "15x22x31x24x15"])
+        #expect(game.legalTexts == ["15x24x31x22x15", "15x22x31x24x15"])
         try game.play("15x24x31x22x15")
         #expect(game.position.notation == "W:W:BK15")
         #expect(game.moves[0].captured.map(\.number) == [19, 27, 26, 18])

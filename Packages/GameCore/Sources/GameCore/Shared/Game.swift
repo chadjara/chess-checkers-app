@@ -31,6 +31,23 @@ public struct Game<Position: GamePosition>: Sendable {
         isOver ? [] : position.legalMoves()
     }
 
+    /// The moves so far, as players write them.
+    public var moveTexts: [String] {
+        zip(positions, moves).map { $0.text(for: $1) }
+    }
+
+    /// The pieces `side` has taken, in order.
+    public func captures(by side: Side) -> [BoardPiece] {
+        zip(positions, positions.dropFirst()).flatMap { before, after -> [BoardPiece] in
+            guard before.sideToMove == side else { return [] }
+            // Only a capture can change the pieces of the player who is not moving.
+            let remaining = after.layout
+            return before.layout
+                .filter { $0.value.side != side && remaining[$0.key] != $0.value }
+                .map(\.value)
+        }
+    }
+
     public mutating func play(_ move: Position.Move) throws {
         guard !isOver else { throw GameError.gameOver }
         guard position.legalMoves().contains(move) else {
