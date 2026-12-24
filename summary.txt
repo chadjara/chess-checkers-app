@@ -1,0 +1,44 @@
+commit: bded7c623ad5d25afcee749578227f48c7499c11
+result: success
+** TEST BUILD SUCCEEDED **
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[UITests.TwoPlayerTests testCheckersBranchingJumpAndCrowning]' passed (117.385 seconds).
+Test Case '-[UITests.TwoPlayerTests testCheckersBranchingJumpAndCrowning]' passed (133.806 seconds).
+Test Case '-[UITests.TwoPlayerTests testCheckersMustJump]' passed (51.516 seconds).
+Test Case '-[UITests.TwoPlayerTests testCheckersMustJump]' passed (68.637 seconds).
+Test Case '-[UITests.TwoPlayerTests testChessByTapAndDragThenResume]' passed (113.363 seconds).
+Test Case '-[UITests.TwoPlayerTests testChessByTapAndDragThenResume]' passed (147.424 seconds).
+Test Case '-[UITests.TwoPlayerTests testChessCheckmateAndPromotion]' passed (67.779 seconds).
+Test Case '-[UITests.TwoPlayerTests testChessCheckmateAndPromotion]' passed (74.987 seconds).
+Test Case '-[UITests.TwoPlayerTests testChessInDarkLandscapeWithTurningBoard]' passed (53.690 seconds).
+Test Case '-[UITests.TwoPlayerTests testChessInDarkLandscapeWithTurningBoard]' passed (70.982 seconds).
+    t =    48.14s         Checking existence of `"square-d5" Button`
+    t =    48.59s Tap "square-d5" Button
+    t =    48.59s     Wait for com.chadjara.crownhead to idle
+    t =    48.60s     Find the "square-d5" Button
+    t =    49.14s     Check for interrupting elements affecting "square-d5" Button
+    t =    49.53s         Wait for com.apple.springboard to idle
+    t =    49.67s     Synthesize event
+    t =    50.05s     Wait for com.chadjara.crownhead to idle
+    t =    51.18s Checking `Expect predicate `label == "d5, Black pawn"` for object "square-d5" Button`
+    t =    51.19s     Find the "square-d5" Button
+    t =    51.73s Checking existence of `"square-d5" Button`
+    t =    52.15s Find the "square-d5" Button
+    t =    52.52s Tear Down
+Test Case '-[UITests.TwoPlayerTests testChessInDarkLandscapeWithTurningBoard]' passed (53.690 seconds).
+Test Suite 'TwoPlayerTests' passed at 2026-12-24 03:49:49.878.
+	 Executed 1 test, with 0 failures (0 unexpected) in 53.690 (53.707) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-24 03:49:49.880.
+	 Executed 1 test, with 0 failures (0 unexpected) in 53.690 (53.712) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 03:49:49.882.
+	 Executed 1 test, with 0 failures (0 unexpected) in 53.690 (53.717) seconds
+2026-12-24 03:49:51.362 xcodebuild[47041:137434] [MT] IDETestOperationsObserverDebug: 70.538 elapsed -- Testing started completed.
+2026-12-24 03:49:51.362 xcodebuild[47041:137434] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 03:49:51.362 xcodebuild[47041:137434] [MT] IDETestOperationsObserverDebug: 70.538 sec, +70.538 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/chess-checkers-app/chess-checkers-app/build/Logs/Test/Test-ChessCheckers-2026.12.24_03-48-38-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
