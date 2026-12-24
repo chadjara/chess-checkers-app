@@ -1,0 +1,39 @@
+commit: 1bd057094f688108d4a5fc44ebee27f8c2a5153b
+result: iPad GameTests success
+** TEST BUILD SUCCEEDED **
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[UITests.GameTests testCheckersBranchingJumpAndCrowning]' passed (185.149 seconds).
+Test Case '-[UITests.GameTests testCheckersMustJump]' passed (117.137 seconds).
+Test Case '-[UITests.GameTests testChessByTapAndDragThenResume]' passed (224.027 seconds).
+Test Case '-[UITests.GameTests testChessCheckmateAndPromotion]' passed (108.830 seconds).
+Test Case '-[UITests.GameTests testChessInDarkLandscapeWithTurningBoard]' passed (93.373 seconds).
+    t =    87.53s         Checking existence of `"square-d5" Button`
+    t =    88.04s Tap "square-d5" Button
+    t =    88.04s     Wait for com.chadjara.crownhead to idle
+    t =    88.06s     Find the "square-d5" Button
+    t =    88.64s     Check for interrupting elements affecting "square-d5" Button
+    t =    88.91s         Wait for com.apple.springboard to idle
+    t =    89.00s     Synthesize event
+    t =    89.39s     Wait for com.chadjara.crownhead to idle
+    t =    90.47s Checking `Expect predicate `label == "d5, Black pawn"` for object "square-d5" Button`
+    t =    90.47s     Find the "square-d5" Button
+    t =    90.78s Checking existence of `"square-d5" Button`
+    t =    91.19s Find the "square-d5" Button
+    t =    91.43s Tear Down
+Test Case '-[UITests.GameTests testChessInDarkLandscapeWithTurningBoard]' passed (93.373 seconds).
+Test Suite 'GameTests' passed at 2026-12-24 19:24:34.323.
+	 Executed 1 test, with 0 failures (0 unexpected) in 93.373 (93.381) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-24 19:24:34.324.
+	 Executed 1 test, with 0 failures (0 unexpected) in 93.373 (93.383) seconds
+Test Suite 'Selected tests' passed at 2026-12-24 19:24:34.325.
+	 Executed 1 test, with 0 failures (0 unexpected) in 93.373 (93.385) seconds
+2026-12-24 19:24:35.216 xcodebuild[32268:94687] [MT] IDETestOperationsObserverDebug: 156.901 elapsed -- Testing started completed.
+2026-12-24 19:24:35.216 xcodebuild[32268:94687] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-24 19:24:35.216 xcodebuild[32268:94687] [MT] IDETestOperationsObserverDebug: 156.901 sec, +156.901 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/chess-checkers-app/chess-checkers-app/build/Logs/Test/Test-ChessCheckers-2026.12.24_19-21-45-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
