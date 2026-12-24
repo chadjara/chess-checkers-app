@@ -113,11 +113,11 @@ final class GameSession<Position: CoachedPosition> {
             return
         }
         stopWork()
+        let text = board.position.plainText(for: move)
         let turns = opponent == nil && settings.turnsBoard && !game.isOver
         board.play(move, thenTurnTo: turns ? game.position.sideToMove : nil)
         gameChanged()
         let mover = kind.name(of: game.position.sideToMove.opponent)
-        let text = game.moveTexts.last ?? ""
         AccessibilityNotification.Announcement("\(mover): \(text). \(status)").post()
     }
 
@@ -169,7 +169,7 @@ final class GameSession<Position: CoachedPosition> {
     }
 
     var hintTitle: String? {
-        hint.map { String(localized: "Try \(game.position.text(for: $0.move))") }
+        hint.map { game.position.plainText(for: $0.move) }
     }
 
     private var hintText: String? {

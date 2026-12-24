@@ -56,7 +56,7 @@ struct PanelText: View {
             } icon: {
                 if let symbol {
                     Image(systemName: symbol)
-                        .foregroundStyle(isWarning ? theme.board.check : theme.accent)
+                        .foregroundStyle(isWarning ? theme.warning : theme.accent)
                 }
             }
             .font(.headline)
@@ -79,7 +79,7 @@ struct MistakeView: View {
         VStack(alignment: .leading, spacing: 12) {
             PanelText(title: String(localized: "Not quite"), text: text, symbol: "xmark.circle.fill", isWarning: true)
             Button("Try again", systemImage: "arrow.uturn.backward", action: tryAgain)
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .controlSize(.large)
         }
     }

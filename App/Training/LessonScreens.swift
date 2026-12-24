@@ -34,7 +34,7 @@ struct LearnScreen<Position: CoachedPosition>: View {
                 PanelText(title: opponentTitle, text: reply)
             }
             if session.isPlayersStep(session.step), let text = session.instruction, let move = session.moveName {
-                PanelText(title: String(localized: "Play \(move)"), text: text, symbol: "arrow.right.circle.fill")
+                PanelText(title: String(localized: "Your move: \(move)"), text: text, symbol: "arrow.right.circle.fill")
             } else if let text = session.playedText {
                 PanelText(title: String(localized: "Good"), text: text, symbol: "checkmark.circle.fill")
             }
@@ -51,7 +51,7 @@ struct LearnScreen<Position: CoachedPosition>: View {
             }
             if isLastRound { Text(session.lesson.learn.finish).font(.body) }
             Button(isLastRound ? "Play it from memory" : "Next example") { session.advance() }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .controlSize(.large)
                 .accessibilityIdentifier("next")
         case .finished:
@@ -59,7 +59,7 @@ struct LearnScreen<Position: CoachedPosition>: View {
                 title: String(localized: "Lesson learned"), text: session.lesson.learn.finish,
                 symbol: "checkmark.seal.fill")
             Button("Now learn to stop it", systemImage: "shield", action: openStop)
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .controlSize(.large)
                 .accessibilityIdentifier("open-stop")
             HStack {
@@ -74,8 +74,7 @@ struct LearnScreen<Position: CoachedPosition>: View {
 
     private var opponentTitle: String {
         let name = session.lesson.game.name(of: session.lesson.learn.side.opponent)
-        let text = session.practice.board.lastMove.map { session.lesson.game.text(for: $0) } ?? ""
-        return String(localized: "\(name) plays \(text)")
+        return "\(name): \(session.replyName)"
     }
 }
 
@@ -127,7 +126,7 @@ struct StopScreen<Position: CoachedPosition>: View {
         case .stageDone:
             PanelText(title: String(localized: "Defended"), text: session.praise, symbol: "checkmark.circle.fill")
             Button("Continue") { session.advance() }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .controlSize(.large)
                 .accessibilityIdentifier("next")
         case .finished:
@@ -135,20 +134,10 @@ struct StopScreen<Position: CoachedPosition>: View {
                 title: String(localized: "Lesson learned"), text: session.lesson.stop.finish,
                 symbol: "checkmark.seal.fill")
             Button("Done") { dismiss() }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .controlSize(.large)
             Button("Start over") { session.startOver() }
                 .buttonStyle(.bordered)
         }
-    }
-}
-
-extension GameKind {
-    /// Names a move by its squares, such as "e2 to e4".
-    func text(for move: some GameMove) -> String {
-        let names = [move.points.first, move.points.last].compactMap { point in
-            point.flatMap { self == .chess ? ChessPosition.name(of: $0) : CheckersPosition.name(of: $0) }
-        }
-        return names.count == 2 ? String(localized: "\(names[0]) to \(names[1])") : ""
     }
 }

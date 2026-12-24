@@ -44,6 +44,9 @@ final class LearnSession<Position: CoachedPosition> {
 
     // MARK: What the panel shows
 
+    /// The other side's last move, in words.
+    private(set) var replyName = ""
+
     /// The other side's last move and what it does.
     var replyText: String? {
         guard !isSolo, step > 0, !isPlayersStep(step - 1) else { return nil }
@@ -63,7 +66,7 @@ final class LearnSession<Position: CoachedPosition> {
 
     var moveName: String? {
         guard !isSolo, let expected else { return nil }
-        return practice.board.position.text(for: expected)
+        return practice.board.position.plainText(for: expected)
     }
 
     func isPlayersStep(_ index: Int) -> Bool {
@@ -125,6 +128,7 @@ final class LearnSession<Position: CoachedPosition> {
             practice.board.isLocked = false
             if !isSolo { practice.board.arrow = expected }
         } else {
+            replyName = practice.board.position.plainText(for: expected)
             practice.reply(expected) { [weak self] in
                 self?.step += 1
                 self?.next()
@@ -134,7 +138,7 @@ final class LearnSession<Position: CoachedPosition> {
 
     private func play(_ move: Position.Move) {
         guard let expected else { return }
-        let name = practice.board.position.text(for: expected)
+        let name = practice.board.position.plainText(for: expected)
         let isRight = move == expected
         let shouldName = !isSolo
         practice.attempt(move) { position in
@@ -143,7 +147,7 @@ final class LearnSession<Position: CoachedPosition> {
                 return Verdict(isAccepted: false, explanation: drawback.explanation, reply: drawback.reply)
             }
             let text = shouldName
-                ? "That move is legal, but this lesson plays \(name)."
+                ? "That move is legal, but here the lesson plays: \(name)."
                 : "That move is legal, but it isn't part of this plan."
             return Verdict(isAccepted: false, explanation: text, reply: nil)
         } accepted: { [weak self] _ in

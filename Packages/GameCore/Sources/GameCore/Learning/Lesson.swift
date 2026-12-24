@@ -75,6 +75,12 @@ public struct Verdict<Move: GameMove>: Hashable, Sendable {
     public let explanation: String
     /// The other side's move that shows the problem, if there is one.
     public let reply: Move?
+
+    public init(isAccepted: Bool, explanation: String, reply: Move?) {
+        self.isAccepted = isAccepted
+        self.explanation = explanation
+        self.reply = reply
+    }
 }
 
 extension Lesson.Stage {

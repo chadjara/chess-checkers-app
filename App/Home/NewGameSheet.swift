@@ -73,7 +73,7 @@ struct NewGameSheet: View {
                     } label: {
                         Text("Start game").frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .prominentButton()
                     .controlSize(.large)
                     .accessibilityIdentifier("start-game")
                 }

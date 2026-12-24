@@ -1,0 +1,36 @@
+# Before release
+
+## Ready
+
+- Works offline with no accounts, ads, tracking, or network calls.
+- Privacy manifest: `App/PrivacyInfo.xcprivacy`. It declares no data collection
+  and one reason for using UserDefaults (the app's own settings).
+- App icon for light and dark mode, and a board games category.
+- No encryption beyond what Apple provides, so no export paperwork.
+
+## Needs you
+
+- An Apple Developer Program membership, which is a yearly paid subscription.
+  Nothing in this project signs up for it.
+- A final name. Crownhead is a working name, and it has had no trademark check.
+- A public web page with the privacy policy, and a support contact. App Store
+  Connect asks for both.
+- A test on a real iPhone and iPad, including VoiceOver.
+
+## Answers for App Store Connect
+
+- Privacy: Data Not Collected
+- Price: Free, with no in-app purchases
+- Age rating: no objectionable content, which should give the lowest rating
+- Category: Games, Board
+
+## Draft description
+
+Learn chess and checkers by playing them. Pick one of five computer opponents,
+from a true beginner to a real challenge, or share the board with a friend. Stuck?
+Tap the light bulb for a strong move and a plain-English reason.
+
+The training ground teaches famous plays from both sides: how to win with them,
+and how to stop them. Then test yourself with 48 original puzzles.
+
+No ads, no accounts, no tracking, and no internet needed.

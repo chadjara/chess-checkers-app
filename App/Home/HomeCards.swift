@@ -36,7 +36,7 @@ struct GameCard: View {
                 Button(action: start) {
                     Text("New game").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .controlSize(.large)
                 .accessibilityIdentifier("new-\(kind.rawValue)")
             }

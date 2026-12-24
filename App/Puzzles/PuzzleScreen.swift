@@ -100,11 +100,11 @@ struct PuzzleScreen<Position: CoachedPosition>: View {
                     PanelText(title: String(localized: "Solved"), text: session.comment, symbol: "checkmark.seal.fill")
                     if let openNext {
                         Button("Next puzzle", action: openNext)
-                            .buttonStyle(.borderedProminent)
+                            .prominentButton()
                             .controlSize(.large)
                     } else {
                         Button("Done") { dismiss() }
-                            .buttonStyle(.borderedProminent)
+                            .prominentButton()
                             .controlSize(.large)
                     }
                     Button("Start over") { session.startOver() }

@@ -12,6 +12,7 @@ struct GameScreen<Position: CoachedPosition>: View {
 
     @Environment(\.theme) private var theme
     @Environment(\.featureAccess) private var access
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppSettings.self) private var settings
     @State private var confirmation: Confirmation?
 
@@ -68,7 +69,17 @@ struct GameScreen<Position: CoachedPosition>: View {
 
     // MARK: Layouts
 
+    @ViewBuilder
     private var tallLayout: some View {
+        if typeSize.isAccessibilitySize {
+            // Very large text needs more room than the screen has.
+            ScrollView { tallContent }
+        } else {
+            tallContent
+        }
+    }
+
+    private var tallContent: some View {
         VStack(spacing: 12) {
             PlayerBar(session: session, side: session.board.bottomSide.opponent)
                 .padding(.horizontal)
@@ -141,7 +152,7 @@ struct GameScreen<Position: CoachedPosition>: View {
             }
             if session.game.isOver {
                 Button("Play again", systemImage: "arrow.counterclockwise") { session.restart() }
-                    .buttonStyle(.borderedProminent)
+                    .prominentButton()
             } else {
                 Button("Restart", systemImage: "arrow.counterclockwise") { confirmation = .restart }
                     .disabled(!session.game.canUndo)
@@ -235,7 +246,7 @@ struct StatusView<Position: CoachedPosition>: View {
             if session.saveFailed {
                 Label("This game could not be saved", systemImage: "exclamationmark.triangle")
                     .font(.footnote)
-                    .foregroundStyle(theme.board.check)
+                    .foregroundStyle(theme.warning)
             }
         }
         .multilineTextAlignment(.center)

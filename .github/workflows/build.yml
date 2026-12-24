@@ -89,7 +89,7 @@ jobs:
             echo "commit: $GITHUB_SHA"
             echo "result: ${{ job.status }}"
             grep -hE 'error:|recorded an issue|Test run with|\.swift.*warning:|BUILD|encountered an error|Test Case.*(passed|failed)|\*\* TEST' ../build.log ../core.log ../test.log 2>/dev/null | sort -u
-            tail -30 ../test.log 2>/dev/null
+            tail -30 ../test.log 2>/dev/null || true
           } > summary.txt
           git init -q -b ci-results
           git add -A

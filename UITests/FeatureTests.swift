@@ -60,14 +60,14 @@ final class FeatureTests: AppTestCase {
         tap("open-training")
         try screenshot("18-training")
         tap("learn-fools-mate")
-        expectPanel("Play e5")
+        expectPanel("Pawn to e5")
         try screenshot("19-lesson")
         // A legal move that is not the lesson's move is explained.
         play("a7", "a6")
-        expectPanel("this lesson plays e5")
+        expectPanel("the lesson plays: Pawn to e5")
         tap("Try again")
         play("e7", "e5")
-        expectPanel("Play Qh4#")
+        expectPanel("Queen to h4")
         play("d8", "h4")
         expectPanel("White has no piece that can block")
         tap("next")
@@ -110,6 +110,23 @@ final class FeatureTests: AppTestCase {
         let solved = app.buttons["puzzle-chess-easy-1"]
         XCTAssertTrue(solved.waitForExistence(timeout: 5))
         XCTAssertEqual(solved.value as? String, "Solved")
+    }
+
+    func testVeryLargeTextAndAccessibility() throws {
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        try launch(chess: ("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", ["e2e4", "e7e5"]))
+        try screenshot("24-large-text-home")
+        tap("continue-chess-two-player")
+        try screenshot("25-large-text-game")
+        app.terminate()
+
+        app.launchArguments = []
+        try launch(chess: ("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", ["e2e4", "e7e5"]))
+        let checks: XCUIAccessibilityAuditType = [.sufficientElementDescription, .trait, .hitRegion]
+        try app.performAccessibilityAudit(for: checks)
+        tap("continue-chess-two-player")
+        expectStatus("White to move")
+        try app.performAccessibilityAudit(for: checks)
     }
 
     /// Waits for the other side to move a piece away from a square.

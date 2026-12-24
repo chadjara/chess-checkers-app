@@ -24,6 +24,10 @@ struct Theme: Sendable {
     var panel: Color
     var tint: Color
     var accent: Color
+    /// Fills the main button on each screen, behind white text.
+    var button: Color
+    /// Marks mistakes and problems in text and symbols.
+    var warning: Color
     var titleDesign: Font.Design
     var board: Board
     /// White in chess and Light in checkers.
@@ -48,6 +52,8 @@ extension Theme {
             panel: Color(light: 0xFFFFFF, dark: 0x251D32),
             tint: Color(light: 0x5A467F, dark: 0xCDBDEB),
             accent: Color(light: 0x8A5D0F, dark: 0xE3B04B),
+            button: Color(light: 0x5A467F, dark: 0x7B62AB),
+            warning: Color(light: 0xB01E42, dark: 0xFF8FA3),
             titleDesign: .serif,
             board: Board(
                 lightSquare: board.lightSquare,
@@ -69,6 +75,22 @@ extension Theme {
 
 extension EnvironmentValues {
     @Entry var theme = Theme.crownhead(board: .heather)
+}
+
+/// The main action on a screen.
+private struct ProminentButton: ViewModifier {
+    @Environment(\.theme) private var theme
+
+    func body(content: Content) -> some View {
+        content
+            .buttonStyle(.borderedProminent)
+            .tint(theme.button)
+            .foregroundStyle(.white)
+    }
+}
+
+extension View {
+    func prominentButton() -> some View { modifier(ProminentButton()) }
 }
 
 extension Color {
