@@ -13,28 +13,30 @@ extension ChessPosition {
     }
 
     /// Moves that follow each piece's movement but may expose its own king.
-    private func candidateMoves() -> [ChessMove] {
+    /// `noisyOnly` limits them to captures and promotions, for the engine.
+    func candidateMoves(noisyOnly: Bool = false) -> [ChessMove] {
         var moves: [ChessMove] = []
         moves.reserveCapacity(48)
         let own = pieces(of: sideToMove)
         let all = occupied
+        let allowed = noisyOnly ? pieces(of: sideToMove.opponent) : ~own
 
         func add(_ from: Int, _ targets: UInt64) {
-            forEachBit(in: targets & ~own) { to in
+            forEachBit(in: targets & allowed) { to in
                 moves.append(ChessMove(from: ChessSquare(index: from), to: ChessSquare(index: to)))
             }
         }
 
-        addPawnMoves(to: &moves)
+        addPawnMoves(to: &moves, noisyOnly: noisyOnly)
         forEachBit(in: knights & own) { add($0, ChessAttacks.knight[$0]) }
         forEachBit(in: (bishops | queens) & own) { add($0, ChessAttacks.bishop($0, occupied: all)) }
         forEachBit(in: (rooks | queens) & own) { add($0, ChessAttacks.rook($0, occupied: all)) }
         forEachBit(in: kings & own) { add($0, ChessAttacks.king[$0]) }
-        addCastling(to: &moves)
+        if !noisyOnly { addCastling(to: &moves) }
         return moves
     }
 
-    private func addPawnMoves(to moves: inout [ChessMove]) {
+    private func addPawnMoves(to moves: inout [ChessMove], noisyOnly: Bool) {
         let side = sideToMove
         let forward = side == .white ? 8 : -8
         let startRank = side == .white ? 1 : 6
@@ -45,7 +47,7 @@ extension ChessPosition {
         forEachBit(in: pawns & pieces(of: side)) { from in
             var targets = ChessAttacks.pawn(side, from) & capturable
             let one = from + forward
-            if all & (1 << UInt64(one)) == 0 {
+            if all & (1 << UInt64(one)) == 0, !noisyOnly || one >> 3 == lastRank {
                 targets |= 1 << UInt64(one)
                 let two = one + forward
                 if from >> 3 == startRank, all & (1 << UInt64(two)) == 0 {

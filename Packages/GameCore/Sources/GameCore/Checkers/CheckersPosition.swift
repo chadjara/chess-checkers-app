@@ -76,8 +76,7 @@ public struct CheckersPosition: GamePosition {
 
     /// Every legal move. When any jump exists, only jumps are legal.
     public func legalMoves() -> [CheckersMove] {
-        let jumps = jumpMoves()
-        return jumps.isEmpty ? plainMoves() : jumps
+        canJump ? jumpMoves() : plainMoves()
     }
 
     private var hasLegalMove: Bool { !legalMoves().isEmpty }
@@ -115,6 +114,25 @@ public struct CheckersPosition: GamePosition {
             }
         }
         return moves
+    }
+
+    /// Whether the player to move has any jump, without listing them.
+    var canJump: Bool {
+        let enemies = pieces(of: sideToMove.opponent)
+        let empty = ~(dark | light)
+        var remaining = pieces(of: sideToMove)
+        while remaining != 0 {
+            let from = remaining.trailingZeroBitCount
+            remaining &= remaining - 1
+            for direction in directions(isKing: kings & (1 << UInt32(from)) != 0) {
+                let to = Self.landings[from][direction]
+                if to >= 0, empty & (1 << UInt32(to)) != 0,
+                   enemies & (1 << UInt32(Self.neighbors[from][direction])) != 0 {
+                    return true
+                }
+            }
+        }
+        return false
     }
 
     private func jumpMoves() -> [CheckersMove] {
