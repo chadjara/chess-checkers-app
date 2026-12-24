@@ -10,6 +10,11 @@ final class GameSession<Position: CoachedPosition> {
     private(set) var game: Game<Position>
     let board: BoardModel<Position>
     let opponent: ComputerOpponent?
+    /// Set when the game counts toward the rating. Ranked games have no undo,
+    /// hints, or restart.
+    let ranked: RankedMatch?
+    /// What a finished ranked game did to the rating.
+    private(set) var rankedResult: RankedResult?
     private(set) var hint: Hint<Move>?
     private(set) var isFindingHint = false
     private(set) var isThinking = false
@@ -17,15 +22,19 @@ final class GameSession<Position: CoachedPosition> {
 
     @ObservationIgnored private let saves: SavedGames
     @ObservationIgnored private let settings: AppSettings
+    @ObservationIgnored private let campaign: CampaignTracker?
     @ObservationIgnored private var thinking: Task<Void, Never>?
     @ObservationIgnored private var hinting: Task<Void, Never>?
 
     init(
         _ game: Game<Position> = Game(), against opponent: ComputerOpponent? = nil,
+        ranked: RankedMatch? = nil, campaign: CampaignTracker? = nil,
         saves: SavedGames, settings: AppSettings
     ) {
         self.game = game
         self.opponent = opponent
+        self.ranked = ranked
+        self.campaign = campaign
         self.saves = saves
         self.settings = settings
         let bottom = opponent?.side.opponent ?? (settings.turnsBoard ? game.position.sideToMove : .first)
@@ -53,6 +62,7 @@ final class GameSession<Position: CoachedPosition> {
 
     /// Undo needs a move by this device's player to take back.
     var canUndo: Bool {
+        guard ranked == nil else { return false }
         guard let opponent else { return game.canUndo }
         if game.resignedBy != nil { return true }
         let start = game.start.sideToMove
@@ -84,6 +94,7 @@ final class GameSession<Position: CoachedPosition> {
     }
 
     func restart() {
+        guard ranked == nil else { return }
         stopWork()
         game.restart()
         board.show(game.position)
@@ -122,7 +133,14 @@ final class GameSession<Position: CoachedPosition> {
     }
 
     private func gameChanged() {
-        saveFailed = !saves.save(game, against: opponent)
+        // The rating is saved before the game, and each game counts only once, so
+        // closing the app at any moment can neither lose nor repeat a result.
+        if let ranked, let opponent, let outcome = game.outcome,
+           let result = campaign?.finish(
+               ranked, in: kind, against: opponent.level, score: MatchScore(outcome, for: opponent.side.opponent)) {
+            withCalmAnimation(.snappy) { rankedResult = result }
+        }
+        saveFailed = !saves.save(game, against: opponent, ranked: ranked)
         board.isLocked = game.isOver || isComputersTurn
         if isComputersTurn { think() }
     }
@@ -148,7 +166,7 @@ final class GameSession<Position: CoachedPosition> {
     // MARK: The coach
 
     func showHint() {
-        guard !isFindingHint, !game.isOver, !isComputersTurn else { return }
+        guard ranked == nil, !isFindingHint, !game.isOver, !isComputersTurn else { return }
         board.clearSelection()
         isFindingHint = true
         let game = game

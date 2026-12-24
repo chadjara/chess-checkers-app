@@ -9,7 +9,9 @@ struct HomeView: View {
         case training
         case lesson(Lesson, TrainingView.Part)
         case puzzles
-        case puzzle(Puzzle)
+        /// Moves on within a chapter if one is given, or else through every puzzle.
+        case puzzle(Puzzle, Chapter?)
+        case campaign
     }
 
     let saves: SavedGames
@@ -19,6 +21,7 @@ struct HomeView: View {
     @Environment(\.featureAccess) private var access
     @Environment(AppSettings.self) private var settings
     @Environment(ProgressTracker.self) private var progress
+    @Environment(CampaignTracker.self) private var campaign
     @State private var path: [Route] = []
     @State private var chess: [GameSlot: UnfinishedGame<ChessPosition>] = [:]
     @State private var checkers: [GameSlot: UnfinishedGame<CheckersPosition>] = [:]
@@ -42,6 +45,9 @@ struct HomeView: View {
                     grid {
                         card(chess) { path = [.chess($0)] }
                         card(checkers) { path = [.checkers($0)] }
+                    }
+                    if GameKind.allCases.contains(where: { access.isUnlocked(.campaign($0)) }) {
+                        CampaignCard { path = [.campaign] }
                     }
                     grid {
                         LearnCard(
@@ -91,12 +97,21 @@ struct HomeView: View {
                 }
             }
             .id(route)
-        case .puzzles: PuzzlesView { path.append(.puzzle($0)) }
-        case .puzzle(let puzzle):
+        case .puzzles: PuzzlesView { path.append(.puzzle($0, nil)) }
+        case .campaign:
+            CampaignView(saves: saves) { step in
+                switch step {
+                case .lesson(let lesson, let part): path.append(.lesson(lesson, part))
+                case .puzzle(let puzzle, let chapter): path.append(.puzzle(puzzle, chapter))
+                case .chess(let session): path.append(.chess(session))
+                case .checkers(let session): path.append(.checkers(session))
+                }
+            }
+        case .puzzle(let puzzle, let chapter):
             Group {
                 switch puzzle.game {
-                case .chess: puzzleScreen(puzzle, as: ChessPosition.self)
-                case .checkers: puzzleScreen(puzzle, as: CheckersPosition.self)
+                case .chess: puzzleScreen(puzzle, in: chapter, as: ChessPosition.self)
+                case .checkers: puzzleScreen(puzzle, in: chapter, as: CheckersPosition.self)
                 }
             }
             .id(route)
@@ -122,11 +137,11 @@ struct HomeView: View {
     }
 
     private func puzzleScreen<Position: CoachedPosition>(
-        _ puzzle: Puzzle, as _: Position.Type
+        _ puzzle: Puzzle, in chapter: Chapter?, as _: Position.Type
     ) -> some View {
         let group = LearningLibrary.puzzles(for: puzzle.game, puzzle.difficulty)
         let number = (group.firstIndex(of: puzzle) ?? 0) + 1
-        let all = LearningLibrary.puzzles.filter { $0.game == puzzle.game }
+        let all = chapter.map(Campaign.puzzles) ?? LearningLibrary.puzzles.filter { $0.game == puzzle.game }
         let index = all.firstIndex(of: puzzle) ?? 0
         let next = (all[(index + 1)...] + all[..<index]).first {
             !progress.contains(LearningProgress.key($0))
@@ -134,7 +149,7 @@ struct HomeView: View {
         return PuzzleScreen<Position>(
             session: PuzzleSession(puzzle) { progress.finish(LearningProgress.key(puzzle)) },
             title: "\(puzzle.difficulty.title) \(number)",
-            openNext: next.map { next in { path[path.count - 1] = .puzzle(next) } }
+            openNext: next.map { next in { path[path.count - 1] = .puzzle(next, chapter) } }
         )
     }
 
@@ -157,7 +172,9 @@ struct HomeView: View {
                 },
                 resume: { slot in
                     guard let saved = games[slot] else { return }
-                    open(GameSession(saved.game, against: saved.opponent, saves: saves, settings: settings))
+                    open(GameSession(
+                        saved.game, against: saved.opponent, ranked: saved.ranked, campaign: campaign,
+                        saves: saves, settings: settings))
                 },
                 start: { newGame = kind }
             )

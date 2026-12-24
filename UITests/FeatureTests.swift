@@ -99,6 +99,57 @@ final class FeatureTests: AppTestCase {
         expectPanel("The king can now step to e2")
     }
 
+    func testCampaignRatingAndChapters() throws {
+        // A ranked game for chapter 1, one move from winning.
+        try launch(ranked: [
+            "version": 1, "kind": "chess", "start": "7k/5ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1", "moves": ["h8g8"],
+            "opponent": ["level": 1, "side": "second"],
+            "ranked": ["id": UUID().uuidString, "chapter": "chess-chapter-1"],
+        ])
+        try screenshot("29-home-campaign")
+        tap("open-campaign")
+        expectStanding("Newcomer")
+        expectStanding("Rating 300")
+        try screenshot("30-campaign")
+
+        tap("play-ranked")
+        expectStatus("White to move")
+        XCTAssertFalse(app.buttons["Undo"].exists)
+        XCTAssertFalse(app.buttons["Hint"].exists)
+        XCTAssertFalse(app.buttons["Restart"].exists)
+        play("d1", "d8")
+        expectStatus("White wins")
+        expectPanel("Rating 364 (+64)")
+        try screenshot("31-ranked-win")
+        tap("finish-ranked")
+        expectStanding("Rating 364")
+        expectStanding("Won 1, drew 0, lost 0")
+        XCTAssertEqual(app.buttons["chess-chapter-1-game"].value as? String, "Finished")
+
+        // The next ranked game is played as Black, and resigning it costs points.
+        tap("play-ranked")
+        expectStatus("Black to move")
+        tap("Resign")
+        tap("Black resigns")
+        expectStatus("White wins")
+        tap("finish-ranked")
+        expectStanding("Won 1, drew 0, lost 1")
+
+        tap("chess-chapter-1-puzzles")
+        expectPanel("Find checkmate in one move")
+        play("f3", "f7")
+        expectPanel("Solved")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["Puzzles: 1 of 4 solved"].waitForExistence(timeout: 30))
+        try screenshot("32-campaign-progress")
+    }
+
+    private func expectStanding(_ text: String, line: UInt = #line) {
+        let standing = app.descendants(matching: .any).matching(identifier: "standing")
+            .matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+        XCTAssertTrue(standing.waitForExistence(timeout: 30), "Missing \(text)", line: line)
+    }
+
     func testSolvingAPuzzle() throws {
         try launch()
         tap("open-puzzles")

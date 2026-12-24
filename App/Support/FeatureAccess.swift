@@ -9,6 +9,7 @@ struct FeatureAccess: Sendable {
         case computer(GameKind, Difficulty)
         case lesson(String)
         case puzzle(String)
+        case campaign(GameKind)
         case coach
         case boardStyle(BoardStyle)
     }

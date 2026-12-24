@@ -1,0 +1,171 @@
+[
+  {
+    "id": "chess-chapter-1",
+    "game": "chess",
+    "title": "The Fastest Win",
+    "intro": "Learn the fastest checkmate there is, then win your first ranked game.",
+    "lesson": "fools-mate",
+    "puzzles": [
+      "chess-easy-1",
+      "chess-easy-2",
+      "chess-easy-3",
+      "chess-easy-4"
+    ],
+    "level": 1,
+    "side": "first"
+  },
+  {
+    "id": "chess-chapter-2",
+    "game": "chess",
+    "title": "The Weak Square",
+    "intro": "One square near the king decides many short games. Attack it, and guard your own.",
+    "lesson": "scholars-mate",
+    "puzzles": [
+      "chess-easy-5",
+      "chess-easy-6",
+      "chess-easy-7",
+      "chess-easy-8"
+    ],
+    "level": 2,
+    "side": "first"
+  },
+  {
+    "id": "chess-chapter-3",
+    "game": "chess",
+    "title": "Behind the Pawns",
+    "intro": "A king can be trapped by its own pawns. Use that, and keep a way out for yourself.",
+    "lesson": "back-rank",
+    "puzzles": [
+      "chess-medium-1",
+      "chess-medium-2",
+      "chess-medium-3",
+      "chess-medium-4"
+    ],
+    "level": 2,
+    "side": "second"
+  },
+  {
+    "id": "chess-chapter-4",
+    "game": "chess",
+    "title": "No Room to Move",
+    "intro": "Take away every escape, and one knight is enough.",
+    "lesson": "smothered-mate",
+    "puzzles": [
+      "chess-medium-5",
+      "chess-medium-6",
+      "chess-medium-7",
+      "chess-medium-8"
+    ],
+    "level": 3,
+    "side": "first"
+  },
+  {
+    "id": "chess-chapter-5",
+    "game": "chess",
+    "title": "The Bold Sacrifice",
+    "intro": "Sometimes the best move gives up the strongest piece.",
+    "lesson": "legals-mate",
+    "puzzles": [
+      "chess-hard-1",
+      "chess-hard-2",
+      "chess-hard-3",
+      "chess-hard-4"
+    ],
+    "level": 4,
+    "side": "first"
+  },
+  {
+    "id": "chess-chapter-6",
+    "game": "chess",
+    "title": "A Night at the Opera",
+    "intro": "Put it all together, then face the hardest opponent in the app.",
+    "lesson": "opera-game",
+    "puzzles": [
+      "chess-hard-5",
+      "chess-hard-6",
+      "chess-hard-7",
+      "chess-hard-8"
+    ],
+    "level": 5,
+    "side": "first"
+  },
+  {
+    "id": "checkers-chapter-1",
+    "game": "checkers",
+    "title": "Give One, Take Two",
+    "intro": "Every jump is forced, so a small gift can earn a bigger one.",
+    "lesson": "two-for-one",
+    "puzzles": [
+      "checkers-easy-1",
+      "checkers-easy-2",
+      "checkers-easy-3",
+      "checkers-easy-4",
+      "checkers-easy-5"
+    ],
+    "level": 1,
+    "side": "first"
+  },
+  {
+    "id": "checkers-chapter-2",
+    "game": "checkers",
+    "title": "Setting the Trap",
+    "intro": "Lead a piece exactly where you want it.",
+    "lesson": "set-a-trap",
+    "puzzles": [
+      "checkers-easy-6",
+      "checkers-easy-7",
+      "checkers-easy-8",
+      "checkers-medium-1",
+      "checkers-medium-2"
+    ],
+    "level": 2,
+    "side": "first"
+  },
+  {
+    "id": "checkers-chapter-3",
+    "game": "checkers",
+    "title": "The Road to a King",
+    "intro": "Open the last row and crown a piece.",
+    "lesson": "breakthrough",
+    "puzzles": [
+      "checkers-medium-3",
+      "checkers-medium-4",
+      "checkers-medium-5",
+      "checkers-medium-6",
+      "checkers-medium-7"
+    ],
+    "level": 3,
+    "side": "second"
+  },
+  {
+    "id": "checkers-chapter-4",
+    "game": "checkers",
+    "title": "Hold the Line",
+    "intro": "The pieces you leave at home keep new kings away.",
+    "lesson": "back-row",
+    "puzzles": [
+      "checkers-medium-8",
+      "checkers-hard-1",
+      "checkers-hard-2",
+      "checkers-hard-3",
+      "checkers-hard-4"
+    ],
+    "level": 4,
+    "side": "first"
+  },
+  {
+    "id": "checkers-chapter-5",
+    "game": "checkers",
+    "title": "The Last Hunt",
+    "intro": "Finish what you start, then face the hardest opponent in the app.",
+    "lesson": "two-kings",
+    "puzzles": [
+      "checkers-hard-5",
+      "checkers-hard-6",
+      "checkers-hard-7",
+      "checkers-hard-8"
+    ],
+    "level": 5,
+    "side": "first"
+  }
+]

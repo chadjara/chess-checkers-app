@@ -99,3 +99,29 @@ extension Puzzle.Difficulty {
         }
     }
 }
+
+extension Rank {
+    var title: String {
+        switch self {
+        case .newcomer: String(localized: "Newcomer")
+        case .learner: String(localized: "Learner")
+        case .challenger: String(localized: "Challenger")
+        case .tactician: String(localized: "Tactician")
+        case .strategist: String(localized: "Strategist")
+        case .champion: String(localized: "Champion")
+        case .grandChampion: String(localized: "Grand Champion")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .newcomer: "leaf.fill"
+        case .learner: "book.fill"
+        case .challenger: "flag.fill"
+        case .tactician: "bolt.fill"
+        case .strategist: "star.fill"
+        case .champion: "trophy.fill"
+        case .grandChampion: "crown.fill"
+        }
+    }
+}

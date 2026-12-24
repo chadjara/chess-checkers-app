@@ -56,7 +56,7 @@ final class AppSettings {
 
     /// Forgets every choice, including the last new-game setup.
     static func reset(_ store: UserDefaults = .standard) {
-        for key in Key.all + ["lastOpponent", "lastLevel", "puzzleGame"] { store.removeObject(forKey: key) }
+        for key in Key.all + ["lastOpponent", "lastLevel", "puzzleGame", "campaignGame"] { store.removeObject(forKey: key) }
     }
 
     var theme: Theme { .crownhead(board: board) }

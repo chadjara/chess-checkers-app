@@ -31,6 +31,7 @@ from a true beginner to a real challenge, or share the board with a friend. Stuc
 Tap the light bulb for a strong move and a plain-English reason.
 
 The training ground teaches famous plays from both sides: how to win with them,
-and how to stop them. Then test yourself with 48 original puzzles.
+and how to stop them. Test yourself with 48 original puzzles. Then climb the ranks
+in the campaign, from Newcomer to Grand Champion.
 
 No ads, no accounts, no tracking, and no internet needed.

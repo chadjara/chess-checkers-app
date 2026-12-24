@@ -11,6 +11,7 @@ struct GameScreen<Position: CoachedPosition>: View {
     }
 
     @Environment(\.theme) private var theme
+    @Environment(\.dismiss) private var dismiss
     @Environment(\.featureAccess) private var access
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppSettings.self) private var settings
@@ -25,7 +26,7 @@ struct GameScreen<Position: CoachedPosition>: View {
             }
         }
         .background(theme.background)
-        .navigationTitle(session.kind.title)
+        .navigationTitle(session.ranked == nil ? session.kind.title : String(localized: "Ranked \(session.kind.title.lowercased())"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if session.opponent == nil {
@@ -64,6 +65,8 @@ struct GameScreen<Position: CoachedPosition>: View {
             case .restart:
                 Button("Start over", role: .destructive) { session.restart() }
             }
+        } message: { choice in
+            if choice == .resign, session.ranked != nil { Text("This counts as a loss.") }
         }
     }
 
@@ -141,8 +144,32 @@ struct GameScreen<Position: CoachedPosition>: View {
     /// The buttons, reduced to their icons where the names do not fit.
     private var controls: some View {
         ViewThatFits(in: .horizontal) {
-            buttons.labelStyle(.titleAndIcon)
-            buttons.labelStyle(.iconOnly)
+            anyButtons.labelStyle(.titleAndIcon)
+            anyButtons.labelStyle(.iconOnly)
+        }
+    }
+
+    private var anyButtons: some View {
+        Group {
+            if session.ranked == nil { buttons } else { rankedButtons }
+        }
+        .lineLimit(1)
+        .buttonStyle(.bordered)
+        .tint(theme.tint)
+    }
+
+    /// A ranked game can only be played on or resigned.
+    private var rankedButtons: some View {
+        HStack {
+            Spacer()
+            if session.game.isOver {
+                Button("Continue", systemImage: "arrow.right") { dismiss() }
+                    .prominentButton()
+                    .accessibilityIdentifier("finish-ranked")
+            } else {
+                Button("Resign", systemImage: "flag") { confirmation = .resign }
+            }
+            Spacer()
         }
     }
 
@@ -169,9 +196,6 @@ struct GameScreen<Position: CoachedPosition>: View {
                     .disabled(!session.game.canUndo)
             }
         }
-        .lineLimit(1)
-        .buttonStyle(.bordered)
-        .tint(theme.tint)
     }
 }
 
@@ -254,6 +278,7 @@ struct StatusView<Position: CoachedPosition>: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
+            if let result = session.rankedResult { RankedResultView(result: result) }
             if session.saveFailed {
                 Label("This game could not be saved", systemImage: "exclamationmark.triangle")
                     .font(.footnote)

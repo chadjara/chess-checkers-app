@@ -12,6 +12,8 @@ public struct SavedGame: Codable, Equatable, Sendable {
     public var resignedBy: Side?
     /// The computer player, or nil when two people are playing.
     public var opponent: ComputerOpponent?
+    /// Set when the game counts toward the player's rating.
+    public var ranked: RankedMatch?
 
     public init(
         version: Int = SavedGame.currentVersion,
@@ -19,7 +21,8 @@ public struct SavedGame: Codable, Equatable, Sendable {
         start: String,
         moves: [String],
         resignedBy: Side? = nil,
-        opponent: ComputerOpponent? = nil
+        opponent: ComputerOpponent? = nil,
+        ranked: RankedMatch? = nil
     ) {
         self.version = version
         self.kind = kind
@@ -27,6 +30,7 @@ public struct SavedGame: Codable, Equatable, Sendable {
         self.moves = moves
         self.resignedBy = resignedBy
         self.opponent = opponent
+        self.ranked = ranked
     }
 }
 

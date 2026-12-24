@@ -13,7 +13,7 @@ class AppTestCase: XCTestCase {
     // MARK: Helpers
 
     /// Launches with only the given saved games, written as slot, start, and moves.
-    func launch(chess: (String, [String])? = nil, checkers: (String, [String])? = nil) throws {
+    func launch(chess: (String, [String])? = nil, checkers: (String, [String])? = nil, ranked: [String: Any]? = nil) throws {
         var saves: [String: Any] = [:]
         for (kind, game) in [("chess", chess), ("checkers", checkers)] {
             guard let game else { continue }
@@ -21,6 +21,7 @@ class AppTestCase: XCTestCase {
                 "version": 1, "kind": kind, "start": game.0, "moves": game.1,
             ] as [String: Any]
         }
+        if let ranked { saves["chess-ranked"] = ranked }
         let json = try JSONSerialization.data(withJSONObject: saves)
         app.launchEnvironment["TEST_SAVES"] = String(decoding: json, as: UTF8.self)
         app.launch()

@@ -49,12 +49,12 @@ struct GameCard: View {
 
     private func resumeLabel(_ game: Unfinished) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: game.opponent == nil ? "person.2.fill" : "desktopcomputer")
+            Image(systemName: symbol(for: game.slot))
                 .foregroundStyle(theme.accent)
                 .frame(width: symbolWidth)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(game.opponent == nil ? "Continue two-player game" : "Continue against the computer")
+                Text(title(for: game.slot))
                     .font(.subheadline.weight(.semibold))
                 Text(detail(game))
                     .font(.footnote)
@@ -69,6 +69,22 @@ struct GameCard: View {
         .padding(12)
         .background(theme.background, in: .rect(cornerRadius: 12))
         .contentShape(Rectangle())
+    }
+
+    private func symbol(for slot: GameSlot) -> String {
+        switch slot {
+        case .ranked: "trophy.fill"
+        case .computer: "desktopcomputer"
+        case .twoPlayer: "person.2.fill"
+        }
+    }
+
+    private func title(for slot: GameSlot) -> LocalizedStringKey {
+        switch slot {
+        case .ranked: "Continue ranked game"
+        case .computer: "Continue against the computer"
+        case .twoPlayer: "Continue two-player game"
+        }
     }
 
     private func detail(_ game: Unfinished) -> String {

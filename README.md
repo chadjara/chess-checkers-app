@@ -4,6 +4,8 @@ Chess and checkers for iPhone and iPad, written in Swift and SwiftUI. The app
 works fully offline and collects nothing.
 
 - Play the computer at five levels, or another person on the same device.
+- Campaign: chapters of lessons, puzzles, and ranked games. Results move a rating
+  for each game, and ratings earn seven ranks, from Newcomer to Grand Champion.
 - Coach: tap the light bulb for a strong move and the reason for it.
 - Training ground: eleven famous plays, each with a lesson on how to win with it
   and a lesson on how to stop it.
@@ -17,7 +19,7 @@ works fully offline and collects nothing.
   Swift, with tests
 - `UITests/`: play-throughs of the real interface
 
-Lessons and puzzles are JSON files in
+Lessons, puzzles, and campaign chapters are JSON files in
 `Packages/GameCore/Sources/GameCore/Resources`. The tests replay every line and
 prove what each one claims, so run them after any change.
 

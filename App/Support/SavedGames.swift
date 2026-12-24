@@ -2,14 +2,15 @@ import Foundation
 import GameCore
 import OSLog
 
-/// Games against the computer and games between two people are kept apart, so
-/// one of each can be in progress.
+/// Games against the computer, games between two people, and ranked games are
+/// kept apart, so one of each can be in progress.
 enum GameSlot: String, CaseIterable, Sendable {
+    case ranked
     case computer
     case twoPlayer = "two-player"
 
-    init(_ opponent: ComputerOpponent?) {
-        self = opponent == nil ? .twoPlayer : .computer
+    init(_ opponent: ComputerOpponent?, _ ranked: RankedMatch?) {
+        self = ranked != nil ? .ranked : opponent == nil ? .twoPlayer : .computer
     }
 
     func name(for kind: GameKind) -> String { "\(kind.rawValue)-\(rawValue)" }
@@ -19,6 +20,7 @@ enum GameSlot: String, CaseIterable, Sendable {
 struct UnfinishedGame<Position: GamePosition>: Sendable {
     var game: Game<Position>
     var opponent: ComputerOpponent?
+    var ranked: RankedMatch?
 }
 
 /// The app's saved games, stored only on this device.
@@ -35,10 +37,10 @@ struct SavedGames: Sendable {
     func unfinishedGame<Position: GamePosition>(_ slot: GameSlot, _: Position.Type) -> UnfinishedGame<Position>? {
         do {
             guard let saved = try store.load(slot.name(for: Position.kind)),
-                  GameSlot(saved.opponent) == slot else { return nil }
+                  GameSlot(saved.opponent, saved.ranked) == slot else { return nil }
             let game = try Game<Position>(restoring: saved)
             guard !game.isOver, !game.moves.isEmpty else { return nil }
-            return UnfinishedGame(game: game, opponent: saved.opponent)
+            return UnfinishedGame(game: game, opponent: saved.opponent, ranked: saved.ranked)
         } catch {
             Self.log.error("Could not load a saved game: \(error)")
             return nil
@@ -46,11 +48,14 @@ struct SavedGames: Sendable {
     }
 
     /// Returns false if the game could not be saved.
-    func save<Position: GamePosition>(_ game: Game<Position>, against opponent: ComputerOpponent?) -> Bool {
+    func save<Position: GamePosition>(
+        _ game: Game<Position>, against opponent: ComputerOpponent?, ranked: RankedMatch?
+    ) -> Bool {
         do {
             var saved = game.saved
             saved.opponent = opponent
-            try store.save(saved, as: GameSlot(opponent).name(for: Position.kind))
+            saved.ranked = ranked
+            try store.save(saved, as: GameSlot(opponent, ranked).name(for: Position.kind))
             return true
         } catch {
             Self.log.error("Could not save a game: \(error)")
@@ -71,6 +76,7 @@ struct SavedGames: Sendable {
             for (slot, game) in games { try store.save(game, as: slot) }
             AppSettings.reset()
             ProgressTracker.deleteForTesting()
+            CampaignTracker.deleteForTesting()
         } catch {
             fatalError("Bad TEST_SAVES: \(error)")
         }

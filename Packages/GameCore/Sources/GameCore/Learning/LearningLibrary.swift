@@ -4,6 +4,7 @@ import Foundation
 public enum LearningLibrary {
     public static let lessons: [Lesson] = load("lessons")
     public static let puzzles: [Puzzle] = load("puzzles")
+    public static let chapters: [Chapter] = load("campaign")
 
     public static func lessons(for game: GameKind) -> [Lesson] {
         lessons.filter { $0.game == game }
