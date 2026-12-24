@@ -16,7 +16,12 @@ struct GameCard: View {
     let start: () -> Void
 
     @Environment(\.theme) private var theme
+    @Environment(\.horizontalSizeClass) private var widthClass
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .subheadline) private var symbolWidth = 28
+
+    /// Saves height on phones, so more of the home screen shows at once.
+    private var isShort: Bool { widthClass == .compact && !typeSize.isAccessibilitySize }
 
     private var shapes: [PieceShape] {
         kind == .chess ? [.knight, .queen, .king, .rook] : [.checker, .crownedChecker, .checker, .crownedChecker]
@@ -26,25 +31,35 @@ struct GameCard: View {
         VStack(alignment: .leading, spacing: 0) {
             banner
             VStack(alignment: .leading, spacing: 14) {
-                Text(kind.title)
-                    .font(.system(.title, design: theme.titleDesign).bold())
-                    .accessibilityAddTraits(.isHeader)
+                HStack {
+                    Text(kind.title)
+                        .font(.system(.title, design: theme.titleDesign).bold())
+                        .accessibilityAddTraits(.isHeader)
+                    if isShort {
+                        Spacer()
+                        startButton
+                    }
+                }
                 ForEach(unfinished) { game in
                     Button { resume(game.slot) } label: { resumeLabel(game) }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("continue-\(game.slot.name(for: kind))")
                 }
-                Button(action: start) {
-                    Text("New game").frame(maxWidth: .infinity)
-                }
-                .prominentButton()
-                .controlSize(.large)
-                .accessibilityIdentifier("new-\(kind.rawValue)")
+                if !isShort { startButton }
             }
-            .padding(18)
+            .padding(isShort ? 14 : 18)
         }
         .background(theme.panel, in: .rect(cornerRadius: 20))
         .clipShape(.rect(cornerRadius: 20))
+    }
+
+    private var startButton: some View {
+        Button(action: start) {
+            Text("New game").frame(maxWidth: isShort ? nil : .infinity)
+        }
+        .prominentButton()
+        .controlSize(.large)
+        .accessibilityIdentifier("new-\(kind.rawValue)")
     }
 
     private func resumeLabel(_ game: Unfinished) -> some View {
@@ -100,9 +115,9 @@ struct GameCard: View {
                 ZStack {
                     Rectangle().fill(isDark ? theme.board.darkSquare : theme.board.lightSquare)
                     PieceView(piece: BoardPiece(shape: shape, side: index < 2 ? .first : .second))
-                        .padding(8)
+                        .padding(isShort ? 5 : 8)
                 }
-                .aspectRatio(1, contentMode: .fit)
+                .aspectRatio(isShort ? 1.5 : 1, contentMode: .fit)
             }
         }
         .accessibilityHidden(true)

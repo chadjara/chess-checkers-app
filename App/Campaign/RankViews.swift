@@ -35,25 +35,26 @@ struct CampaignCard: View {
 
     var body: some View {
         Button(action: open) {
-            HStack(spacing: 14) {
-                VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Campaign").font(.system(.title2, design: theme.titleDesign).bold())
                         Text("Climb the ranks, one chapter at a time")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 24) { standings }
-                        VStack(alignment: .leading, spacing: 10) { standings }
-                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
                 }
-                .multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(.secondary)
-                    .accessibilityHidden(true)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 20) { standings }
+                    VStack(alignment: .leading, spacing: 10) { standings }
+                }
             }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(18)
             .background(theme.panel, in: .rect(cornerRadius: 20))
             .contentShape(Rectangle())
@@ -70,7 +71,7 @@ struct CampaignCard: View {
                 RankBadge(rank: campaign[kind].rank, size: 38)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(campaign[kind].rank.title).font(.headline)
-                    Text("\(kind.title), rated \(campaign[kind].rating)")
+                    Text("\(kind.title) \(campaign[kind].rating)")
                         .font(.footnote)
                         .foregroundStyle(theme.accent)
                 }
@@ -135,7 +136,8 @@ struct StandingView: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("standing")
             if let next = record.rank.next {
-                let start = record.rank.minimumRating
+                // New players begin at the starting rating, so the first bar starts there.
+                let start = max(record.rank.minimumRating, Rating.start)
                 let done = Double(max(record.rating - start, 0)) / Double(next.minimumRating - start)
                 VStack(alignment: .leading, spacing: 6) {
                     ProgressView(value: min(done, 1)).tint(theme.accent)

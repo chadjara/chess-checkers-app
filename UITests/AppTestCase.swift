@@ -29,7 +29,11 @@ class AppTestCase: XCTestCase {
 
     func tap(_ identifier: String) {
         let button = app.buttons[identifier].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 30), "Missing \(identifier)")
+        if !button.waitForExistence(timeout: 20) {
+            // It may be further down the screen.
+            app.swipeUp()
+        }
+        XCTAssertTrue(button.waitForExistence(timeout: 20), "Missing \(identifier)")
         button.tap()
     }
 
