@@ -77,12 +77,22 @@ jobs:
           xcrun simctl bootstatus "$device"
           set -o pipefail
           status=0
-          run() {
-            xcrun simctl ui "$device" appearance "$1"; shift
+          attempt() {
             TEST_RUNNER_SCREENSHOT_DIR="$RESULTS" xcodebuild test-without-building \
               -project ChessCheckers.xcodeproj -scheme ChessCheckers -derivedDataPath build \
               -destination "id=$device" -collect-test-diagnostics never "$@" \
-              2>&1 | tee -a test.log | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST" || status=1
+              2>&1 | tee last.log | tee -a test.log | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST"
+          }
+          run() {
+            xcrun simctl ui "$device" appearance "$1"; shift
+            attempt "$@" && return
+            # Try again only if the simulator failed before any test began.
+            if ! grep -q "Test Case.*started" last.log; then
+              echo "error: no test started, trying once more" | tee -a test.log
+              tail -40 last.log
+              attempt "$@" && return
+            fi
+            status=1
           }
           dark=UITests/GameTests/testChessInDarkLandscapeWithTurningBoard
           run light "-only-testing:UITests/$SUITE" "-skip-testing:$dark"

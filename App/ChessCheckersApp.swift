@@ -20,7 +20,7 @@ struct ChessCheckersApp: App {
                 .environment(settings)
                 .environment(progress)
                 .environment(\.theme, settings.theme)
-                .preferredColorScheme(settings.appearance.colorScheme)
+                .background(WindowAppearance(style: settings.appearance.interfaceStyle))
         }
     }
 }

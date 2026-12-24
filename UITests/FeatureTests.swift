@@ -43,6 +43,9 @@ final class FeatureTests: AppTestCase {
         tap("Dark")
         tap("board-walnut")
         try screenshot("15-settings-dark")
+        tap("Done")
+        try screenshot("26-home-dark")
+        tap("Settings")
         tap("Light")
         tap("board-harbor")
         try screenshot("16-settings-light")
@@ -62,6 +65,9 @@ final class FeatureTests: AppTestCase {
         tap("learn-fools-mate")
         expectPanel("Pawn to e5")
         try screenshot("19-lesson")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        try screenshot("27-lesson-landscape")
+        XCUIDevice.shared.orientation = .portrait
         // A legal move that is not the lesson's move is explained.
         play("a7", "a6")
         expectPanel("the lesson plays: Pawn to e5")

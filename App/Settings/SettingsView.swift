@@ -57,7 +57,6 @@ struct SettingsView: View {
             }
         }
         .tint(theme.tint)
-        .preferredColorScheme(settings.appearance.colorScheme)
     }
 
     private func swatch(_ style: BoardStyle) -> some View {
@@ -88,10 +87,9 @@ struct SettingsView: View {
                     RoundedRectangle(cornerRadius: 10)
                         .strokeBorder(isSelected ? theme.tint : .clear, lineWidth: 3)
                 }
-                Label {
+                HStack(spacing: 4) {
+                    if isSelected { Image(systemName: "checkmark") }
                     Text(style.title)
-                } icon: {
-                    if isSelected { Image(systemName: "checkmark").accessibilityHidden(true) }
                 }
                 .font(.footnote.weight(isSelected ? .semibold : .regular))
             }

@@ -16,9 +16,9 @@ final class AppSettings {
             }
         }
 
-        var colorScheme: ColorScheme? {
+        var interfaceStyle: UIUserInterfaceStyle {
             switch self {
-            case .system: nil
+            case .system: .unspecified
             case .light: .light
             case .dark: .dark
             }
