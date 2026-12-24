@@ -86,7 +86,7 @@ final class FeatureTests: AppTestCase {
         play("h4")
         expectPanel("From h4 the queen would check")
         play("g2", "g4")
-        expectPanel("That allows Qh4#")
+        expectPanel("That allows queen to h4")
         try screenshot("21-stop-mistake")
         tap("Try again")
         play("e2", "e4")

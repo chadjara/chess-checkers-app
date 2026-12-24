@@ -99,28 +99,3 @@ extension Puzzle.Difficulty {
         }
     }
 }
-
-extension GamePosition {
-    /// A move in everyday words, such as "Knight to f3" or "11 to 15".
-    func plainText(for move: Move) -> String {
-        guard let start = move.points.first, let end = move.points.last,
-              let piece = layout[start], let from = Self.name(of: start), let to = Self.name(of: end) else {
-            return text(for: move)
-        }
-        switch Self.kind {
-        case .checkers:
-            return move.jumped.isEmpty
-                ? String(localized: "\(from) to \(to)") : String(localized: "\(from) jumps to \(to)")
-        case .chess:
-            let name = piece.shape.title.capitalized
-            if piece.shape == .king, abs(end.file - start.file) == 2 {
-                return end.file > start.file
-                    ? String(localized: "Castle king-side") : String(localized: "Castle queen-side")
-            }
-            let isCapture = layout[end] != nil || (piece.shape == .pawn && end.file != start.file)
-            let text = isCapture ? String(localized: "\(name) takes on \(to)") : String(localized: "\(name) to \(to)")
-            guard let made = applying(move).layout[end], made.shape != piece.shape else { return text }
-            return String(localized: "\(text) and becomes a \(made.shape.title)")
-        }
-    }
-}

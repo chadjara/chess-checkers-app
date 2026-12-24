@@ -16,6 +16,7 @@ struct GameCard: View {
     let start: () -> Void
 
     @Environment(\.theme) private var theme
+    @ScaledMetric(relativeTo: .subheadline) private var symbolWidth = 28
 
     private var shapes: [PieceShape] {
         kind == .chess ? [.knight, .queen, .king, .rook] : [.checker, .crownedChecker, .checker, .crownedChecker]
@@ -50,10 +51,10 @@ struct GameCard: View {
         HStack(spacing: 12) {
             Image(systemName: game.opponent == nil ? "person.2.fill" : "desktopcomputer")
                 .foregroundStyle(theme.accent)
-                .frame(width: 28)
+                .frame(width: symbolWidth)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(game.opponent == nil ? "Continue two players" : "Continue against the computer")
+                Text(game.opponent == nil ? "Continue two-player game" : "Continue against the computer")
                     .font(.subheadline.weight(.semibold))
                 Text(detail(game))
                     .font(.footnote)

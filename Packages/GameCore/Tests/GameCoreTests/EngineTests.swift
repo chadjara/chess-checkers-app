@@ -187,11 +187,27 @@ struct CoachTests {
         #expect(await Coach.hint(for: over) == nil)
     }
 
+    @Test func movesAreNamedInPlainWords() throws {
+        func name<Position: GamePosition>(_ position: Position, _ move: String) throws -> String {
+            position.plainText(for: try #require(position.legalMoves().first { $0.notation == move }))
+        }
+        #expect(try name(ChessPosition.initial, "g1f3") == "Knight to f3")
+        let castling = try ChessPosition(notation: "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1")
+        #expect(try name(castling, "e1g1") == "Castle king-side")
+        #expect(try name(castling, "e1c1") == "Castle queen-side")
+        #expect(try name(castling, "h1h8") == "Rook takes on h8")
+        let pawns = try ChessPosition(notation: "1n2k3/P7/8/3pP3/8/8/8/4K3 w - d6 0 1")
+        #expect(try name(pawns, "e5d6") == "Pawn takes on d6")
+        #expect(try name(pawns, "a7b8q") == "Pawn takes on b8 and becomes a queen")
+        #expect(try name(CheckersPosition.initial, "11-15") == "11 to 15")
+        #expect(try name(CheckersPosition(notation: "B:W15:B11"), "11x18") == "11 jumps to 18")
+    }
+
     @Test func pointsOutWhatAMoveAllows() throws {
         let position = try ChessPosition(notation: "rnbqkbnr/pppp1ppp/8/4p3/8/5P2/PPPPP1PP/RNBQKBNR w KQkq - 0 2")
         let move = try #require(ChessMove(notation: "g2g4"))
         let drawback = try #require(position.drawback(of: move))
-        #expect(drawback.explanation == "That allows Qh4#, which is checkmate.")
+        #expect(drawback.explanation == "That allows queen to h4, which is checkmate.")
         #expect(drawback.reply?.notation == "d8h4")
     }
 }

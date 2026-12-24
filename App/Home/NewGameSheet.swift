@@ -24,32 +24,35 @@ struct NewGameSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Picker("Opponent", selection: $slot) {
-                        Text("Computer").tag(GameSlot.computer)
-                        Text("Two players").tag(GameSlot.twoPlayer)
-                    }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
-                } footer: {
-                    if slot == .twoPlayer { Text("Take turns on this device.") }
-                }
-                if slot == .computer {
-                    Section("Level") {
-                        ForEach(Difficulty.allCases, id: \.self) { option in
-                            if access.isUnlocked(.computer(kind, option)) { row(option) }
-                        }
-                    }
+                Group {
                     Section {
-                        Picker("Play as", selection: $side) {
-                            Text(kind.name(of: .first)).tag(Choice.first)
-                            Text(kind.name(of: .second)).tag(Choice.second)
-                            Text("Surprise me").tag(Choice.random)
+                        Picker("Opponent", selection: $slot) {
+                            Text("Computer").tag(GameSlot.computer)
+                            Text("Two players").tag(GameSlot.twoPlayer)
                         }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
                     } footer: {
-                        Text("\(kind.name(of: .first)) moves first.")
+                        if slot == .twoPlayer { Text("Take turns on this device.") }
+                    }
+                    if slot == .computer {
+                        Section {
+                            Picker("Play as", selection: $side) {
+                                Text(kind.name(of: .first)).tag(Choice.first)
+                                Text(kind.name(of: .second)).tag(Choice.second)
+                                Text("Surprise me").tag(Choice.random)
+                            }
+                        } footer: {
+                            Text("\(kind.name(of: .first)) moves first.")
+                        }
+                        Section("Level") {
+                            ForEach(Difficulty.allCases, id: \.self) { option in
+                                if access.isUnlocked(.computer(kind, option)) { row(option) }
+                            }
+                        }
                     }
                 }
+                .listRowBackground(theme.panel)
             }
             .scrollContentBackground(.hidden)
             .background(theme.background)

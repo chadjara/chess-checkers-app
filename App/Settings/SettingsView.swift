@@ -11,37 +11,40 @@ struct SettingsView: View {
         @Bindable var settings = settings
         NavigationStack {
             Form {
-                Section("Appearance") {
-                    Picker("Appearance", selection: $settings.appearance) {
-                        ForEach(AppSettings.Appearance.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    .labelsHidden()
-                }
-                Section("Board") {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 12)], spacing: 16) {
-                        ForEach(BoardStyle.allCases) { style in
-                            if access.isUnlocked(.boardStyle(style)) { swatch(style) }
+                Group {
+                    Section("Appearance") {
+                        Picker("Appearance", selection: $settings.appearance) {
+                            ForEach(AppSettings.Appearance.allCases) { Text($0.title).tag($0) }
                         }
+                        .pickerStyle(.segmented)
+                        .labelsHidden()
                     }
-                    .padding(.vertical, 8)
+                    Section("Board") {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 12)], spacing: 16) {
+                            ForEach(BoardStyle.allCases) { style in
+                                if access.isUnlocked(.boardStyle(style)) { swatch(style) }
+                            }
+                        }
+                        .padding(.vertical, 8)
+                    }
+                    Section {
+                        Toggle("Coach", isOn: $settings.coach)
+                        Toggle("Show legal moves", isOn: $settings.showsLegalMoves)
+                        Toggle("Turn board after each move", isOn: $settings.turnsBoard)
+                    } header: {
+                        Text("Playing")
+                    } footer: {
+                        Text("""
+                            Coach adds a light bulb to your games. Tap it for a suggested move and the reason for it. \
+                            Turning the board applies when two people share this device.
+                            """)
+                    }
+                    Section {
+                    } footer: {
+                        Text("Everything stays on this device. No account, no ads, no tracking.")
+                    }
                 }
-                Section {
-                    Toggle("Coach", isOn: $settings.coach)
-                    Toggle("Show legal moves", isOn: $settings.showsLegalMoves)
-                    Toggle("Turn board after each move", isOn: $settings.turnsBoard)
-                } header: {
-                    Text("Playing")
-                } footer: {
-                    Text("""
-                        Coach adds a light bulb to your games. Tap it for a suggested move and the reason for it. \
-                        Turning the board applies when two people share this device.
-                        """)
-                }
-                Section {
-                } footer: {
-                    Text("Everything stays on this device. No account, no ads, no tracking.")
-                }
+                .listRowBackground(theme.panel)
             }
             .scrollContentBackground(.hidden)
             .background(theme.background)

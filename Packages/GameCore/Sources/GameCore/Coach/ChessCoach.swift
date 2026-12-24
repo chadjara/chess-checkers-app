@@ -122,12 +122,12 @@ extension ChessPosition: CoachedPosition {
         }
         if let mate = next.mateInOne {
             return Drawback(
-                explanation: "That allows \(next.text(for: mate)), which is checkmate.", reply: mate)
+                explanation: "That allows \(next.plainPhrase(for: mate)), which is checkmate.", reply: mate)
         }
         if let result = Search<ChessPosition>().bestMove(
             in: next, limits: SearchLimits(depth: 5, nodes: 250_000)),
            result.score > EngineScore.certainty, let plies = EngineScore.pliesToEnd(result.score) {
-            let name = next.text(for: result.move)
+            let name = next.plainPhrase(for: result.move)
             return Drawback(
                 explanation: "That allows \(name), which forces checkmate in \(spelled((plies + 1) / 2)) moves.",
                 reply: result.move)
@@ -140,7 +140,8 @@ extension ChessPosition: CoachedPosition {
             let taken = self[move.to]?.kind.value ?? 0
             if next.captureGain(on: lost) > taken {
                 return Drawback(
-                    explanation: "That leaves your \(kind.name) open to \(next.text(for: reply)).", reply: reply)
+                    explanation: "That lets the \(next[reply.from]?.kind.name ?? "other side") take your \(kind.name).",
+                    reply: reply)
             }
         }
         return nil

@@ -14,6 +14,7 @@ struct HomeView: View {
 
     let saves: SavedGames
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.theme) private var theme
     @Environment(\.featureAccess) private var access
     @Environment(AppSettings.self) private var settings
@@ -140,7 +141,7 @@ struct HomeView: View {
     // MARK: Cards
 
     private func grid<Content: View>(@ViewBuilder content: () -> Content) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 20)], spacing: 20, content: content)
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 500 : 300), spacing: 20, alignment: .top)], spacing: 20, content: content)
     }
 
     @ViewBuilder

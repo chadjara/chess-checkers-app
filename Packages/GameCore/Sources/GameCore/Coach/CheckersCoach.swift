@@ -66,9 +66,10 @@ extension CheckersPosition: CoachedPosition {
         guard secured < bestMoves(within: turns + 1).lead else { return nil }
         let reply = next.legalMoves().count == 1 ? first : next.bestMoves(within: turns).moves[0]
         let opponent = sideToMove.opponent == .dark ? "Dark" : "Light"
+        let start = "the \(reply.isJump ? "jump" : "move") from \(reply.from) to \(reply.to)"
         if secured == -Self.wonGame {
             return Drawback(
-                explanation: "That lets \(opponent) win the game, starting with \(reply.notation).", reply: reply)
+                explanation: "That lets \(opponent) win the game, starting with \(start).", reply: reply)
         }
         // Follow best play for both sides to see what it costs.
         var end = next
@@ -80,9 +81,9 @@ extension CheckersPosition: CoachedPosition {
         let lost = pieceLead(of: sideToMove) - end.pieceLead(of: sideToMove)
         let explanation = if lost > 0 {
             "That lets \(opponent) gain \(lost == 1 ? "a piece" : "\(spelled(lost)) pieces"), "
-                + "starting with \(reply.notation)."
+                + "starting with \(start)."
         } else if secured < materialLead {
-            "That lets \(opponent) get a king, starting with \(reply.notation)."
+            "That lets \(opponent) get a king, starting with \(start)."
         } else {
             "That misses a chance to do better."
         }
