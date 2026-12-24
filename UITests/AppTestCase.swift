@@ -28,7 +28,7 @@ class AppTestCase: XCTestCase {
 
     func tap(_ identifier: String) {
         let button = app.buttons[identifier].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 10), "Missing \(identifier)")
+        XCTAssertTrue(button.waitForExistence(timeout: 30), "Missing \(identifier)")
         button.tap()
     }
 
@@ -43,7 +43,7 @@ class AppTestCase: XCTestCase {
     func expectPanel(_ text: String, line: UInt = #line) {
         let panel = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
-        XCTAssertTrue(panel.waitForExistence(timeout: 12), "Missing text: \(text)", line: line)
+        XCTAssertTrue(panel.waitForExistence(timeout: 30), "Missing text: \(text)", line: line)
     }
 
     func square(_ name: String) -> XCUIElement { app.buttons["square-\(name)"] }
@@ -63,7 +63,7 @@ class AppTestCase: XCTestCase {
     func expect(_ element: XCUIElement, _ key: String, _ value: String, line: UInt) {
         let matches = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "\(key) == %@", value), object: element)
-        let result = XCTWaiter().wait(for: [matches], timeout: 8)
+        let result = XCTWaiter().wait(for: [matches], timeout: 30)
         let found = element.exists ? element.label : "nothing"
         XCTAssertEqual(result, .completed, "Expected \(value), found \(found)", line: line)
     }

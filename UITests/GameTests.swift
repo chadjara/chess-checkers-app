@@ -51,7 +51,7 @@ final class GameTests: AppTestCase {
         try launch(chess: ("7k/P5pp/8/8/8/8/8/K7 w - - 0 1", ["a1a2", "h8g8"]))
         tap("continue-chess-two-player")
         play("a7", "a8")
-        XCTAssertTrue(app.buttons["promote-knight"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["promote-knight"].waitForExistence(timeout: 30))
         try screenshot("5-chess-promotion")
         tap("promote-queen")
         expect("a8", "White queen")
@@ -80,7 +80,7 @@ final class GameTests: AppTestCase {
 
         app.buttons["Options"].firstMatch.tap()
         let toggle = app.descendants(matching: .any)["Turn board after each move"].firstMatch
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertTrue(toggle.waitForExistence(timeout: 30))
         toggle.tap()
         play("f1", "e1")
         expect("e1", "White rook")

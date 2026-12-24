@@ -2,7 +2,7 @@ name: Build and test
 
 on:
   push:
-    branches-ignore: [ci-results]
+    branches-ignore: ["ci-results*"]
   workflow_dispatch:
 
 permissions:
@@ -13,18 +13,40 @@ concurrency:
   cancel-in-progress: true
 
 # Standard runners are free for public repositories only. In a private
-# repository this job is skipped, so it can never use paid Mac minutes.
-# Keep it on a standard runner: larger ones are billed even when public.
+# repository these jobs are skipped, so they can never use paid Mac minutes.
+# Keep them on standard runners: larger ones are billed even when public.
 jobs:
+  core:
+    if: ${{ github.event.repository.private == false }}
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Test the rules, engines, lessons, and puzzles
+        run: |
+          set -o pipefail
+          swift test -c release -Xswiftc -enable-testing --package-path Packages/GameCore 2>&1 \
+            | tee core.log | grep -E 'error:|recorded an issue|Test run' || { tail -40 core.log; exit 1; }
+
   app:
     if: ${{ github.event.repository.private == false }}
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad]
+        suite: [GameTests, FeatureTests]
     runs-on: macos-26-intel
     timeout-minutes: 60
     permissions:
-      # Needed only to publish logs and screenshots to the ci-results branch.
+      # Needed only to publish logs and screenshots to a ci-results branch.
       contents: write
     env:
       RESULTS: ${{ github.workspace }}/results
+      DEVICE: ${{ matrix.device }}
+      SUITE: ${{ matrix.suite }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,46 +62,35 @@ jobs:
             -derivedDataPath build ARCHS="$(uname -m)" CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee build.log | grep -E 'error:|warning:|BUILD' || { tail -40 build.log; exit 1; }
 
-      - name: Test the rules, engines, lessons, and puzzles
+      - name: Run the UI tests
+        timeout-minutes: 45
         run: |
-          set -o pipefail
-          swift test -c release -Xswiftc -enable-testing --package-path Packages/GameCore 2>&1 \
-            | tee core.log | grep -E 'error:|recorded an issue|Test run' || { tail -40 core.log; exit 1; }
-
-      - name: Test on an iPhone and an iPad
-        run: |
-          pick() {
-            xcrun simctl list devices available --json | python3 -c "
+          device=$(xcrun simctl list devices available --json | python3 -c "
           import json, sys
           found = [(runtime, device) for runtime, devices in json.load(sys.stdin)['devices'].items()
                    if 'iOS' in runtime for device in devices if sys.argv[1] in device['name']]
           newest = max(found, key=lambda item: [int(n) for n in item[0].split('iOS-')[1].split('-')])[0]
           device = next(d for r, d in found if r == newest)
           print(device['name'], newest, file=sys.stderr)
-          print(device['udid'])" "$1"
-          }
+          print(device['udid'])" "$DEVICE")
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device"
           set -o pipefail
           status=0
-          # One simulator at a time: these machines are too slow to start two at once.
-          for kind in iPhone iPad; do
-            device=$(pick "$kind")
-            xcrun simctl boot "$device"
-            xcrun simctl bootstatus "$device"
-            dark=UITests/GameTests/testChessInDarkLandscapeWithTurningBoard
-            for appearance in light dark; do
-              xcrun simctl ui "$device" appearance "$appearance"
-              if [ "$appearance" = dark ]; then choice="-only-testing:$dark"; else choice="-skip-testing:$dark"; fi
-              TEST_RUNNER_SCREENSHOT_DIR="$RESULTS" xcodebuild test-without-building \
-                -project ChessCheckers.xcodeproj -scheme ChessCheckers -derivedDataPath build \
-                -destination "id=$device" -collect-test-diagnostics never "$choice" \
-                2>&1 | tee -a test.log | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST" || status=1
-            done
-            xcrun simctl shutdown "$device"
-          done
+          run() {
+            xcrun simctl ui "$device" appearance "$1"; shift
+            TEST_RUNNER_SCREENSHOT_DIR="$RESULTS" xcodebuild test-without-building \
+              -project ChessCheckers.xcodeproj -scheme ChessCheckers -derivedDataPath build \
+              -destination "id=$device" -collect-test-diagnostics never "$@" \
+              2>&1 | tee -a test.log | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST" || status=1
+          }
+          dark=UITests/GameTests/testChessInDarkLandscapeWithTurningBoard
+          run light "-only-testing:UITests/$SUITE" "-skip-testing:$dark"
+          if [ "$SUITE" = GameTests ]; then run dark "-only-testing:$dark"; fi
           exit $status
 
       - name: Publish logs and screenshots
-        if: ${{ !cancelled() }}
+        if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -87,13 +98,14 @@ jobs:
           for image in *.png; do [ -e "$image" ] && sips -Z 1400 "$image" > /dev/null; done
           {
             echo "commit: $GITHUB_SHA"
-            echo "result: ${{ job.status }}"
-            grep -hE 'error:|recorded an issue|Test run with|\.swift.*warning:|BUILD|encountered an error|Test Case.*(passed|failed)|\*\* TEST' ../build.log ../core.log ../test.log 2>/dev/null | sort -u
+            echo "result: $DEVICE $SUITE ${{ job.status }}"
+            grep -hE 'error:|\.swift.*warning:|BUILD|encountered an error|Test Case.*(passed|failed)|\*\* TEST' ../build.log ../test.log 2>/dev/null | sort -u
             tail -30 ../test.log 2>/dev/null || true
-          } > summary.txt
-          git init -q -b ci-results
+          } > "summary-$DEVICE-$SUITE.txt"
+          branch="ci-results-$DEVICE-$SUITE"
+          git init -q -b "$branch"
           git add -A
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -q -m "Results for $GITHUB_SHA"
-          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" ci-results
+          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "$branch"

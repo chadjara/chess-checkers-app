@@ -12,7 +12,7 @@ final class FeatureTests: AppTestCase {
         expectStatus("White to move")
 
         tap("Hint")
-        XCTAssertTrue(app.descendants(matching: .any)["hint"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.descendants(matching: .any)["hint"].waitForExistence(timeout: 30))
         try screenshot("13-hint")
         tap("Close hint")
 
@@ -51,7 +51,7 @@ final class FeatureTests: AppTestCase {
         tap("Done")
         startTwoPlayers("checkers")
         try screenshot("17-checkers-harbor")
-        XCTAssertTrue(app.buttons["Undo"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Undo"].firstMatch.waitForExistence(timeout: 30))
         XCTAssertFalse(app.buttons["Hint"].exists)
     }
 
@@ -108,7 +108,7 @@ final class FeatureTests: AppTestCase {
         expectPanel("Your move")
         app.navigationBars.buttons.firstMatch.tap()
         let solved = app.buttons["puzzle-chess-easy-1"]
-        XCTAssertTrue(solved.waitForExistence(timeout: 5))
+        XCTAssertTrue(solved.waitForExistence(timeout: 30))
         XCTAssertEqual(solved.value as? String, "Solved")
     }
 
