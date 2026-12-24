@@ -1,235 +1,191 @@
 import GameCore
 import SwiftUI
 
-/// The "turn the board" preference for two players sharing a device.
-enum BoardTurning {
-    static let key = "turnsBoardAfterEachMove"
-}
-
-/// A two-player game on screen: the rules, the current selection, and the
-/// pieces as they are drawn while they move.
+/// A game on screen, between two people or against the computer.
 @MainActor
 @Observable
-final class GameSession<Position: GamePosition> {
+final class GameSession<Position: CoachedPosition> {
     typealias Move = Position.Move
 
     private(set) var game: Game<Position>
-    private(set) var legalMoves: [Move]
-    private(set) var selection = MoveSelection<Move>()
-    /// Moves to pick between when the squares alone do not settle it (promotion).
-    private(set) var choices: [Move] = []
-    /// The pieces as drawn, which can trail the game while a jump plays out.
-    private(set) var tracker: PieceTracker
-    /// The piece that moved last, drawn above the others.
-    private(set) var movingPiece: TrackedPiece.ID?
-    /// The player whose pieces are at the bottom of the board.
-    private(set) var bottomSide = Side.first
+    let board: BoardModel<Position>
+    let opponent: ComputerOpponent?
+    private(set) var hint: Hint<Move>?
+    private(set) var isFindingHint = false
+    private(set) var isThinking = false
     private(set) var saveFailed = false
 
-    var turnsBoard: Bool {
-        didSet {
-            UserDefaults.standard.set(turnsBoard, forKey: BoardTurning.key)
-            animate { updateBottomSide() }
-        }
-    }
-
     @ObservationIgnored private let saves: SavedGames
-    @ObservationIgnored private var playback: Task<Void, Never>?
+    @ObservationIgnored private let settings: AppSettings
+    @ObservationIgnored private var thinking: Task<Void, Never>?
+    @ObservationIgnored private var hinting: Task<Void, Never>?
 
-    init(_ game: Game<Position>, saves: SavedGames) {
+    init(
+        _ game: Game<Position> = Game(), against opponent: ComputerOpponent? = nil,
+        saves: SavedGames, settings: AppSettings
+    ) {
         self.game = game
+        self.opponent = opponent
         self.saves = saves
-        legalMoves = game.legalMoves
-        tracker = PieceTracker(game.position.layout)
-        turnsBoard = UserDefaults.standard.bool(forKey: BoardTurning.key)
-        updateBottomSide()
-        save()
+        self.settings = settings
+        let bottom = opponent?.side.opponent ?? (settings.turnsBoard ? game.position.sideToMove : .first)
+        board = BoardModel(game.position, lastMove: game.moves.last, bottomSide: bottom)
+        board.onMove = { [weak self] in self?.play($0) }
+        gameChanged()
     }
 
-    // MARK: What the board shows
+    // MARK: What the screen shows
 
     var kind: GameKind { Position.kind }
-    var targets: Set<BoardPoint> { selection.targets(in: legalMoves) }
-    var lastMove: Move? { game.moves.last }
+    var isComputersTurn: Bool { !game.isOver && game.position.sideToMove == opponent?.side }
 
-    /// True when a checkers player has a jump and so must take it.
-    var mustJump: Bool { legalMoves.contains { !$0.jumped.isEmpty } }
-
-    /// The pieces that can jump, pointed out when jumping is required.
-    var jumpers: Set<BoardPoint> {
-        Set(legalMoves.filter { !$0.jumped.isEmpty }.map { $0.points[0] })
-    }
+    /// The player who resigns when the button is tapped.
+    var resigningSide: Side { opponent?.side.opponent ?? game.position.sideToMove }
 
     var status: String {
         if let outcome = game.outcome { return outcome.title(in: kind) }
         let player = kind.name(of: game.position.sideToMove)
+        if isThinking { return String(localized: "\(player) is thinking") }
         if game.position.checkedKing != nil { return String(localized: "\(player) is in check") }
-        if mustJump { return String(localized: "\(player) must jump") }
+        if board.mustJump { return String(localized: "\(player) must jump") }
         return String(localized: "\(player) to move")
     }
 
-    // MARK: Choosing a move
-
-    func tap(_ point: BoardPoint) {
-        guard playback == nil, choices.isEmpty else { return }
-        let path = selection.path
-        let routes = legalMoves.filter { $0.points.starts(with: path) }
-        switch selection.tap(point, in: legalMoves) {
-        case .selected, .cleared:
-            putBack(from: path)
-        case .continues:
-            let step = path.count - 1
-            animate {
-                tracker.move(from: path[step], to: point)
-                if let route = routes.first(where: { $0.points[path.count] == point }) {
-                    tracker.remove(at: route.jumped[step])
-                }
-            }
-        case .play(let move):
-            play(move, stepsShown: path.count - 1)
-        case .choose(let moves):
-            choices = moves
-        }
-    }
-
-    /// Selects the piece under a drag. Returns false if it cannot move.
-    func beginDrag(at point: BoardPoint) -> Bool {
-        guard playback == nil, choices.isEmpty else { return false }
-        if selection.path.last == point { return true }
-        guard legalMoves.contains(where: { $0.points[0] == point }) else { return false }
-        tap(point)
-        return selection.path == [point]
-    }
-
-    func drop(at point: BoardPoint) {
-        if targets.contains(point) { tap(point) }
-    }
-
-    func choose(_ move: Move) {
-        choices = []
-        play(move, stepsShown: 0)
-    }
-
-    func cancelChoice() {
-        choices = []
-    }
-
-    /// Returns a piece that was partway through a jump to where it started.
-    private func putBack(from path: [BoardPoint]) {
-        guard path.count > 1 else { return }
-        animate { tracker.sync(to: game.position.layout, from: path.last, to: path.first) }
+    /// Undo needs a move by this device's player to take back.
+    var canUndo: Bool {
+        guard let opponent else { return game.canUndo }
+        if game.resignedBy != nil { return true }
+        let start = game.start.sideToMove
+        return game.moves.indices.contains { ($0.isMultiple(of: 2) ? start : start.opponent) != opponent.side }
     }
 
     // MARK: Changing the game
 
     func undo() {
-        let path = selection.path
-        stopPlayback()
-        guard path.count < 2 else {
-            // Partway through a jump, undo takes back only the unfinished jump.
-            selection = MoveSelection()
-            putBack(from: path)
-            return
-        }
-        let move = game.resignedBy == nil ? game.moves.last : nil
+        guard canUndo else { return }
+        stopWork()
+        // Partway through a jump, undo takes back only the unfinished jump.
+        if board.clearSelection() { return }
+        let resigned = game.resignedBy != nil
+        let move = resigned ? nil : game.moves.last
         guard game.undo() else { return }
+        // Against the computer, go back to the player's own turn.
+        while !resigned, game.position.sideToMove == opponent?.side, game.undo() {}
+        board.show(game.position, lastMove: game.moves.last, takingBack: move)
         gameChanged()
-        animate {
-            tracker.sync(to: game.position.layout, from: move?.points.last, to: move?.points.first)
-            updateBottomSide()
-        }
+        turnBoard()
     }
 
     func resign() {
-        let path = selection.path
-        stopPlayback()
-        guard (try? game.resign(game.position.sideToMove)) != nil else { return }
+        stopWork()
+        board.clearSelection()
+        guard (try? game.resign(resigningSide)) != nil else { return }
         gameChanged()
-        putBack(from: path)
     }
 
     func restart() {
-        stopPlayback()
+        stopWork()
         game.restart()
+        board.show(game.position)
         gameChanged()
-        animate {
-            tracker.sync(to: game.position.layout)
-            updateBottomSide()
-        }
+        turnBoard()
     }
 
-    private func play(_ move: Move, stepsShown: Int) {
+    /// Turns the board to match the setting, which applies only to two players.
+    func turnBoard() {
+        if opponent == nil { board.turn(to: settings.turnsBoard ? game.position.sideToMove : .first) }
+    }
+
+    /// Stops the computer when the game leaves the screen.
+    func pause() {
+        stopWork()
+    }
+
+    func resume() {
+        if thinking == nil, isComputersTurn { think() }
+    }
+
+    private func play(_ move: Move) {
         do {
             try game.play(move)
         } catch {
             assertionFailure("The board offered an illegal move: \(error)")
             return
         }
+        stopWork()
+        let turns = opponent == nil && settings.turnsBoard && !game.isOver
+        board.play(move, thenTurnTo: turns ? game.position.sideToMove : nil)
         gameChanged()
-        show(move, from: stepsShown)
-        AccessibilityNotification.Announcement(status).post()
+        let mover = kind.name(of: game.position.sideToMove.opponent)
+        let text = game.moveTexts.last ?? ""
+        AccessibilityNotification.Announcement("\(mover): \(text). \(status)").post()
     }
 
     private func gameChanged() {
-        selection = MoveSelection()
-        choices = []
-        legalMoves = game.legalMoves
-        save()
+        saveFailed = !saves.save(game, against: opponent)
+        board.isLocked = game.isOver || isComputersTurn
+        if isComputersTurn { think() }
     }
 
-    private func save() {
-        saveFailed = !saves.save(game)
-    }
+    // MARK: The computer
 
-    // MARK: Animation
-
-    /// Plays a move on the board, one jump at a time, then turns the board.
-    private func show(_ move: Move, from firstStep: Int) {
-        movingPiece = tracker.piece(at: move.points[firstStep])?.id
-        // The first step runs now, so a dropped piece settles from where it was let go.
-        advance(move, step: firstStep)
-        let laterSteps = (firstStep + 1)..<(move.points.count - 1)
-        let turns = turnsBoard && !game.isOver
-        guard !laterSteps.isEmpty || turns else { return }
-        playback = Task {
-            for step in laterSteps {
-                try? await Task.sleep(for: .milliseconds(230))
-                if Task.isCancelled { return }
-                advance(move, step: step)
-            }
-            if turns {
-                try? await Task.sleep(for: .milliseconds(450))
-                if Task.isCancelled { return }
-                animate { updateBottomSide() }
-            }
-            playback = nil
+    private func think() {
+        guard let opponent else { return }
+        isThinking = true
+        let game = game
+        thinking = Task {
+            // A short pause lets the player see their own move land.
+            async let pause: ()? = try? Task.sleep(for: .milliseconds(700))
+            let move = await ComputerPlayer(level: opponent.level).move(in: game)
+            _ = await pause
+            guard !Task.isCancelled, let move else { return }
+            thinking = nil
+            isThinking = false
+            play(move)
         }
     }
 
-    private func advance(_ move: Move, step: Int) {
-        let from = move.points[step]
-        let to = move.points[step + 1]
-        animate {
-            if step == move.points.count - 2 {
-                tracker.sync(to: game.position.layout, from: from, to: to)
-            } else {
-                tracker.move(from: from, to: to)
-                tracker.remove(at: move.jumped[step])
-            }
+    // MARK: The coach
+
+    func showHint() {
+        guard !isFindingHint, !game.isOver, !isComputersTurn else { return }
+        board.clearSelection()
+        isFindingHint = true
+        let game = game
+        hinting = Task {
+            let found = await Coach.hint(for: game)
+            guard !Task.isCancelled else { return }
+            isFindingHint = false
+            guard let found else { return }
+            withAnimation(.snappy) { hint = found }
+            board.arrow = found.move
+            AccessibilityNotification.Announcement(hintText ?? "").post()
         }
     }
 
-    private func stopPlayback() {
-        playback?.cancel()
-        playback = nil
+    func dismissHint() {
+        withAnimation(.snappy) { hint = nil }
+        board.arrow = nil
     }
 
-    private func updateBottomSide() {
-        bottomSide = turnsBoard ? game.position.sideToMove : .first
+    var hintTitle: String? {
+        hint.map { String(localized: "Try \(game.position.text(for: $0.move))") }
     }
 
-    private func animate(_ change: () -> Void) {
-        withAnimation(UIAccessibility.isReduceMotionEnabled ? nil : .snappy(duration: 0.28), change)
+    private var hintText: String? {
+        guard let hint, let hintTitle else { return nil }
+        return "\(hintTitle). \(hint.explanation)"
+    }
+
+    private func stopWork() {
+        thinking?.cancel()
+        thinking = nil
+        isThinking = false
+        hinting?.cancel()
+        hinting = nil
+        isFindingHint = false
+        hint = nil
+        board.arrow = nil
     }
 }
 

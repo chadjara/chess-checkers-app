@@ -1,0 +1,1225 @@
+[
+  {
+    "id": "fools-mate",
+    "game": "chess",
+    "title": "Fool's Mate",
+    "summary": "The fastest checkmate in chess: Black wins on move two.",
+    "learn": {
+      "side": "second",
+      "intro": "White is about to weaken the squares around the king. You play Black and punish it.",
+      "rounds": [
+        {
+          "start": null,
+          "steps": [
+            {
+              "move": "f2f3",
+              "note": "White opens the diagonal that leads to the king."
+            },
+            {
+              "move": "e7e5",
+              "note": "This pawn takes the center and opens a path for your queen."
+            },
+            {
+              "move": "g2g4",
+              "note": "Now nothing can block the diagonal from h4 to e1."
+            },
+            {
+              "move": "d8h4",
+              "note": "Checkmate. The queen attacks the king along the open diagonal, and White has no piece that can block or capture."
+            }
+          ],
+          "result": "checkmate"
+        }
+      ],
+      "finish": "Moving the f-pawn and g-pawn early is dangerous, because they shield the king's weakest diagonal."
+    },
+    "stop": {
+      "side": "first",
+      "intro": "You play White. The f-pawn has already moved, so the king's diagonal is open. Keep it safe.",
+      "stages": [
+        {
+          "start": null,
+          "lead": [
+            "f2f3",
+            "e7e5"
+          ],
+          "threat": {
+            "question": "Black's queen has its eye on one square that would give check. Tap it.",
+            "square": "h4",
+            "move": "d8h4",
+            "note": "From h4 the queen would check your king on e1."
+          },
+          "task": "Find a move that doesn't let the queen win.",
+          "answers": {
+            "e2e4": "Good. The king can now step to e2 if the queen checks, and you have a pawn in the center.",
+            "g2g3": "Good. This pawn guards h4, so the queen can't go there safely.",
+            "b1c3": "Good. After a check on h4, you can still block with the pawn on g3."
+          },
+          "otherwise": {
+            "isAccepted": true,
+            "note": "That's safe. After a check on h4, you can still block with the pawn on g3."
+          }
+        },
+        {
+          "start": null,
+          "lead": [
+            "f2f4",
+            "e7e5",
+            "f4e5",
+            "d7d6",
+            "e5d6",
+            "f8d6"
+          ],
+          "threat": {
+            "question": "White took two pawns and left the king's diagonal open. Where does Black want to put the queen?",
+            "square": "h4",
+            "move": "d8h4",
+            "note": "The queen on h4 and the bishop on d6 would attack together."
+          },
+          "task": "Find a move that stops the attack before it starts.",
+          "answers": {
+            "g1f3": "Best. The knight guards h4 and gets into the game at the same time.",
+            "g2g3": "Good. The pawn blocks the diagonal and guards h4."
+          },
+          "otherwise": {
+            "isAccepted": true,
+            "note": "That avoids checkmate. The knight move to f3 is even simpler, because it guards h4."
+          }
+        }
+      ],
+      "finish": "When the f-pawn has moved, check h4 (or h5 for Black) before every move."
+    }
+  },
+  {
+    "id": "scholars-mate",
+    "game": "chess",
+    "title": "Scholar's Mate",
+    "summary": "Queen and bishop team up against one weak square.",
+    "learn": {
+      "side": "first",
+      "intro": "The pawn on f7 is guarded only by the king. You play White and aim two pieces at it.",
+      "rounds": [
+        {
+          "start": null,
+          "steps": [
+            {
+              "move": "e2e4",
+              "note": "This opens paths for both your queen and your bishop."
+            },
+            {
+              "move": "e7e5",
+              "note": "Black takes a share of the center."
+            },
+            {
+              "move": "f1c4",
+              "note": "The bishop now points straight at f7."
+            },
+            {
+              "move": "b8c6",
+              "note": "A sound developing move."
+            },
+            {
+              "move": "d1h5",
+              "note": "Now the queen attacks f7 too. Two attackers, and only the king defends."
+            },
+            {
+              "move": "g8f6",
+              "note": "This attacks the queen but forgets about f7."
+            },
+            {
+              "move": "h5f7",
+              "note": "Checkmate. The queen can't be captured, because the bishop protects it, and the king has nowhere to go."
+            }
+          ],
+          "result": "checkmate"
+        }
+      ],
+      "finish": "It works only if the other side misses the threat. Bringing the queen out early can backfire against good defense."
+    },
+    "stop": {
+      "side": "second",
+      "intro": "You play Black. White's queen and bishop are both aiming at your king's weakest point.",
+      "stages": [
+        {
+          "start": null,
+          "lead": [
+            "e2e4",
+            "e7e5",
+            "f1c4",
+            "b8c6",
+            "d1h5"
+          ],
+          "threat": {
+            "question": "Which square are the queen and the bishop both attacking?",
+            "square": "f7",
+            "move": "h5f7",
+            "note": "The queen would take on f7 with checkmate, because the bishop protects it."
+          },
+          "task": "Find a move that protects f7 or blocks the queen.",
+          "answers": {
+            "g7g6": "Best. It blocks the queen's path to f7 and attacks the queen, so White must move it again.",
+            "d8e7": "Good. The queen now helps the king guard f7.",
+            "d8f6": "This works. The queen now helps the king guard f7.",
+            "g8h6": "This works. The knight now helps the king guard f7."
+          },
+          "otherwise": {
+            "isAccepted": true,
+            "note": "That holds, but g6 is stronger, because it also attacks the queen."
+          }
+        },
+        {
+          "start": null,
+          "lead": [
+            "e2e4",
+            "e7e5",
+            "f1c4",
+            "b8c6",
+            "d1h5",
+            "g7g6",
+            "h5f3"
+          ],
+          "threat": {
+            "question": "The queen moved but kept its plan. Which square is under attack again?",
+            "square": "f7",
+            "move": "f3f7",
+            "note": "The queen now attacks f7 straight down the f-file."
+          },
+          "task": "Stop the threat once more.",
+          "answers": {
+            "g8f6": "Best. The knight blocks the queen's path and gets into the game.",
+            "d8f6": "Good. This blocks the queen's path and offers to trade queens.",
+            "d8e7": "Good. The queen now helps the king guard f7.",
+            "g8h6": "This works. The knight now helps the king guard f7.",
+            "f7f6": "This works, though it takes the best square away from your knight.",
+            "f7f5": "This works. The pawn has left f7, so the checkmate is gone."
+          },
+          "otherwise": {
+            "isAccepted": true,
+            "note": "That holds, but blocking with the knight on f6 is stronger."
+          }
+        }
+      ],
+      "finish": "Once the threat is stopped, White's early queen becomes a target."
+    }
+  },
+  {
+    "id": "back-rank",
+    "game": "chess",
+    "title": "Back-Rank Mate",
+    "summary": "A king trapped behind its own pawns has no way out.",
+    "learn": {
+      "side": "first",
+      "intro": "Black's king has no escape square, because its own pawns are in the way. Your two rooks share the d-file.",
+      "rounds": [
+        {
+          "start": "r2r2k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1",
+          "steps": [
+            {
+              "move": "d2d8",
+              "note": "This trades a rook with check, so Black must take back."
+            },
+            {
+              "move": "a8d8",
+              "note": "This is the only legal move."
+            },
+            {
+              "move": "d1d8",
+              "note": "Checkmate. The rook covers the whole back row, and Black's own pawns block the way out."
+            }
+          ],
+          "result": "checkmate"
+        }
+      ],
+      "finish": "Count attackers and defenders on the back row. Here you had two rooks aimed at d8, and Black had only one piece left to guard it."
+    },
+    "stop": {
+      "side": "first",
+      "intro": "You play the side with the trapped king. A little room is all it needs.",
+      "stages": [
+        {
+          "start": "4r1k1/1R3ppp/8/8/8/8/P4PPP/6K1 w - - 0 1",
+          "lead": [],
+          "threat": {
+            "question": "You play White. Tap the square where Black's rook would give checkmate.",
+            "square": "e1",
+            "move": "e8e1",
+            "note": "On e1 the rook would attack your king along the back row, and your own pawns would block the way out."
+          },
+          "task": "Give the king a way out, or guard the back row.",
+          "answers": {
+            "h2h3": "Good. The king can now escape to h2.",
+            "g2g3": "Good. The king can now escape to g2.",
+            "h2h4": "Good. The king can now escape to h2.",
+            "g2g4": "Good. The king can now escape to g2.",
+            "f2f3": "Good. The king can now escape to f2.",
+            "f2f4": "Good. The king can now escape to f2.",
+            "g1f1": "Good. The king now guards e1 itself.",
+            "b7b1": "Good. The rook now guards the back row."
+          },
+          "otherwise": {
+            "isAccepted": true,
+            "note": "That stops the checkmate."
+          }
+        },
+        {
+          "start": "r2r2k1/5ppp/8/8/8/8/3R1PPP/3R2K1 b - - 0 1",
+          "lead": [],
+          "threat": {
+            "question": "You play Black. Where does White want to trade rooks and break in?",
+            "square": "d8",
+            "move": "d2d8",
+            "note": "White takes on d8, you take back, and the second rook takes with checkmate."
+          },
+          "task": "Get out of the way of both rooks.",
+          "answers": {
+            "d8d2": "Best. You trade first, so White has only one rook left on the d-file.",
+            "d8e8": "Good. The rook leaves the d-file, and your two rooks protect each other.",
+            "d8f8": "Good. The rook leaves the d-file, and your two rooks protect each other.",
+            "d8b8": "Good. The rook leaves the d-file, and your two rooks protect each other.",
+            "d8c8": "Good. The rook leaves the d-file, and your two rooks protect each other."
+          },
+          "otherwise": {
+            "isAccepted": true,
+            "note": "That stops the checkmate."
+          }
+        }
+      ],
+      "finish": "Moving one pawn in front of a castled king often prevents this for the rest of the game."
+    }
+  },
+  {
+    "id": "smothered-mate",
+    "game": "chess",
+    "title": "Smothered Mate",
+    "summary": "A lone knight checkmates a king boxed in by its own pieces.",
+    "learn": {
+      "side": "first",
+      "intro": "Black's king is in the corner. You will give up your queen to seal it in.",
+      "rounds": [
+        {
+          "start": "r3r2k/1b4pp/8/6N1/2Q5/7P/5PPK/8 w - - 0 1",
+          "steps": [
+            {
+              "move": "g5f7",
+              "note": "Check. The king has one square to go to."
+            },
+            {
+              "move": "h8g8",
+              "note": "This is the only legal move."
+            },
+            {
+              "move": "f7h6",
+              "note": "Check from the knight and the queen at once. Only a king move can answer two checks."
+            },
+            {
+              "move": "g8h8",
+              "note": "Stepping to f8 would allow the queen to give checkmate on f7."
+            },
+            {
+              "move": "c4g8",
+              "note": "The surprise: you offer the queen. The king can't take it, because the knight protects it."
+            },
+            {
+              "move": "e8g8",
+              "note": "The rook must take, and now the king has no free squares."
+            },
+            {
+              "move": "h6f7",
+              "note": "Checkmate. Knights jump over pieces, so the wall around the king doesn't help."
+            }
+          ],
+          "result": "checkmate"
+        }
+      ],
+      "finish": "The pattern to remember: check, double check, queen sacrifice, knight mate."
+    },
+    "stop": {
+      "side": "second",
+      "intro": "You play Black. White's queen and knight are lined up against your cornered king.",
+      "stages": [
+        {
+          "start": "r3r2k/1b4pp/8/6N1/2Q5/7P/5PPK/8 b - - 0 1",
+          "lead": [],
+          "threat": {
+            "question": "Tap the square where the knight wants to give check.",
+            "square": "f7",
+            "move": "g5f7",
+            "note": "A check on f7 starts the whole combination."
+          },
+          "task": "Break up the attack before it begins.",
+          "answers": {
+            "h7h6": "Good. You attack the knight and give the king a square on h7.",
+            "h7h5": "Good. After the check, the king can step up to h7.",
+            "e8e7": "Good. The rook guards f7, so the knight can't land there safely.",
+            "e8f8": "Good. The rook guards f7, so the knight can't land there safely.",
+            "b7d5": "This stops the checkmate by blocking the queen, though it costs the bishop."
+          },
+          "otherwise": {
+            "isAccepted": true,
+            "note": "That stops the checkmate."
+          }
+        },
+        {
+          "start": "r4r1k/1b4pp/8/6N1/2Q5/7P/5PPK/8 w - - 0 1",
+          "lead": [
+            "g5f7"
+          ],
+          "threat": {
+            "question": "The knight has landed. If your king steps aside, where does the knight go next?",
+            "square": "h6",
+            "move": "f7h6",
+            "note": "From h6 the knight and the queen would both give check, and the queen sacrifice follows."
+          },
+          "task": "You are in check. Choose carefully.",
+          "answers": {
+            "f8f7": "Right. You give up the rook for the knight, but the attack is over. Losing a little is better than checkmate."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That allows the attack to continue."
+          }
+        }
+      ],
+      "finish": "When a knight and queen aim at your cornered king, make room for it or remove the knight early."
+    }
+  },
+  {
+    "id": "legals-mate",
+    "game": "chess",
+    "title": "Légal's Mate",
+    "summary": "White ignores a pin, gives up the queen, and wins with three small pieces.",
+    "learn": {
+      "side": "first",
+      "intro": "Black's bishop will pin your knight to your queen. The pin turns out to be an illusion.",
+      "rounds": [
+        {
+          "start": null,
+          "steps": [
+            {
+              "move": "e2e4",
+              "note": "Take space in the center."
+            },
+            {
+              "move": "e7e5",
+              "note": "Black does the same."
+            },
+            {
+              "move": "g1f3",
+              "note": "This attacks the pawn on e5."
+            },
+            {
+              "move": "d7d6",
+              "note": "The pawn is protected."
+            },
+            {
+              "move": "f1c4",
+              "note": "The bishop aims at f7."
+            },
+            {
+              "move": "c8g4",
+              "note": "The bishop pins your knight: if it moves, your queen can be taken."
+            },
+            {
+              "move": "b1c3",
+              "note": "A second knight joins. It can jump to d5 later."
+            },
+            {
+              "move": "g7g6",
+              "note": "A slow move, and a mistake here."
+            },
+            {
+              "move": "f3e5",
+              "note": "You move the pinned knight anyway and offer the queen."
+            },
+            {
+              "move": "g4d1",
+              "note": "Black can't resist the queen."
+            },
+            {
+              "move": "c4f7",
+              "note": "Check. The king has only one square."
+            },
+            {
+              "move": "e8e7",
+              "note": "This is the only legal move."
+            },
+            {
+              "move": "c3d5",
+              "note": "Checkmate. The two knights and the bishop cover every square around the king."
+            }
+          ],
+          "result": "checkmate"
+        }
+      ],
+      "finish": "A pin to the queen isn't absolute. If moving the pinned piece leads to checkmate, the queen doesn't matter."
+    },
+    "stop": {
+      "side": "second",
+      "intro": "You play Black. White has just moved a knight that looked pinned. Think before you take anything.",
+      "stages": [
+        {
+          "start": null,
+          "lead": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "d7d6",
+            "f1c4",
+            "c8g4",
+            "b1c3",
+            "g7g6",
+            "f3e5"
+          ],
+          "threat": {
+            "question": "White offers the queen. Tap the square where the bishop would give the first check if you took it.",
+            "square": "f7",
+            "move": "c4f7",
+            "note": "After the check on f7, your king must step to e7, and the other knight gives checkmate from d5."
+          },
+          "task": "Find a move that doesn't lose to the trick.",
+          "answers": {
+            "d6e5": "Best. You take the knight, which removes one of the three attackers. White wins your bishop back, so the damage is small.",
+            "g4e6": "Good. The bishop saves itself and guards f7."
+          },
+          "otherwise": {
+            "isAccepted": true,
+            "note": "That avoids checkmate, but taking the knight on e5 is stronger."
+          }
+        },
+        {
+          "start": null,
+          "lead": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "d7d6",
+            "f1c4",
+            "c8g4",
+            "b1c3"
+          ],
+          "threat": {
+            "question": "One move earlier, the trick isn't ready yet. Which square next to your king does White's bishop attack?",
+            "square": "f7",
+            "move": "c4f7",
+            "note": "Everything in this trick depends on the bishop giving check on f7."
+          },
+          "task": "Find a developing move that takes the sting out of it.",
+          "answers": {
+            "g8f6": "Good. The knight covers d5, so the final checkmate no longer works.",
+            "b8c6": "Good. The knight helps protect e5.",
+            "f8e7": "Good. If the bishop checks on f7, your king can now step to f8.",
+            "g4f3": "Good. Trading the knight ends the idea, because it can't jump to e5.",
+            "b8d7": "Good. The knight helps protect e5."
+          },
+          "otherwise": {
+            "isAccepted": true,
+            "note": "That's playable. Developing a knight is the most useful way to be ready."
+          }
+        }
+      ],
+      "finish": "Before you take a free queen, ask what it is trying to distract you from."
+    }
+  },
+  {
+    "id": "opera-game",
+    "game": "chess",
+    "title": "Morphy's Opera Game",
+    "summary": "Paul Morphy's 1858 win in Paris shows how fast development beats extra pawns.",
+    "learn": {
+      "side": "first",
+      "intro": "You play Morphy as White. Bring every piece into the attack, and don't count what you give up.",
+      "rounds": [
+        {
+          "start": null,
+          "steps": [
+            {
+              "move": "e2e4",
+              "note": "Open the center."
+            },
+            {
+              "move": "e7e5",
+              "note": "Black does the same."
+            },
+            {
+              "move": "g1f3",
+              "note": "Develop a knight and attack e5."
+            },
+            {
+              "move": "d7d6",
+              "note": "This protects e5 but shuts in the bishop on f8."
+            },
+            {
+              "move": "d2d4",
+              "note": "Attack the center a second time."
+            },
+            {
+              "move": "c8g4",
+              "note": "Black pins the knight, but this costs time."
+            },
+            {
+              "move": "d4e5",
+              "note": "Take the pawn. The pin will not hold."
+            },
+            {
+              "move": "g4f3",
+              "note": "Black gives up the bishop to avoid losing a pawn."
+            },
+            {
+              "move": "d1f3",
+              "note": "Take back with the queen, which is now in play."
+            },
+            {
+              "move": "d6e5",
+              "note": "Black takes the pawn back."
+            },
+            {
+              "move": "f1c4",
+              "note": "Queen and bishop both aim at f7. Checkmate is threatened."
+            },
+            {
+              "move": "g8f6",
+              "note": "The knight blocks the queen."
+            },
+            {
+              "move": "f3b3",
+              "note": "Now the queen attacks both f7 and b7."
+            },
+            {
+              "move": "d8e7",
+              "note": "This guards f7, but the queen blocks the bishop on f8."
+            },
+            {
+              "move": "b1c3",
+              "note": "Morphy develops instead of taking a pawn."
+            },
+            {
+              "move": "c7c6",
+              "note": "The queen now guards b7."
+            },
+            {
+              "move": "c1g5",
+              "note": "This pins the knight on f6 to the queen."
+            },
+            {
+              "move": "b7b5",
+              "note": "Black tries to push the bishop away."
+            },
+            {
+              "move": "c3b5",
+              "note": "Give up the knight to open lines toward the king."
+            },
+            {
+              "move": "c6b5",
+              "note": "Black accepts."
+            },
+            {
+              "move": "c4b5",
+              "note": "Check. The bishop joins the attack."
+            },
+            {
+              "move": "b8d7",
+              "note": "The knight blocks the check, but it is now pinned."
+            },
+            {
+              "move": "e1c1",
+              "note": "Castling puts a rook on the d-file at once."
+            },
+            {
+              "move": "a8d8",
+              "note": "Black protects the pinned knight."
+            },
+            {
+              "move": "d1d7",
+              "note": "Give up a rook to remove the defender."
+            },
+            {
+              "move": "d8d7",
+              "note": "The new piece on d7 is pinned as well."
+            },
+            {
+              "move": "h1d1",
+              "note": "The last piece joins in. Every White piece is working."
+            },
+            {
+              "move": "e7e6",
+              "note": "Black offers to trade queens."
+            },
+            {
+              "move": "b5d7",
+              "note": "Check, and a defender is gone."
+            },
+            {
+              "move": "f6d7",
+              "note": "The knight takes back, but leaving f6 opens the bishop's line from g5 to d8."
+            },
+            {
+              "move": "b3b8",
+              "note": "Check. The queen offers herself to pull the knight away."
+            },
+            {
+              "move": "d7b8",
+              "note": "This is the only legal move."
+            },
+            {
+              "move": "d1d8",
+              "note": "Checkmate. The rook is protected by the bishop on g5, and Black's extra pieces never moved."
+            }
+          ],
+          "result": "checkmate"
+        }
+      ],
+      "finish": "At the end, Black still had a bishop and a rook on their starting squares. Development decided the game."
+    },
+    "stop": {
+      "side": "second",
+      "intro": "You play Black. Morphy's opponents went wrong by falling behind. You can do better.",
+      "stages": [
+        {
+          "start": null,
+          "lead": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "d7d6",
+            "d2d4"
+          ],
+          "threat": {
+            "question": "Which of your pawns does White attack twice?",
+            "square": "e5",
+            "move": "d4e5",
+            "note": "The pawn on d4 and the knight both attack e5, and only your pawn on d6 protects it."
+          },
+          "task": "Morphy's opponents pinned the knight here and fell behind. Protect e5, trade the pawn, or strike back.",
+          "answers": {
+            "e5d4": "Good. You trade the pawn before it can be won.",
+            "g8f6": "Good. You develop and attack the pawn on e4 in return.",
+            "b8d7": "Good. The knight adds a second defender to e5.",
+            "b8c6": "Good. The knight adds a second defender to e5.",
+            "f7f6": "This holds e5, though it takes the best square away from your knight.",
+            "d8e7": "This protects e5, though the queen gets in the way of your bishop.",
+            "d8f6": "This protects e5, though the queen takes your knight's best square."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That leaves e5 attacked twice and protected once."
+          }
+        },
+        {
+          "start": null,
+          "lead": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "d7d6",
+            "d2d4",
+            "c8g4",
+            "d4e5",
+            "g4f3",
+            "d1f3",
+            "d6e5",
+            "f1c4",
+            "g8f6",
+            "f3b3"
+          ],
+          "threat": {
+            "question": "The queen has moved to b3. Which square next to your king do the queen and bishop both attack?",
+            "square": "f7",
+            "move": "c4f7",
+            "note": "A check on f7 would win a pawn and drag your king into the open."
+          },
+          "task": "Protect f7, or give your king room to escape. White may still win the pawn on b7, but your king will be safe.",
+          "answers": {
+            "d8e7": "This is what Morphy's opponents played. It guards f7.",
+            "d8d7": "This guards f7, so the king is safe.",
+            "d8d6": "This doesn't guard f7 directly, but it gives your king room, so there is no checkmate.",
+            "f8e7": "This gives your king room to escape, so there is no checkmate.",
+            "f8d6": "This gives your king room to escape, so there is no checkmate.",
+            "f8c5": "This gives your king room to escape, so there is no checkmate.",
+            "d8d4": "This gives your king room to escape, so there is no checkmate."
+          },
+          "otherwise": {
+            "isAccepted": true,
+            "note": "That avoids checkmate."
+          }
+        }
+      ],
+      "finish": "Develop quickly, protect the center, and get your king to safety. That is the whole defense."
+    }
+  },
+  {
+    "id": "two-for-one",
+    "game": "checkers",
+    "title": "Two-for-One Shot",
+    "summary": "Give up one piece so that the forced jump lets you take two.",
+    "learn": {
+      "side": "first",
+      "intro": "Jumps must be taken. That rule lets you decide where the other side's pieces go.",
+      "rounds": [
+        {
+          "start": "B:W13,14,16,23,25,32:B1,3,4,5,7",
+          "steps": [
+            {
+              "move": "7-11",
+              "note": "You play Dark and offer this piece. Light has to take it."
+            },
+            {
+              "move": "16x7",
+              "note": "This jump is forced."
+            },
+            {
+              "move": "3x10x17",
+              "note": "Two jumps in one turn. You gave one piece and took two."
+            }
+          ],
+          "result": "winsPieces"
+        },
+        {
+          "start": "B:W20,21,22,23,27,30,32:B1,4,5,8,9,14,15",
+          "steps": [
+            {
+              "move": "14-18",
+              "note": "Offer this piece right next to two of Light's."
+            },
+            {
+              "move": "23x14",
+              "note": "This is the only jump Light has, so it is forced."
+            },
+            {
+              "move": "9x18x25",
+              "note": "Two jumps again. The count is one piece lost and two taken."
+            }
+          ],
+          "result": "winsPieces"
+        }
+      ],
+      "finish": "Look for shots by asking: if I put a piece here, where will the forced jump land?"
+    },
+    "stop": {
+      "side": "second",
+      "intro": "You play Dark. Light is looking for a shot of its own.",
+      "stages": [
+        {
+          "start": "B:W21,23,24,28,29,31,32:B1,2,3,4,8,15,16",
+          "lead": [],
+          "threat": {
+            "question": "Tap the square where Light wants to offer a piece.",
+            "square": "19",
+            "move": "24-19",
+            "note": "Your piece on 15 would have to jump it, and Light would then take two in one turn."
+          },
+          "task": "Move so that the shot no longer works.",
+          "answers": {
+            "8-12": "Good. With your piece on 12, Light's second jump has nowhere to land.",
+            "16-20": "Good. The piece on 16 is out of the double jump, and it attacks the piece on 24."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That doesn't stop the shot."
+          }
+        },
+        {
+          "start": "B:W21,22,24,26,28,30,32:B1,2,3,9,11,14,16",
+          "lead": [],
+          "threat": {
+            "question": "This one is better hidden. Where does Light want to offer a piece?",
+            "square": "18",
+            "move": "22-18",
+            "note": "Your piece on 14 would have to jump it, and Light would then jump two of yours."
+          },
+          "task": "Only one move saves everything.",
+          "answers": {
+            "16-20": "Right. With the piece on 16 gone, Light's double jump becomes a single one, and your piece on 20 can jump next."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That doesn't stop the shot."
+          }
+        }
+      ],
+      "finish": "Pieces with empty squares behind them are what make double jumps possible. Keep the gaps closed."
+    }
+  },
+  {
+    "id": "set-a-trap",
+    "game": "checkers",
+    "title": "Forced-Jump Trap",
+    "summary": "Use two forced jumps to drag a piece to exactly the wrong square.",
+    "learn": {
+      "side": "second",
+      "intro": "You play Light. You will let Dark take two pieces, and even get a king, because every jump is forced.",
+      "rounds": [
+        {
+          "start": "W:W13,20,21,25,29,30,32:B1,6,7,10,11,14,24",
+          "steps": [
+            {
+              "move": "32-27",
+              "note": "Offer the first piece. Dark's piece on 24 has to jump."
+            },
+            {
+              "move": "24x31",
+              "note": "Forced. Dark gets a king, but not for long."
+            },
+            {
+              "move": "30-26",
+              "note": "Offer the second piece. The new king has to jump right back out."
+            },
+            {
+              "move": "31x22",
+              "note": "Forced again. The king lands next to your piece on 25."
+            },
+            {
+              "move": "25x18x9x2",
+              "note": "Three jumps in one turn, and your piece becomes a king."
+            }
+          ],
+          "result": "winsPieces"
+        }
+      ],
+      "finish": "You gave up two and took three, one of them a king. Because jumps are forced, you knew every reply in advance."
+    },
+    "stop": {
+      "side": "first",
+      "intro": "You play the side being lured. Look one jump further than the bait.",
+      "stages": [
+        {
+          "start": "W:W5,15,18,23,24,29:B1,3,7,8,16",
+          "lead": [],
+          "threat": {
+            "question": "You play Light. Tap the square where Dark wants to offer a piece.",
+            "square": "19",
+            "move": "16-19",
+            "note": "Your piece on 23 would have to jump it. That starts a chain of forced jumps that ends with three of yours gone."
+          },
+          "task": "Break the chain.",
+          "answers": {
+            "15-10": "Good. You trade pieces first, and the trap has nothing left to catch.",
+            "24-20": "Good. The piece on 24 steps out of the chain.",
+            "24-19": "Good. You take the square Dark needs for the bait."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That doesn't stop the trap."
+          }
+        },
+        {
+          "start": "B:W15,17,19,24,31:B3,6,8,12",
+          "lead": [],
+          "threat": {
+            "question": "Now you play Dark. Tap the square where Light wants to offer a piece.",
+            "square": "11",
+            "move": "15-11",
+            "note": "Your piece on 8 would have to jump it, and Light would then jump two of yours and land on your back row."
+          },
+          "task": "Only one move holds.",
+          "answers": {
+            "6-9": "Right. With the piece on 6 gone, Light can only trade one piece for one."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That doesn't stop the trap."
+          }
+        }
+      ],
+      "finish": "Before taking or allowing a jump, picture where the jumping piece will land."
+    }
+  },
+  {
+    "id": "breakthrough",
+    "game": "checkers",
+    "title": "Breaking Through for a King",
+    "summary": "Give up a piece to open the last row.",
+    "learn": {
+      "side": "second",
+      "intro": "You play Light. Dark's back row has only a few guards left. Move one of them out of the way.",
+      "rounds": [
+        {
+          "start": "W:WK2,10,12,21,29,30:B1,3,8,13,K27",
+          "steps": [
+            {
+              "move": "10-7",
+              "note": "Offer a piece to the guard on 3."
+            },
+            {
+              "move": "3x10",
+              "note": "Forced. The guard has left the back row."
+            },
+            {
+              "move": "12x3",
+              "note": "You jump back and land on the square the guard was protecting. That's a new king."
+            }
+          ],
+          "result": "crowned"
+        },
+        {
+          "start": "W:W25,26,27,28,30,32:B3,4,8,9,11,18,19",
+          "steps": [
+            {
+              "move": "26-23",
+              "note": "A bigger version. Offer a piece in the center."
+            },
+            {
+              "move": "19x26",
+              "note": "This jump is forced."
+            },
+            {
+              "move": "30x23x14x5",
+              "note": "Three jumps carry your piece to the edge, one step from the last row."
+            },
+            {
+              "move": "3-7",
+              "note": "Dark can't reach your piece in time."
+            },
+            {
+              "move": "5-1",
+              "note": "You have a king, and you are ahead."
+            }
+          ],
+          "result": "crowned"
+        }
+      ],
+      "finish": "A guard that has to jump is no longer guarding. That is the key to breaking through."
+    },
+    "stop": {
+      "side": "first",
+      "intro": "You play the side whose back row is under attack.",
+      "stages": [
+        {
+          "start": "B:WK2,10,12,21,29:B1,3,8,18,K27",
+          "lead": [],
+          "threat": {
+            "question": "You play Dark. Tap the square where Light wants to offer a piece to your guard on 3.",
+            "square": "7",
+            "move": "10-7",
+            "note": "Your guard would have to jump, and Light's piece on 12 would jump into the empty square."
+          },
+          "task": "Find the one move that keeps the door shut.",
+          "answers": {
+            "8-11": "Right. With nothing on 8 to jump, Light's piece on 12 can't get through."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That leaves the door open."
+          }
+        },
+        {
+          "start": "W:W18,20,21,24,25,30,32:B3,4,6,8,11,13,16",
+          "lead": [],
+          "threat": {
+            "question": "Now you play Light. Tap the square where Dark wants to offer a piece.",
+            "square": "19",
+            "move": "16-19",
+            "note": "Your piece on 24 would have to jump it, and Dark would use the gap to break through."
+          },
+          "task": "Stay out of trouble.",
+          "answers": {
+            "18-14": "Good. This piece gets out of the way and heads for a king of its own.",
+            "25-22": "Good. This fills a gap that Dark needs for the breakthrough."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That doesn't stop the breakthrough."
+          }
+        }
+      ],
+      "finish": "A piece that breaks through becomes a king, so stop runners while they are still in the middle of the board."
+    }
+  },
+  {
+    "id": "back-row",
+    "game": "checkers",
+    "title": "Holding the Back Row",
+    "summary": "Pieces left at home stop kings and catch runners.",
+    "learn": {
+      "side": "first",
+      "intro": "You play Dark. Squares 1 to 4 are where Light's pieces would become kings. Your guards there work as a team.",
+      "rounds": [
+        {
+          "start": "B:W10,12,21,23,26,28,29,32:B1,2,3,8,13,16",
+          "steps": [
+            {
+              "move": "2-7",
+              "note": "One guard steps up and attacks the runner on 10."
+            },
+            {
+              "move": "10-6",
+              "note": "The runner tries to slip past."
+            },
+            {
+              "move": "1x10",
+              "note": "The guard that stayed home catches it."
+            }
+          ],
+          "result": "winsPieces"
+        },
+        {
+          "start": "B:W11,17,20,21,25,28,29,30,31,32:B1,2,3,4,5,9,10,12,14",
+          "steps": [
+            {
+              "move": "3-8",
+              "note": "The same idea on the other side. This guard attacks the runner on 11."
+            },
+            {
+              "move": "11-7",
+              "note": "The runner steps past it."
+            },
+            {
+              "move": "2x11",
+              "note": "The guard on 2 was waiting."
+            }
+          ],
+          "result": "winsPieces"
+        }
+      ],
+      "finish": "One guard attacks and another waits. If they all leave, runners become kings."
+    },
+    "stop": {
+      "side": "second",
+      "intro": "You play the side with guards at home. Find the move that keeps them useful.",
+      "stages": [
+        {
+          "start": "W:WK2,13,29,30,32:B1,6,9,19,24",
+          "lead": [],
+          "threat": {
+            "question": "You play Light. Dark has two pieces close to your back row. Tap the square the piece on 19 wants to reach.",
+            "square": "23",
+            "move": "19-23",
+            "note": "From 23 it would be two steps from a king, with another piece right beside it."
+          },
+          "task": "Find the move that shuts both pieces out.",
+          "answers": {
+            "30-26": "Right. This guard covers 23, and your guard on 32 stays home to block the other side."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That lets a Dark piece through to become a king."
+          }
+        },
+        {
+          "start": "B:W11,14,24,25,30,32:B3,4,8,13,15",
+          "lead": [],
+          "threat": {
+            "question": "Now you play Dark. Tap the square the piece on 14 wants to run to.",
+            "square": "10",
+            "move": "14-10",
+            "note": "From 10 the piece would be close to becoming a king."
+          },
+          "task": "Your guards on 3 and 4 are doing their job. Which other piece should move?",
+          "answers": {
+            "15-18": "Right. The guards stay home, and your piece on 8 can now jump the one on 11."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That gives up more than it needs to."
+          }
+        }
+      ],
+      "finish": "Move your other pieces first. Leave the back row only when you have a clear reason."
+    }
+  },
+  {
+    "id": "two-kings",
+    "game": "checkers",
+    "title": "Two Kings Against One",
+    "summary": "How to corner a lone king when it has nowhere left to hide.",
+    "learn": {
+      "side": "second",
+      "intro": "You play Light with two kings. One holds a corner, and the other walks across the board to close the net.",
+      "rounds": [
+        {
+          "start": "W:WK1,K28:BK5",
+          "steps": [
+            {
+              "move": "28-24",
+              "note": "Bring the far king toward the center."
+            },
+            {
+              "move": "5-9",
+              "note": "The lone king leaves the edge."
+            },
+            {
+              "move": "24-19",
+              "note": "Keep coming."
+            },
+            {
+              "move": "9-14",
+              "note": "It heads for the middle."
+            },
+            {
+              "move": "19-15",
+              "note": "Now your king controls the center."
+            },
+            {
+              "move": "14-17",
+              "note": "It has to turn away."
+            },
+            {
+              "move": "15-18",
+              "note": "Follow it toward the side."
+            },
+            {
+              "move": "17-21",
+              "note": "It has reached the edge."
+            },
+            {
+              "move": "18-22",
+              "note": "Step right next to it. Both of its squares are now beside your king."
+            },
+            {
+              "move": "21-25",
+              "note": "Going back to 17 would be no better. You could jump it there too."
+            },
+            {
+              "move": "22x29",
+              "note": "You win. Dark has no pieces left."
+            }
+          ],
+          "result": "winsGame"
+        }
+      ],
+      "finish": "Use the center to push the king to the side, then take away its last safe square."
+    },
+    "stop": {
+      "side": "first",
+      "intro": "Two kings against one is nearly always lost, so the real defense comes earlier: stop the second king from appearing.",
+      "stages": [
+        {
+          "start": "B:WK3,19:BK8",
+          "lead": [],
+          "threat": {
+            "question": "You play Dark. Tap the Light piece that wants to become a second king.",
+            "square": "19",
+            "move": "3x12",
+            "note": "Light's other piece is still an ordinary one. But look at 3 first: Light's king there is ready to jump yours."
+          },
+          "task": "Save your king and stop the piece on 19.",
+          "answers": {
+            "8-11": "Right. Your king is safe, and the piece on 19 can't move without being jumped."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That lets Light get two kings."
+          }
+        },
+        {
+          "start": "B:WK10,19:BK11",
+          "lead": [],
+          "threat": {
+            "question": "Again, tap the piece that wants to become a second king.",
+            "square": "19",
+            "move": "10-6",
+            "note": "Light would keep the king safe and then walk the piece on 19 home."
+          },
+          "task": "Find the move that attacks two pieces at once.",
+          "answers": {
+            "11-15": "Right. Your king attacks both Light pieces, so one of them will be jumped."
+          },
+          "otherwise": {
+            "isAccepted": false,
+            "note": "That lets Light win with two kings."
+          }
+        }
+      ],
+      "finish": "One king against one is usually a draw. Trade or catch the last ordinary piece while you can."
+    }
+  }
+]

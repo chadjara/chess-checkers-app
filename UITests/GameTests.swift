@@ -1,74 +1,14 @@
 import XCTest
 
-/// Plays both games through the real interface and takes screenshots.
+/// Plays both games between two people.
 @MainActor
-final class TwoPlayerTests: XCTestCase {
-    private let app = XCUIApplication()
-
-    override func setUp() async throws {
-        continueAfterFailure = false
-        XCUIDevice.shared.orientation = .portrait
-    }
-
-    // MARK: Helpers
-
-    /// Launches with only the given saved games, written as slot, start, and moves.
-    private func launch(chess: (String, [String])? = nil, checkers: (String, [String])? = nil) throws {
-        var saves: [String: Any] = [:]
-        for (kind, game) in [("chess", chess), ("checkers", checkers)] {
-            guard let game else { continue }
-            saves["\(kind)-two-player"] = [
-                "version": 1, "kind": kind, "start": game.0, "moves": game.1,
-            ] as [String: Any]
-        }
-        let json = try JSONSerialization.data(withJSONObject: saves)
-        app.launchEnvironment["TEST_SAVES"] = String(decoding: json, as: UTF8.self)
-        app.launch()
-    }
-
-    private func tap(_ identifier: String) {
-        let button = app.buttons[identifier].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 10), "Missing \(identifier)")
-        button.tap()
-    }
-
-    private func square(_ name: String) -> XCUIElement { app.buttons["square-\(name)"] }
-
-    private func play(_ squares: String...) {
-        for name in squares { tap("square-\(name)") }
-    }
-
-    private func expect(_ name: String, _ content: String, line: UInt = #line) {
-        expect(square(name), "label", "\(name), \(content)", line: line)
-    }
-
-    private func expectStatus(_ text: String, line: UInt = #line) {
-        expect(app.staticTexts["status"], "label", text, line: line)
-    }
-
-    private func expect(_ element: XCUIElement, _ key: String, _ value: String, line: UInt) {
-        let matches = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "\(key) == %@", value), object: element)
-        let result = XCTWaiter().wait(for: [matches], timeout: 8)
-        let found = element.exists ? element.label : "nothing"
-        XCTAssertEqual(result, .completed, "Expected \(value), found \(found)", line: line)
-    }
-
-    private func screenshot(_ name: String) throws {
-        guard let folder = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] else { return }
-        // Let animations finish first.
-        Thread.sleep(forTimeInterval: 0.8)
-        let device = UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
-        let file = URL(fileURLWithPath: folder).appendingPathComponent("\(device)-\(name).png")
-        try XCUIScreen.main.screenshot().pngRepresentation.write(to: file)
-    }
-
+final class GameTests: AppTestCase {
     // MARK: Chess
 
     func testChessByTapAndDragThenResume() throws {
         try launch()
         try screenshot("1-home")
-        tap("new-chess")
+        startTwoPlayers("chess")
         expectStatus("White to move")
 
         play("e2")
@@ -99,7 +39,7 @@ final class TwoPlayerTests: XCTestCase {
         app.launchEnvironment["TEST_SAVES"] = nil
         app.launch()
         try screenshot("4-home-continue")
-        tap("continue-chess")
+        tap("continue-chess-two-player")
         expect("d5", "Black queen")
         expect("c3", "White knight")
         expectStatus("Black to move")
@@ -109,7 +49,7 @@ final class TwoPlayerTests: XCTestCase {
 
     func testChessCheckmateAndPromotion() throws {
         try launch(chess: ("7k/P5pp/8/8/8/8/8/K7 w - - 0 1", ["a1a2", "h8g8"]))
-        tap("continue-chess")
+        tap("continue-chess-two-player")
         play("a7", "a8")
         XCTAssertTrue(app.buttons["promote-knight"].waitForExistence(timeout: 5))
         try screenshot("5-chess-promotion")
@@ -135,7 +75,7 @@ final class TwoPlayerTests: XCTestCase {
             ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6", "d2d4", "e5d4", "e1g1", "f6e4"]
         ))
         XCUIDevice.shared.orientation = .landscapeLeft
-        tap("continue-chess")
+        tap("continue-chess-two-player")
         try screenshot("8-chess-landscape-dark")
 
         app.buttons["Options"].firstMatch.tap()
@@ -160,7 +100,7 @@ final class TwoPlayerTests: XCTestCase {
 
     func testCheckersMustJump() throws {
         try launch()
-        tap("new-checkers")
+        startTwoPlayers("checkers")
         expect("11", "Dark piece")
         play("11", "15", "22", "18")
         expectStatus("Dark must jump")
@@ -173,7 +113,7 @@ final class TwoPlayerTests: XCTestCase {
 
     func testCheckersBranchingJumpAndCrowning() throws {
         try launch(checkers: ("W:W15,22,23,32:B2,8,11", ["32-28"]))
-        tap("continue-checkers")
+        tap("continue-checkers-two-player")
         play("11", "18")
         XCTAssertEqual(square("25").value as? String, "Can move here")
         XCTAssertEqual(square("27").value as? String, "Can move here")

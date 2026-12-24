@@ -1,0 +1,79 @@
+import XCTest
+
+/// Drives the real interface and takes screenshots.
+@MainActor
+class AppTestCase: XCTestCase {
+    let app = XCUIApplication()
+
+    override func setUp() async throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+    }
+
+    // MARK: Helpers
+
+    /// Launches with only the given saved games, written as slot, start, and moves.
+    func launch(chess: (String, [String])? = nil, checkers: (String, [String])? = nil) throws {
+        var saves: [String: Any] = [:]
+        for (kind, game) in [("chess", chess), ("checkers", checkers)] {
+            guard let game else { continue }
+            saves["\(kind)-two-player"] = [
+                "version": 1, "kind": kind, "start": game.0, "moves": game.1,
+            ] as [String: Any]
+        }
+        let json = try JSONSerialization.data(withJSONObject: saves)
+        app.launchEnvironment["TEST_SAVES"] = String(decoding: json, as: UTF8.self)
+        app.launch()
+    }
+
+    func tap(_ identifier: String) {
+        let button = app.buttons[identifier].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "Missing \(identifier)")
+        button.tap()
+    }
+
+    /// Starts a new game for two players.
+    func startTwoPlayers(_ kind: String) {
+        tap("new-\(kind)")
+        tap("Two players")
+        tap("start-game")
+    }
+
+    /// Finds the text panel in lessons, puzzles, and hints.
+    func expectPanel(_ text: String, line: UInt = #line) {
+        let panel = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+        XCTAssertTrue(panel.waitForExistence(timeout: 12), "Missing text: \(text)", line: line)
+    }
+
+    func square(_ name: String) -> XCUIElement { app.buttons["square-\(name)"] }
+
+    func play(_ squares: String...) {
+        for name in squares { tap("square-\(name)") }
+    }
+
+    func expect(_ name: String, _ content: String, line: UInt = #line) {
+        expect(square(name), "label", "\(name), \(content)", line: line)
+    }
+
+    func expectStatus(_ text: String, line: UInt = #line) {
+        expect(app.staticTexts["status"], "label", text, line: line)
+    }
+
+    func expect(_ element: XCUIElement, _ key: String, _ value: String, line: UInt) {
+        let matches = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "\(key) == %@", value), object: element)
+        let result = XCTWaiter().wait(for: [matches], timeout: 8)
+        let found = element.exists ? element.label : "nothing"
+        XCTAssertEqual(result, .completed, "Expected \(value), found \(found)", line: line)
+    }
+
+    func screenshot(_ name: String) throws {
+        guard let folder = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] else { return }
+        // Let animations finish first.
+        Thread.sleep(forTimeInterval: 0.8)
+        let device = UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
+        let file = URL(fileURLWithPath: folder).appendingPathComponent("\(device)-\(name).png")
+        try XCUIScreen.main.screenshot().pngRepresentation.write(to: file)
+    }
+}

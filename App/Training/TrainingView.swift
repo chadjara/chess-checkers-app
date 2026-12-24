@@ -1,0 +1,80 @@
+import GameCore
+import SwiftUI
+
+/// The training ground: famous plays, each taught from both sides.
+struct TrainingView: View {
+    enum Part: Hashable { case learn, stop }
+
+    let open: (Lesson, Part) -> Void
+
+    @Environment(\.theme) private var theme
+    @Environment(\.featureAccess) private var access
+    @Environment(ProgressTracker.self) private var progress
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 28) {
+                Text("Learn a famous play, then learn to stop it when someone tries it on you.")
+                    .foregroundStyle(.secondary)
+                ForEach(GameKind.allCases, id: \.self) { kind in
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text(kind.title)
+                            .font(.system(.title2, design: theme.titleDesign).bold())
+                            .accessibilityAddTraits(.isHeader)
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: 16)], spacing: 16) {
+                            ForEach(LearningLibrary.lessons(for: kind)) { lesson in
+                                if access.isUnlocked(.lesson(lesson.id)) { card(lesson) }
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(20)
+            .frame(maxWidth: 1000)
+            .frame(maxWidth: .infinity)
+        }
+        .background(theme.background)
+        .navigationTitle("Training ground")
+    }
+
+    private func card(_ lesson: Lesson) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(lesson.title).font(.headline)
+                Text(lesson.summary)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            ViewThatFits(in: .horizontal) {
+                HStack { buttons(lesson) }
+                VStack(alignment: .leading) { buttons(lesson) }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .padding(16)
+        .background(theme.panel, in: .rect(cornerRadius: 16))
+    }
+
+    @ViewBuilder
+    private func buttons(_ lesson: Lesson) -> some View {
+        button("Learn it", "play", lesson, .learn, isDone: progress.contains(LearningProgress.key(learn: lesson)))
+        button("Stop it", "shield", lesson, .stop, isDone: progress.contains(LearningProgress.key(stop: lesson)))
+    }
+
+    private func button(
+        _ title: LocalizedStringKey, _ symbol: String, _ lesson: Lesson, _ part: Part, isDone: Bool
+    ) -> some View {
+        Button {
+            open(lesson, part)
+        } label: {
+            Label(title, systemImage: isDone ? "checkmark.circle.fill" : symbol)
+        }
+        .buttonStyle(.bordered)
+        .controlSize(.large)
+        .accessibilityHint(Text(lesson.title))
+        .accessibilityValue(isDone ? Text("Finished") : Text(verbatim: ""))
+        .accessibilityIdentifier("\(part == .learn ? "learn" : "stop")-\(lesson.id)")
+    }
+}

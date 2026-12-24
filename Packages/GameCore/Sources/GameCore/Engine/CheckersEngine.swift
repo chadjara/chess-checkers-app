@@ -67,7 +67,7 @@ extension CheckersPosition: EnginePosition {
     }
 
     /// Pieces counted in half-checkers, with a king worth one and a half.
-    private func worth(of side: Side) -> Int {
+    func worth(of side: Side) -> Int {
         let own = pieces(of: side)
         return own.nonzeroBitCount * 2 + (own & kings).nonzeroBitCount
     }

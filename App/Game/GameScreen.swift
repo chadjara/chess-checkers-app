@@ -1,9 +1,9 @@
 import GameCore
 import SwiftUI
 
-/// A two-player game: the board, both players, the moves, and the controls.
-struct GameScreen<Position: GamePosition>: View {
-    @Bindable var session: GameSession<Position>
+/// A game: the board, both players, the moves, and the controls.
+struct GameScreen<Position: CoachedPosition>: View {
+    let session: GameSession<Position>
 
     private enum Confirmation: String, Identifiable {
         case resign, restart
@@ -11,6 +11,8 @@ struct GameScreen<Position: GamePosition>: View {
     }
 
     @Environment(\.theme) private var theme
+    @Environment(\.featureAccess) private var access
+    @Environment(AppSettings.self) private var settings
     @State private var confirmation: Confirmation?
 
     var body: some View {
@@ -25,16 +27,21 @@ struct GameScreen<Position: GamePosition>: View {
         .navigationTitle(session.kind.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .primaryAction) {
-                Menu("Options", systemImage: "ellipsis.circle") {
-                    Toggle(
-                        "Turn board after each move",
-                        systemImage: "arrow.triangle.2.circlepath",
-                        isOn: $session.turnsBoard
-                    )
+            if session.opponent == nil {
+                ToolbarItem(placement: .primaryAction) {
+                    Menu("Options", systemImage: "ellipsis.circle") {
+                        Toggle(
+                            "Turn board after each move",
+                            systemImage: "arrow.triangle.2.circlepath",
+                            isOn: Bindable(settings).turnsBoard
+                        )
+                    }
                 }
             }
         }
+        .onChange(of: settings.turnsBoard) { session.turnBoard() }
+        .onAppear { session.resume() }
+        .onDisappear { session.pause() }
         .sensoryFeedback(trigger: session.game.moves.count) { old, new in
             guard new > old else { return .selection }
             if session.game.isOver { return .success }
@@ -50,7 +57,7 @@ struct GameScreen<Position: GamePosition>: View {
         ) { choice in
             switch choice {
             case .resign:
-                Button("\(session.kind.name(of: session.game.position.sideToMove)) resigns", role: .destructive) {
+                Button("\(session.kind.name(of: session.resigningSide)) resigns", role: .destructive) {
                     session.resign()
                 }
             case .restart:
@@ -63,17 +70,22 @@ struct GameScreen<Position: GamePosition>: View {
 
     private var tallLayout: some View {
         VStack(spacing: 12) {
-            PlayerBar(session: session, side: session.bottomSide.opponent)
+            PlayerBar(session: session, side: session.board.bottomSide.opponent)
                 .padding(.horizontal)
-            BoardView(session: session)
+            BoardView(board: session.board)
                 .clipShape(.rect(cornerRadius: 6))
                 .padding(.horizontal, 8)
                 .layoutPriority(1)
-            PlayerBar(session: session, side: session.bottomSide)
+            PlayerBar(session: session, side: session.board.bottomSide)
                 .padding(.horizontal)
-            StatusView(session: session)
-                .padding(.horizontal)
-            MoveStrip(moves: session.game.moveTexts)
+            if let hint = session.hint {
+                HintView(title: session.hintTitle ?? "", text: hint.explanation) { session.dismissHint() }
+                    .padding(.horizontal)
+            } else {
+                StatusView(session: session)
+                    .padding(.horizontal)
+                MoveStrip(moves: session.game.moveTexts)
+            }
             Spacer(minLength: 0)
             controls
                 .padding(.horizontal)
@@ -85,14 +97,18 @@ struct GameScreen<Position: GamePosition>: View {
 
     private func wideLayout(panelWidth: CGFloat) -> some View {
         HStack(spacing: 20) {
-            BoardView(session: session)
+            BoardView(board: session.board)
                 .clipShape(.rect(cornerRadius: 6))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             VStack(spacing: 12) {
-                PlayerBar(session: session, side: session.bottomSide.opponent)
+                PlayerBar(session: session, side: session.board.bottomSide.opponent)
                 MoveList(moves: session.game.moveTexts)
-                StatusView(session: session)
-                PlayerBar(session: session, side: session.bottomSide)
+                if let hint = session.hint {
+                    HintView(title: session.hintTitle ?? "", text: hint.explanation) { session.dismissHint() }
+                } else {
+                    StatusView(session: session)
+                }
+                PlayerBar(session: session, side: session.board.bottomSide)
                 controls
             }
             .frame(width: panelWidth)
@@ -111,8 +127,14 @@ struct GameScreen<Position: GamePosition>: View {
     private var buttons: some View {
         HStack {
             Button("Undo", systemImage: "arrow.uturn.backward") { session.undo() }
-                .disabled(!session.game.canUndo)
+                .disabled(!session.canUndo)
             Spacer()
+            if settings.coach, access.isUnlocked(.coach), !session.game.isOver {
+                Button("Hint", systemImage: "lightbulb") { session.showHint() }
+                    .disabled(session.isComputersTurn || session.isFindingHint)
+                    .symbolEffect(.pulse, isActive: session.isFindingHint)
+                Spacer()
+            }
             if !session.game.isOver {
                 Button("Resign", systemImage: "flag") { confirmation = .resign }
                 Spacer()
@@ -132,7 +154,7 @@ struct GameScreen<Position: GamePosition>: View {
 }
 
 /// A player's name, turn marker, and captured pieces.
-struct PlayerBar<Position: GamePosition>: View {
+struct PlayerBar<Position: CoachedPosition>: View {
     let session: GameSession<Position>
     let side: Side
 
@@ -148,8 +170,15 @@ struct PlayerBar<Position: GamePosition>: View {
         HStack(spacing: 10) {
             PieceView(piece: BoardPiece(shape: session.kind == .chess ? .king : .checker, side: side))
                 .frame(width: iconSize, height: iconSize)
-            Text(session.kind.name(of: side))
-                .font(.headline)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(session.kind.name(of: side))
+                    .font(.headline)
+                if let opponent = session.opponent {
+                    Text(side == opponent.side ? "Computer, \(opponent.level.title)" : "You")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
             if isTheirTurn {
                 Image(systemName: "circle.fill")
                     .font(.system(size: 8))
@@ -188,7 +217,7 @@ struct PlayerBar<Position: GamePosition>: View {
 }
 
 /// Whose turn it is, or how the game ended.
-struct StatusView<Position: GamePosition>: View {
+struct StatusView<Position: CoachedPosition>: View {
     let session: GameSession<Position>
 
     @Environment(\.theme) private var theme
@@ -211,5 +240,36 @@ struct StatusView<Position: GamePosition>: View {
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
+    }
+}
+
+/// The coach's suggestion, with the reason for it.
+struct HintView: View {
+    let title: String
+    let text: String
+    let dismiss: () -> Void
+
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "lightbulb.fill")
+                .foregroundStyle(theme.accent)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text(text).font(.subheadline)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("hint")
+            Button("Close hint", systemImage: "xmark", action: dismiss)
+                .labelStyle(.iconOnly)
+                .foregroundStyle(.secondary)
+                .frame(minWidth: 44, minHeight: 44, alignment: .topTrailing)
+        }
+        .padding(12)
+        .background(theme.panel, in: .rect(cornerRadius: 12))
+        .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(theme.accent.opacity(0.6)) }
     }
 }

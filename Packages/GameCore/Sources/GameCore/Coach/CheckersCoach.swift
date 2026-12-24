@@ -60,20 +60,37 @@ extension CheckersPosition: CoachedPosition {
 
     public func drawback(of move: CheckersMove) -> Drawback<CheckersMove>? {
         let next = applying(move)
+        guard let first = next.legalMoves().first else { return nil }
+        let turns = (dark | light).nonzeroBitCount > 16 ? 4 : 5
+        let secured = -next.securedLead(within: turns)
+        guard secured < bestMoves(within: turns + 1).lead else { return nil }
+        let reply = next.legalMoves().count == 1 ? first : next.bestMoves(within: turns).moves[0]
         let opponent = sideToMove.opponent == .dark ? "Dark" : "Light"
-        let replies = next.legalMoves()
-        guard let reply = replies.max(by: { $0.captured.count < $1.captured.count }) else { return nil }
-        let lost = reply.captured.count
-        if lost > 0, next.applying(reply).longestJump <= lost - move.captured.count || lost > 1 {
-            let pieces = lost == 1 ? "a piece" : "\(spelled(lost)) pieces"
-            return Drawback(explanation: "That lets \(opponent) jump \(pieces) with \(reply.notation).", reply: reply)
+        if secured == -Self.wonGame {
+            return Drawback(
+                explanation: "That lets \(opponent) win the game, starting with \(reply.notation).", reply: reply)
         }
-        if let crowning = replies.first(where: {
-            next[$0.from]?.isKing == false && next.applying($0)[$0.to]?.isKing == true
-        }) {
-            return Drawback(explanation: "That lets \(opponent) get a king with \(crowning.notation).", reply: crowning)
+        // Follow best play for both sides to see what it costs.
+        var end = next
+        var left = turns
+        while let some = end.legalMoves().first, left > 0 || some.isJump {
+            end = end.applying(end.bestMoves(within: left).moves[0])
+            left -= 1
         }
-        return nil
+        let lost = pieceLead(of: sideToMove) - end.pieceLead(of: sideToMove)
+        let explanation = if lost > 0 {
+            "That lets \(opponent) gain \(lost == 1 ? "a piece" : "\(spelled(lost)) pieces"), "
+                + "starting with \(reply.notation)."
+        } else if secured < materialLead {
+            "That lets \(opponent) get a king, starting with \(reply.notation)."
+        } else {
+            "That misses a chance to do better."
+        }
+        return Drawback(explanation: explanation, reply: reply)
+    }
+
+    private func pieceLead(of side: Side) -> Int {
+        pieces(of: side).nonzeroBitCount - pieces(of: side.opponent).nonzeroBitCount
     }
 
     // MARK: Facts about the board

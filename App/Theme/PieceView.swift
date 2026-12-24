@@ -49,5 +49,5 @@ struct PieceView: View {
         }
     }
     .padding()
-    .background(Theme.crownhead.board.darkSquare)
+    .background(Theme.crownhead(board: .heather).board.darkSquare)
 }

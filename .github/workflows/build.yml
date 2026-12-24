@@ -30,9 +30,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Test the rules engines
-        run: swift test -c release --package-path Packages/GameCore
-
       - name: Build the app and its UI tests
         run: |
           mkdir -p "$RESULTS"
@@ -42,6 +39,12 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build ARCHS="$(uname -m)" CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee build.log | grep -E 'error:|warning:|BUILD' || { tail -40 build.log; exit 1; }
+
+      - name: Test the rules, engines, lessons, and puzzles
+        run: |
+          set -o pipefail
+          swift test -c release -Xswiftc -enable-testing --package-path Packages/GameCore 2>&1 \
+            | tee core.log | grep -E 'error:|recorded an issue|Test run' || { tail -40 core.log; exit 1; }
 
       - name: Test on an iPhone and an iPad
         run: |
@@ -62,7 +65,7 @@ jobs:
             device=$(pick "$kind")
             xcrun simctl boot "$device"
             xcrun simctl bootstatus "$device"
-            dark=UITests/TwoPlayerTests/testChessInDarkLandscapeWithTurningBoard
+            dark=UITests/GameTests/testChessInDarkLandscapeWithTurningBoard
             for appearance in light dark; do
               xcrun simctl ui "$device" appearance "$appearance"
               if [ "$appearance" = dark ]; then choice="-only-testing:$dark"; else choice="-skip-testing:$dark"; fi
@@ -85,7 +88,7 @@ jobs:
           {
             echo "commit: $GITHUB_SHA"
             echo "result: ${{ job.status }}"
-            grep -hE 'error:|\.swift.*warning:|BUILD|encountered an error|Test Case.*(passed|failed)|\*\* TEST' ../build.log ../test.log 2>/dev/null | sort -u
+            grep -hE 'error:|recorded an issue|Test run with|\.swift.*warning:|BUILD|encountered an error|Test Case.*(passed|failed)|\*\* TEST' ../build.log ../core.log ../test.log 2>/dev/null | sort -u
             tail -30 ../test.log 2>/dev/null
           } > summary.txt
           git init -q -b ci-results

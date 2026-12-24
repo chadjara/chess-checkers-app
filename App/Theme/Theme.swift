@@ -7,7 +7,7 @@ struct Theme: Sendable {
     struct Board: Sendable {
         var lightSquare: Color
         var darkSquare: Color
-        /// Marks the selected piece, its moves, and the last move.
+        /// Marks the selected piece, its moves, hints, and the last move.
         var highlight: Color
         /// Outlines marks so they stand out without relying on color.
         var highlightEdge: Color
@@ -42,31 +42,33 @@ struct Theme: Sendable {
 }
 
 extension Theme {
-    static let crownhead = Theme(
-        background: Color(light: 0xF6F3F8, dark: 0x17121F),
-        panel: Color(light: 0xFFFFFF, dark: 0x251D32),
-        tint: Color(light: 0x5A467F, dark: 0xCDBDEB),
-        accent: Color(light: 0x8A5D0F, dark: 0xE3B04B),
-        titleDesign: .serif,
-        board: Board(
-            lightSquare: Color(light: 0xE8E2EC, dark: 0xCFC6D8),
-            darkSquare: Color(light: 0x85779C, dark: 0x75678C),
-            highlight: Color(hex: 0xF0BC4E),
-            highlightEdge: Color(hex: 0x33264A),
-            check: Color(hex: 0xC2264B)
-        ),
-        palePieces: PieceStyle(
-            fill: Color(hex: 0xFBF7EE), outline: Color(hex: 0x33264A), accent: Color(hex: 0xC08A2B)
-        ),
-        deepPieces: PieceStyle(
-            fill: Color(hex: 0x33264A), outline: Color(hex: 0xEDE6F5), accent: Color(hex: 0xE3B04B)
-        ),
-        artwork: { PieceArtwork.layers(for: $0) }
-    )
+    static func crownhead(board: BoardStyle) -> Theme {
+        Theme(
+            background: Color(light: 0xF6F3F8, dark: 0x17121F),
+            panel: Color(light: 0xFFFFFF, dark: 0x251D32),
+            tint: Color(light: 0x5A467F, dark: 0xCDBDEB),
+            accent: Color(light: 0x8A5D0F, dark: 0xE3B04B),
+            titleDesign: .serif,
+            board: Board(
+                lightSquare: board.lightSquare,
+                darkSquare: board.darkSquare,
+                highlight: Color(hex: 0xF0BC4E),
+                highlightEdge: Color(hex: 0x33264A),
+                check: Color(hex: 0xC2264B)
+            ),
+            palePieces: PieceStyle(
+                fill: Color(hex: 0xFBF7EE), outline: Color(hex: 0x33264A), accent: Color(hex: 0xC08A2B)
+            ),
+            deepPieces: PieceStyle(
+                fill: Color(hex: 0x33264A), outline: Color(hex: 0xEDE6F5), accent: Color(hex: 0xE3B04B)
+            ),
+            artwork: { PieceArtwork.layers(for: $0) }
+        )
+    }
 }
 
 extension EnvironmentValues {
-    @Entry var theme = Theme.crownhead
+    @Entry var theme = Theme.crownhead(board: .heather)
 }
 
 extension Color {

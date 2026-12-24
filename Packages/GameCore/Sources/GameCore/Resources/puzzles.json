@@ -1,0 +1,386 @@
+[
+  {
+    "id": "chess-easy-1",
+    "game": "chess",
+    "difficulty": 1,
+    "goal": "checkmate",
+    "start": "r2qk1nr/4np1p/1p4p1/pNppN3/2PP4/5Q1P/PP3PP1/2R3KR w kq c6 0 14",
+    "line": ["f3f7"]
+  },
+  {
+    "id": "chess-easy-2",
+    "game": "chess",
+    "difficulty": 1,
+    "goal": "checkmate",
+    "start": "r1bqk2r/p1ppnp1p/1pn4b/6pQ/2B1P3/N6P/PPPP1PP1/1RB1K2R w Kkq - 0 9",
+    "line": ["h5f7"]
+  },
+  {
+    "id": "chess-easy-3",
+    "game": "chess",
+    "difficulty": 1,
+    "goal": "checkmate",
+    "start": "r1b1k2r/ppp2pp1/5q2/3pn2p/PB4nP/8/2PPPPB1/RN1Q1K1R b kq - 0 11",
+    "line": ["f6f2"]
+  },
+  {
+    "id": "chess-easy-4",
+    "game": "chess",
+    "difficulty": 1,
+    "goal": "checkmate",
+    "start": "5rk1/6pp/1pp1p3/1p1pR1N1/3P4/8/PPQ1K3/R7 w - d6 0 27",
+    "line": ["c2h7"]
+  },
+  {
+    "id": "chess-easy-5",
+    "game": "chess",
+    "difficulty": 1,
+    "goal": "checkmate",
+    "start": "r3k3/2p2p1p/1p5p/1b1P1P2/p1n4P/4q3/1PPQ2B1/1RK3R1 b - - 5 26",
+    "line": ["e3d2"]
+  },
+  {
+    "id": "chess-easy-6",
+    "game": "chess",
+    "difficulty": 1,
+    "goal": "winPieces",
+    "start": "r1b2k1r/pp2bppp/2ppq3/3N3n/P4P2/4BQ2/1PP1P1PP/R3KB1R w KQ - 0 14",
+    "line": ["d5c7", "e6g6", "c7a8"]
+  },
+  {
+    "id": "chess-easy-7",
+    "game": "chess",
+    "difficulty": 1,
+    "goal": "winPieces",
+    "start": "r1b3kr/pppp1p1p/6n1/3Nn2q/8/5P2/PPP1P1PP/R2QKB1R w KQ - 0 15",
+    "line": ["d5f6", "g8f8", "f6h5"]
+  },
+  {
+    "id": "chess-easy-8",
+    "game": "chess",
+    "difficulty": 1,
+    "goal": "winPieces",
+    "start": "r1bqk1nr/p1pp2pp/2p1pp2/2b5/8/4P1PN/PPPP1P1P/RNBQK2R w KQkq - 0 6",
+    "line": ["d1h5", "e8f8", "h5c5"]
+  },
+  {
+    "id": "chess-medium-1",
+    "game": "chess",
+    "difficulty": 2,
+    "goal": "checkmate",
+    "start": "r1b3kr/2pp3p/pp3qp1/3pB3/P2P4/5Q2/1PP2PPP/R3R1K1 w - - 3 18",
+    "line": ["f3f6", "a6a5", "f6g7"]
+  },
+  {
+    "id": "chess-medium-2",
+    "game": "chess",
+    "difficulty": 2,
+    "goal": "checkmate",
+    "start": "r3k2r/pp3ppp/1bp5/1B1pq3/4P1b1/1N5P/PPP3P1/R3KQ1R b KQkq - 0 15",
+    "line": ["e5g3", "f1f2", "g3f2"]
+  },
+  {
+    "id": "chess-medium-3",
+    "game": "chess",
+    "difficulty": 2,
+    "goal": "checkmate",
+    "start": "2r1k2r/1Q3p1p/2p1p1p1/4qb2/1B1P1P1b/5B2/P3P2P/R4K1R w k - 0 26",
+    "line": ["b7c8", "h4d8", "f3c6"]
+  },
+  {
+    "id": "chess-medium-4",
+    "game": "chess",
+    "difficulty": 2,
+    "goal": "checkmate",
+    "start": "r1bqkb1r/ppppp1p1/n6p/8/4p3/3PB2N/PPP2PPP/RN1QKB1R w KQkq - 0 6",
+    "line": ["d1h5", "g7g6", "h5g6"]
+  },
+  {
+    "id": "chess-medium-5",
+    "game": "chess",
+    "difficulty": 2,
+    "goal": "winPieces",
+    "start": "r3k3/p6p/Bpp3p1/3pp1q1/8/1PN3P1/P1PP3P/1R3RK1 w q - 2 22",
+    "line": ["a6b7", "a8c8", "b7c8"]
+  },
+  {
+    "id": "chess-medium-6",
+    "game": "chess",
+    "difficulty": 2,
+    "goal": "winPieces",
+    "start": "5knr/r1p1pp1p/1p2q1p1/8/bP1Pp1P1/4P2P/1B1Q1P2/1R2K1NR w K - 4 18",
+    "line": ["d4d5", "e6d6", "b2h8"]
+  },
+  {
+    "id": "chess-medium-7",
+    "game": "chess",
+    "difficulty": 2,
+    "goal": "winPieces",
+    "start": "r1bk1r2/p5pp/p7/2Qp1p2/3P3b/P3P3/1P1B1n1P/R1K3R1 b - - 2 22",
+    "line": ["f2d3", "c1b1", "d3c5"]
+  },
+  {
+    "id": "chess-medium-8",
+    "game": "chess",
+    "difficulty": 2,
+    "goal": "winPieces",
+    "start": "1r1qk2r/p1p1bpp1/p2p4/3b3p/P1B1P1n1/2N2N2/1RP2PPP/3QK1R1 w - - 0 16",
+    "line": ["b2b8", "d8b8", "d1d5"]
+  },
+  {
+    "id": "chess-hard-1",
+    "game": "chess",
+    "difficulty": 3,
+    "goal": "checkmate",
+    "start": "r1b1k1r1/ppp2p2/8/1P1pq2n/Rn3p2/2N2P1N/1PP1PKBP/3QR3 b q - 1 16",
+    "line": ["e5e3", "f2f1", "c8h3", "b2b3", "h3g2"]
+  },
+  {
+    "id": "chess-hard-2",
+    "game": "chess",
+    "difficulty": 3,
+    "goal": "checkmate",
+    "start": "4k1r1/r3p2p/1Qp3p1/3p3n/3P4/2P1q3/7P/3B1K1R b - - 3 33",
+    "line": ["g8f8", "d1f3", "f8f3", "f1g2", "h5f4"]
+  },
+  {
+    "id": "chess-hard-3",
+    "game": "chess",
+    "difficulty": 3,
+    "goal": "checkmate",
+    "start": "1rbqkbr1/1pppp1p1/7p/pBB2p2/8/2P5/P2PQKPP/RN4NR w - - 1 11",
+    "line": ["e2e6", "g7g5", "e6g8", "a5a4", "g8g6"]
+  },
+  {
+    "id": "chess-hard-4",
+    "game": "chess",
+    "difficulty": 3,
+    "goal": "checkmate",
+    "start": "2rr2k1/1q3ppp/4p3/p3P1PP/P4P2/1P1Bb3/1QP5/1R3K2 b - - 1 35",
+    "line": ["b7f3", "f1e1", "f3f2", "e1d1", "f2f1"]
+  },
+  {
+    "id": "chess-hard-5",
+    "game": "chess",
+    "difficulty": 3,
+    "goal": "checkmate",
+    "start": "8/7p/7P/1p1p3P/3k1p2/b3rP2/2P5/1K6 b - - 4 34",
+    "line": ["e3e1", "b1a2", "d4c3", "a2a3", "e1a1"]
+  },
+  {
+    "id": "chess-hard-6",
+    "game": "chess",
+    "difficulty": 3,
+    "goal": "checkmate",
+    "start": "8/1k6/8/4R1B1/PP6/6P1/8/4R2K w - - 5 51",
+    "line": ["e5e7", "b7c6", "e1d1", "c6b6", "d1d6"]
+  },
+  {
+    "id": "chess-hard-7",
+    "game": "chess",
+    "difficulty": 3,
+    "goal": "winPieces",
+    "start": "r1b1kbnr/ppppqppp/8/2n5/P2P4/6P1/1PPK1P1P/RNBQ1BNR b kq - 2 6",
+    "line": ["c5e4", "d2e1", "e4c3", "f1e2", "c3d1"]
+  },
+  {
+    "id": "chess-hard-8",
+    "game": "chess",
+    "difficulty": 3,
+    "goal": "winPieces",
+    "start": "r1b1kb1r/1pppqppp/8/3Q4/4P3/2p5/PPP2PPP/R1B1K1NR b KQkq - 1 9",
+    "line": ["c3b2", "c1b2", "e7b4", "e1f1", "b4b2"]
+  },
+  {
+    "id": "checkers-easy-1",
+    "game": "checkers",
+    "difficulty": 1,
+    "goal": "winPieces",
+    "start": "W:W21,23,24,25,29,32:B1,2,3,9,13,15",
+    "line": ["21-17", "13x22", "25x18x11"]
+  },
+  {
+    "id": "checkers-easy-2",
+    "game": "checkers",
+    "difficulty": 1,
+    "goal": "winPieces",
+    "start": "B:W17,19,22,25,30,31:B1,3,4,6,10,13",
+    "line": ["10-14", "17x10", "6x15x24"]
+  },
+  {
+    "id": "checkers-easy-3",
+    "game": "checkers",
+    "difficulty": 1,
+    "goal": "winPieces",
+    "start": "B:W29,K31:B8,17,23,K30",
+    "line": ["17-22", "29-25", "22x29"]
+  },
+  {
+    "id": "checkers-easy-4",
+    "game": "checkers",
+    "difficulty": 1,
+    "goal": "winGame",
+    "start": "W:WK8,K18:BK31:H20",
+    "line": ["18-23", "31-27", "23x32"]
+  },
+  {
+    "id": "checkers-easy-5",
+    "game": "checkers",
+    "difficulty": 1,
+    "goal": "winGame",
+    "start": "B:W19:B8,25,26",
+    "line": ["8-11", "19-16", "11x20"]
+  },
+  {
+    "id": "checkers-easy-6",
+    "game": "checkers",
+    "difficulty": 1,
+    "goal": "winPieces",
+    "start": "W:W12,13,14,24,28:B4,6,15,23",
+    "line": ["14-10", "6-9", "13x6"]
+  },
+  {
+    "id": "checkers-easy-7",
+    "game": "checkers",
+    "difficulty": 1,
+    "goal": "winPieces",
+    "start": "B:W20,21,24:B5,7,13,15",
+    "line": ["7-11", "21-17", "13x22"]
+  },
+  {
+    "id": "checkers-easy-8",
+    "game": "checkers",
+    "difficulty": 1,
+    "goal": "winGame",
+    "start": "B:WK13:BK18,K32:H13",
+    "line": ["18-14", "13-17", "14x21"]
+  },
+  {
+    "id": "checkers-medium-1",
+    "game": "checkers",
+    "difficulty": 2,
+    "goal": "winGame",
+    "start": "W:WK8,K15:BK26:H18",
+    "line": ["15-18", "26-31", "18-23", "31-27", "23x32"]
+  },
+  {
+    "id": "checkers-medium-2",
+    "game": "checkers",
+    "difficulty": 2,
+    "goal": "winPieces",
+    "start": "W:W14,15,21,25,30,32:B1,7,8,12,16,17",
+    "line": ["15-10", "7-11", "14-9", "1-5", "21x14"]
+  },
+  {
+    "id": "checkers-medium-3",
+    "game": "checkers",
+    "difficulty": 2,
+    "goal": "winPieces",
+    "start": "B:WK2,22:B13,K23,K27",
+    "line": ["27-31", "2-7", "31-26", "7-11", "26x17"]
+  },
+  {
+    "id": "checkers-medium-4",
+    "game": "checkers",
+    "difficulty": 2,
+    "goal": "winPieces",
+    "start": "W:W19,21,22,23,29,30:B4,6,10,12,13,14",
+    "line": ["22-18", "6-9", "18-15", "4-8", "15x6"]
+  },
+  {
+    "id": "checkers-medium-5",
+    "game": "checkers",
+    "difficulty": 2,
+    "goal": "winPieces",
+    "start": "W:W15,16,19,21,25,27:B7,8,9,12,14",
+    "line": ["27-23", "9-13", "25-22", "7-11", "16x7"]
+  },
+  {
+    "id": "checkers-medium-6",
+    "game": "checkers",
+    "difficulty": 2,
+    "goal": "winPieces",
+    "start": "W:W12,15,23,25,30:B1,3,8,14,21",
+    "line": ["25-22", "1-6", "22-17", "6-10", "15x6"]
+  },
+  {
+    "id": "checkers-medium-7",
+    "game": "checkers",
+    "difficulty": 2,
+    "goal": "winPieces",
+    "start": "B:W5,13,16,20,27:B1,3,10,15,18",
+    "line": ["15-19", "13-9", "19-24", "27-23", "18x27"]
+  },
+  {
+    "id": "checkers-medium-8",
+    "game": "checkers",
+    "difficulty": 2,
+    "goal": "winPieces",
+    "start": "W:W14,18,26,28,30,32:B4,7,11,16,17,19",
+    "line": ["32-27", "4-8", "27-24", "16-20", "24x15"]
+  },
+  {
+    "id": "checkers-hard-1",
+    "game": "checkers",
+    "difficulty": 3,
+    "goal": "winPieces",
+    "start": "W:W14,17,19,23:B5,6,12,20",
+    "line": ["17-13", "20-24", "19-15", "12-16", "14-10", "6-9", "13x6"]
+  },
+  {
+    "id": "checkers-hard-2",
+    "game": "checkers",
+    "difficulty": 3,
+    "goal": "winPieces",
+    "start": "B:W20,21,22,24,30:B5,7,9,13,14,15",
+    "line": ["14-17", "21x14", "9x18x25", "30x21", "7-11", "21-17", "13x22"]
+  },
+  {
+    "id": "checkers-hard-3",
+    "game": "checkers",
+    "difficulty": 3,
+    "goal": "winPieces",
+    "start": "W:W20,21,22,28,30,31:B1,3,5,11,13,14,19",
+    "line": ["30-26", "3-8", "22-17", "13x22", "26x17x10"]
+  },
+  {
+    "id": "checkers-hard-4",
+    "game": "checkers",
+    "difficulty": 3,
+    "goal": "winPieces",
+    "start": "B:W17,20,21,22,24,25,29,32:B4,6,7,8,10,12,14,15",
+    "line": ["8-11", "17-13", "14-17", "21x14", "10x17x26"]
+  },
+  {
+    "id": "checkers-hard-5",
+    "game": "checkers",
+    "difficulty": 3,
+    "goal": "winGame",
+    "start": "W:WK11,14,21,31:BK29:H1",
+    "line": ["11-15", "29-25", "15-18", "25-29", "18-22", "29-25", "22x29"]
+  },
+  {
+    "id": "checkers-hard-6",
+    "game": "checkers",
+    "difficulty": 3,
+    "goal": "winGame",
+    "start": "B:WK7,27:B3,K9,10,19:H1",
+    "line": ["9-6", "7x14", "6-10", "14x7", "3x10", "27-24", "19x28"]
+  },
+  {
+    "id": "checkers-hard-7",
+    "game": "checkers",
+    "difficulty": 3,
+    "goal": "winPieces",
+    "start": "W:W18,19,21,22,23,25,32:B3,4,6,9,11,12,14",
+    "line": ["22-17", "6-10", "17-13", "3-8", "13x6"]
+  },
+  {
+    "id": "checkers-hard-8",
+    "game": "checkers",
+    "difficulty": 3,
+    "goal": "winPieces",
+    "start": "W:W20,21,22,23,28,29,30:B1,5,7,11,13,14,16",
+    "line": ["28-24", "1-6", "24-19", "5-9", "19x12"]
+  }
+]

@@ -6,6 +6,11 @@ import SwiftUI
 struct FeatureAccess: Sendable {
     enum Feature: Hashable, Sendable {
         case twoPlayer(GameKind)
+        case computer(GameKind, Difficulty)
+        case lesson(String)
+        case puzzle(String)
+        case coach
+        case boardStyle(BoardStyle)
     }
 
     func isUnlocked(_ feature: Feature) -> Bool { true }

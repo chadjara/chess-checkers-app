@@ -10,19 +10,34 @@ public struct SavedGame: Codable, Equatable, Sendable {
     public var start: String
     public var moves: [String]
     public var resignedBy: Side?
+    /// The computer player, or nil when two people are playing.
+    public var opponent: ComputerOpponent?
 
     public init(
         version: Int = SavedGame.currentVersion,
         kind: GameKind,
         start: String,
         moves: [String],
-        resignedBy: Side? = nil
+        resignedBy: Side? = nil,
+        opponent: ComputerOpponent? = nil
     ) {
         self.version = version
         self.kind = kind
         self.start = start
         self.moves = moves
         self.resignedBy = resignedBy
+        self.opponent = opponent
+    }
+}
+
+/// Which side the computer plays, and how well.
+public struct ComputerOpponent: Codable, Hashable, Sendable {
+    public var level: Difficulty
+    public var side: Side
+
+    public init(level: Difficulty, side: Side) {
+        self.level = level
+        self.side = side
     }
 }
 

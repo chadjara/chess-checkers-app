@@ -67,3 +67,35 @@ extension GameOutcome {
         }
     }
 }
+
+extension Difficulty {
+    var title: String {
+        switch self {
+        case .first: String(localized: "Beginner")
+        case .second: String(localized: "Casual")
+        case .third: String(localized: "Improving")
+        case .fourth: String(localized: "Skilled")
+        case .fifth: String(localized: "Challenging")
+        }
+    }
+
+    var detail: String {
+        switch self {
+        case .first: String(localized: "Just learning. Often misses what you can do next.")
+        case .second: String(localized: "Sees simple threats, but overlooks some.")
+        case .third: String(localized: "Plays sensibly and makes a mistake now and then.")
+        case .fourth: String(localized: "Plans a few moves ahead and rarely slips.")
+        case .fifth: String(localized: "Plays its best. Takes up to three seconds a move.")
+        }
+    }
+}
+
+extension Puzzle.Difficulty {
+    var title: String {
+        switch self {
+        case .easy: String(localized: "Easy")
+        case .medium: String(localized: "Medium")
+        case .hard: String(localized: "Hard")
+        }
+    }
+}
