@@ -157,14 +157,14 @@ final class GameSession<Position: CoachedPosition> {
             guard !Task.isCancelled else { return }
             isFindingHint = false
             guard let found else { return }
-            withAnimation(.snappy) { hint = found }
+            withCalmAnimation(.snappy) { hint = found }
             board.arrow = found.move
             AccessibilityNotification.Announcement(hintText ?? "").post()
         }
     }
 
     func dismissHint() {
-        withAnimation(.snappy) { hint = nil }
+        withCalmAnimation(.snappy) { hint = nil }
         board.arrow = nil
     }
 

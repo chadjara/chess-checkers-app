@@ -41,7 +41,7 @@ final class Practice<Position: CoachedPosition> {
                 return
             }
             misses += 1
-            withAnimation(.snappy) { mistake = verdict.explanation }
+            withCalmAnimation(.snappy) { mistake = verdict.explanation }
             retryPosition = (start, lastMove)
             AccessibilityNotification.Announcement(verdict.explanation).post()
             if let reply = verdict.reply {
@@ -88,6 +88,6 @@ final class Practice<Position: CoachedPosition> {
         work = nil
         isChecking = false
         retryPosition = nil
-        withAnimation(.snappy) { mistake = nil }
+        withCalmAnimation(.snappy) { mistake = nil }
     }
 }

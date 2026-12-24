@@ -68,11 +68,11 @@ final class PuzzleSession<Position: CoachedPosition> {
 
     private func accepted(_ text: String) {
         played += 1
-        withAnimation(.snappy) { comment = text }
+        withCalmAnimation(.snappy) { comment = text }
         AccessibilityNotification.Announcement(text).post()
         // An unexpected checkmate also ends the puzzle, so look for a reply first.
         guard let reply = expected else {
-            withAnimation(.snappy) { isSolved = true }
+            withCalmAnimation(.snappy) { isSolved = true }
             onSolve()
             return
         }

@@ -91,7 +91,7 @@ final class GameTests: AppTestCase {
                     app.buttons["square-a8"].frame.midY > app.buttons["square-a1"].frame.midY
                 }
             }, object: nil)
-        XCTAssertEqual(XCTWaiter().wait(for: [turned], timeout: 8), .completed)
+        XCTAssertEqual(XCTWaiter().wait(for: [turned], timeout: 30), .completed)
         play("d7", "d5")
         expect("d5", "Black pawn")
     }

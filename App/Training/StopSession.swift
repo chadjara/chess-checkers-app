@@ -52,7 +52,7 @@ final class StopSession<Position: CoachedPosition> {
         if point == threatSquare {
             found()
         } else {
-            withAnimation(.snappy) { missedSquare = true }
+            withCalmAnimation(.snappy) { missedSquare = true }
         }
     }
 
@@ -62,7 +62,7 @@ final class StopSession<Position: CoachedPosition> {
     private func found() {
         practice.board.onTapSquare = nil
         practice.board.spotlight = threatSquare
-        withAnimation(.snappy) { phase = .answer }
+        withCalmAnimation(.snappy) { phase = .answer }
         AccessibilityNotification.Announcement(stage.threat.note).post()
     }
 
@@ -75,7 +75,7 @@ final class StopSession<Position: CoachedPosition> {
         let stage = stage
         practice.attempt(move) { stage.verdict(on: move, in: $0) } accepted: { [weak self] text in
             guard let self else { return }
-            withAnimation(.snappy) {
+            withCalmAnimation(.snappy) {
                 self.praise = text
                 self.phase = .stageDone
             }
@@ -88,7 +88,7 @@ final class StopSession<Position: CoachedPosition> {
         if stageIndex + 1 < lesson.stop.stages.count {
             begin(stageIndex + 1)
         } else {
-            withAnimation(.snappy) { phase = .finished }
+            withCalmAnimation(.snappy) { phase = .finished }
             onFinish()
         }
     }

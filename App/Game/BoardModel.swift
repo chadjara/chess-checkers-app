@@ -196,6 +196,6 @@ final class BoardModel<Position: GamePosition> {
     }
 
     private func animate(_ change: () -> Void) {
-        withAnimation(UIAccessibility.isReduceMotionEnabled ? nil : .snappy(duration: 0.28), change)
+        withCalmAnimation(.snappy(duration: 0.28), change)
     }
 }

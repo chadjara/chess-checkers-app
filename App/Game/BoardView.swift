@@ -146,7 +146,7 @@ struct BoardView<Position: GamePosition>: View {
     private func endDrag() {
         hasDragged = false
         guard drag != nil else { return }
-        withAnimation(.snappy(duration: 0.28)) { drag = nil }
+        withCalmAnimation(.snappy(duration: 0.28)) { drag = nil }
     }
 }
 

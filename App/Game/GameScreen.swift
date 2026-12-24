@@ -111,20 +111,31 @@ struct GameScreen<Position: CoachedPosition>: View {
             BoardView(board: session.board)
                 .clipShape(.rect(cornerRadius: 6))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-            VStack(spacing: 12) {
-                PlayerBar(session: session, side: session.board.bottomSide.opponent)
-                MoveList(moves: session.game.moveTexts)
-                if let hint = session.hint {
-                    HintView(title: session.hintTitle ?? "", text: hint.explanation) { session.dismissHint() }
+            Group {
+                if typeSize.isAccessibilitySize {
+                    ScrollView { panel(MoveStrip(moves: session.game.moveTexts)) }
                 } else {
-                    StatusView(session: session)
+                    panel(MoveList(moves: session.game.moveTexts))
                 }
-                PlayerBar(session: session, side: session.board.bottomSide)
-                controls
             }
             .frame(width: panelWidth)
         }
         .padding(12)
+    }
+
+    /// Everything beside the board on a wide screen.
+    private func panel(_ moves: some View) -> some View {
+        VStack(spacing: 12) {
+            PlayerBar(session: session, side: session.board.bottomSide.opponent)
+            moves
+            if let hint = session.hint {
+                HintView(title: session.hintTitle ?? "", text: hint.explanation) { session.dismissHint() }
+            } else {
+                StatusView(session: session)
+            }
+            PlayerBar(session: session, side: session.board.bottomSide)
+            controls
+        }
     }
 
     /// The buttons, reduced to their icons where the names do not fit.

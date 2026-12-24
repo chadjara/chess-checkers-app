@@ -124,6 +124,9 @@ final class FeatureTests: AppTestCase {
         try screenshot("24-large-text-home")
         tap("continue-chess-two-player")
         try screenshot("25-large-text-game")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        try screenshot("28-large-text-landscape")
+        XCUIDevice.shared.orientation = .portrait
         app.terminate()
 
         app.launchArguments = []

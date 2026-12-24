@@ -24,7 +24,7 @@ struct MoveStrip: View {
             .frame(minHeight: 28)
             .onAppear { reader.scrollTo(moves.count - 1, anchor: .trailing) }
             .onChange(of: moves.count) { _, count in
-                withAnimation { reader.scrollTo(count - 1, anchor: .trailing) }
+                withCalmAnimation(.default) { reader.scrollTo(count - 1, anchor: .trailing) }
             }
         }
         .accessibilityElement(children: .contain)
@@ -66,7 +66,7 @@ struct MoveList: View {
                 reader.scrollTo((moves.count - 1) / 2, anchor: .bottom)
             }
             .onChange(of: moves.count) { _, count in
-                withAnimation { reader.scrollTo((count - 1) / 2, anchor: .bottom) }
+                withCalmAnimation(.default) { reader.scrollTo((count - 1) / 2, anchor: .bottom) }
             }
         }
         .frame(maxWidth: .infinity)

@@ -31,6 +31,18 @@ jobs:
           swift test -c release -Xswiftc -enable-testing --package-path Packages/GameCore 2>&1 \
             | tee core.log | grep -E 'error:|recorded an issue|Test run' || { tail -40 core.log; exit 1; }
 
+      - name: Build the release version for real devices
+        run: |
+          set -o pipefail
+          xcodebuild build -project ChessCheckers.xcodeproj -scheme ChessCheckers -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath release CODE_SIGNING_ALLOWED=NO 2>&1 \
+            | tee release.log | grep -E 'error:|warning:|BUILD' || { tail -40 release.log; exit 1; }
+          app=release/Build/Products/Release-iphoneos/ChessCheckers.app
+          du -sh "$app"
+          ls "$app"
+          test -f "$app/PrivacyInfo.xcprivacy"
+          plutil -p "$app/Info.plist"
+
   app:
     if: ${{ github.event.repository.private == false }}
     strategy:
