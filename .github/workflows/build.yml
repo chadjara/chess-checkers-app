@@ -62,10 +62,15 @@ jobs:
             device=$(pick "$kind")
             xcrun simctl boot "$device"
             xcrun simctl bootstatus "$device"
-            TEST_RUNNER_SCREENSHOT_DIR="$RESULTS" xcodebuild test-without-building \
-              -project ChessCheckers.xcodeproj -scheme ChessCheckers -derivedDataPath build \
-              -destination "id=$device" -collect-test-diagnostics never \
-              2>&1 | tee -a test.log | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST" || status=1
+            dark=UITests/TwoPlayerTests/testChessInDarkLandscapeWithTurningBoard
+            for appearance in light dark; do
+              xcrun simctl ui "$device" appearance "$appearance"
+              if [ "$appearance" = dark ]; then choice="-only-testing:$dark"; else choice="-skip-testing:$dark"; fi
+              TEST_RUNNER_SCREENSHOT_DIR="$RESULTS" xcodebuild test-without-building \
+                -project ChessCheckers.xcodeproj -scheme ChessCheckers -derivedDataPath build \
+                -destination "id=$device" -collect-test-diagnostics never "$choice" \
+                2>&1 | tee -a test.log | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST" || status=1
+            done
             xcrun simctl shutdown "$device"
           done
           exit $status

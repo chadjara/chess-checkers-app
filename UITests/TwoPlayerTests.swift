@@ -8,7 +8,6 @@ final class TwoPlayerTests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
-        XCUIDevice.shared.appearance = .light
     }
 
     // MARK: Helpers
@@ -125,16 +124,16 @@ final class TwoPlayerTests: XCTestCase {
         tap("White resigns")
         expectStatus("Black wins")
         try screenshot("7-chess-result")
-        tap("Restart")
+        tap("Play again")
         expect("a7", "White pawn")
     }
 
+    /// The build turns on dark mode in the simulator before running this test.
     func testChessInDarkLandscapeWithTurningBoard() throws {
         try launch(chess: (
             "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
             ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6", "d2d4", "e5d4", "e1g1", "f6e4"]
         ))
-        XCUIDevice.shared.appearance = .dark
         XCUIDevice.shared.orientation = .landscapeLeft
         tap("continue-chess")
         try screenshot("8-chess-landscape-dark")

@@ -79,7 +79,7 @@ struct GameScreen<Position: GamePosition>: View {
                 .padding(.horizontal)
         }
         .padding(.vertical, 8)
-        .frame(maxWidth: 760)
+        .frame(maxWidth: 1000)
         .frame(maxWidth: .infinity)
     }
 
@@ -100,7 +100,15 @@ struct GameScreen<Position: GamePosition>: View {
         .padding(12)
     }
 
+    /// The buttons, reduced to their icons where the names do not fit.
     private var controls: some View {
+        ViewThatFits(in: .horizontal) {
+            buttons.labelStyle(.titleAndIcon)
+            buttons.labelStyle(.iconOnly)
+        }
+    }
+
+    private var buttons: some View {
         HStack {
             Button("Undo", systemImage: "arrow.uturn.backward") { session.undo() }
                 .disabled(!session.game.canUndo)
@@ -109,11 +117,15 @@ struct GameScreen<Position: GamePosition>: View {
                 Button("Resign", systemImage: "flag") { confirmation = .resign }
                 Spacer()
             }
-            Button("Restart", systemImage: "arrow.counterclockwise") {
-                if session.game.isOver { session.restart() } else { confirmation = .restart }
+            if session.game.isOver {
+                Button("Play again", systemImage: "arrow.counterclockwise") { session.restart() }
+                    .buttonStyle(.borderedProminent)
+            } else {
+                Button("Restart", systemImage: "arrow.counterclockwise") { confirmation = .restart }
+                    .disabled(!session.game.canUndo)
             }
-            .disabled(!session.game.canUndo)
         }
+        .lineLimit(1)
         .buttonStyle(.bordered)
         .tint(theme.tint)
     }

@@ -74,6 +74,11 @@ struct BoardView<Position: GamePosition>: View {
             SquareView(
                 kind: session.kind,
                 name: Position.name(of: point),
+                // Chess labels only the edges. Checkers numbers each playable
+                // square, because its moves are written with those numbers.
+                rankLabel: session.kind == .chess && index % 8 == 0 ? "\(point.rank + 1)" : nil,
+                fileLabel: session.kind == .chess && index / 8 == 7
+                    ? Position.name(of: point).map { String($0.prefix(1)) } : nil,
                 isDark: (point.file + point.rank).isMultiple(of: 2),
                 piece: layout[point],
                 marks: SquareView.Marks(
@@ -151,6 +156,8 @@ struct SquareView: View {
     let kind: GameKind
     /// Nil for squares that checkers does not use.
     let name: String?
+    let rankLabel: String?
+    let fileLabel: String?
     let isDark: Bool
     let piece: BoardPiece?
     let marks: Marks
@@ -181,7 +188,11 @@ struct SquareView: View {
                     Rectangle().strokeBorder(board.highlightEdge, lineWidth: size * 0.02)
                 }
                 if marks.isTarget { target(size) }
-                if let name { label(name, size: size) }
+                if let rankLabel { label(rankLabel, size: size, alignment: .topLeading) }
+                if let fileLabel { label(fileLabel, size: size, alignment: .bottomTrailing) }
+                if kind == .checkers, piece == nil, let name {
+                    label(name, size: size, alignment: .topLeading)
+                }
             }
         }
         .accessibilityElement()
@@ -208,12 +219,12 @@ struct SquareView: View {
         }
     }
 
-    private func label(_ name: String, size: CGFloat) -> some View {
-        Text(name)
+    private func label(_ text: String, size: CGFloat, alignment: Alignment) -> some View {
+        Text(text)
             .font(.system(size: size * 0.17, weight: .semibold))
             .foregroundStyle(isDark ? theme.board.lightSquare : theme.board.darkSquare)
             .padding(size * 0.05)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
     }
 
     private var accessibilityLabel: String {
