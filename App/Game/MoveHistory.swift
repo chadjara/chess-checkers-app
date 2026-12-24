@@ -61,7 +61,10 @@ struct MoveList: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .onAppear { reader.scrollTo((moves.count - 1) / 2, anchor: .bottom) }
+            // Runs on first layout and again whenever rotation or resizing changes the height.
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { _ in
+                reader.scrollTo((moves.count - 1) / 2, anchor: .bottom)
+            }
             .onChange(of: moves.count) { _, count in
                 withAnimation { reader.scrollTo((count - 1) / 2, anchor: .bottom) }
             }
