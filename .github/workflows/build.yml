@@ -21,7 +21,7 @@ jobs:
     runs-on: macos-26-intel
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
 
@@ -52,15 +52,12 @@ jobs:
         suite: [GameTests, FeatureTests]
     runs-on: macos-26-intel
     timeout-minutes: 60
-    permissions:
-      # Needed only to publish logs and screenshots to a ci-results branch.
-      contents: write
     env:
       RESULTS: ${{ github.workspace }}/results
       DEVICE: ${{ matrix.device }}
       SUITE: ${{ matrix.suite }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
 
@@ -111,23 +108,29 @@ jobs:
           if [ "$SUITE" = GameTests ]; then run dark "-only-testing:$dark"; fi
           exit $status
 
-      - name: Publish logs and screenshots
+      - name: Summarize logs and screenshots
         if: ${{ always() }}
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
+          mkdir -p "$RESULTS"
           cd "$RESULTS"
-          for image in *.png; do [ -e "$image" ] && sips -Z 1400 "$image" > /dev/null; done
+          for image in *.png; do
+            if [ -f "$image" ]; then sips -Z 1400 "$image" > /dev/null; fi
+          done
           {
             echo "commit: $GITHUB_SHA"
             echo "result: $DEVICE $SUITE ${{ job.status }}"
             grep -hE 'error:|\.swift.*warning:|BUILD|encountered an error|Test Case.*(passed|failed)|\*\* TEST' ../build.log ../test.log 2>/dev/null | sort -u
             tail -30 ../test.log 2>/dev/null || true
           } > "summary-$DEVICE-$SUITE.txt"
-          branch="ci-results-$DEVICE-$SUITE"
-          git init -q -b "$branch"
-          git add -A
-          git -c user.name='github-actions[bot]' \
-              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -q -m "Results for $GITHUB_SHA"
-          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "$branch"
+          # Keep the short summary available from the workflow run even if
+          # artifact storage is unavailable.
+          cat "summary-$DEVICE-$SUITE.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload logs and screenshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ci-results-${{ matrix.device }}-${{ matrix.suite }}
+          path: results/
+          retention-days: 3
+          if-no-files-found: warn
