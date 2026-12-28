@@ -53,7 +53,9 @@ jobs:
         # These play every guide and lesson, so one device each is enough.
         include:
           - device: iPhone
-            suite: GuideTests
+            suite: GuideTests/testEveryChessGuide
+          - device: iPhone
+            suite: GuideTests/testEveryCheckersGuide
           - device: iPad
             suite: LessonTests/testLongestChessLesson
           - device: iPad
@@ -114,8 +116,8 @@ jobs:
               # Or if it was too slow to open the app, and every other test passed.
               # A crash or a failed check is never tried again.
               failed=$(sed -nE "s/^Test Case '-\[UITests\.([A-Za-z]+) ([A-Za-z]+)\]' failed.*/-only-testing:UITests\/\1\/\2/p" last.log | sort -u)
-              slow=$(grep 'Timed out while launching application' last.log \
-                | sed -nE 's/.*error: -\[UITests\.([A-Za-z]+) ([A-Za-z]+)\] : Failed to launch.*/-only-testing:UITests\/\1\/\2/p' | sort -u || true)
+              slow=$(grep -E 'Timed out while (launching application|acquiring background assertion)' last.log \
+                | sed -nE 's/.*error: -\[UITests\.([A-Za-z]+) ([A-Za-z]+)\] : Failed to (launch|get background assertion).*/-only-testing:UITests\/\1\/\2/p' | sort -u || true)
               if [ -n "$failed" ] && [ "$failed" = "$slow" ] && ! grep -q 'Restarting after' last.log; then
                 echo "error: the simulator was too slow to open the app, trying those tests once more" | tee -a test.log
                 attempt $failed && return

@@ -202,7 +202,7 @@ struct ChapterCard: View {
         VStack(spacing: 0) {
             if let lesson = Campaign.lesson(of: chapter) {
                 row(
-                    "Learn it: \(lesson.title)", symbol: "graduationcap", identifier: "learn",
+                    "Pull it off: \(lesson.title)", symbol: "graduationcap", identifier: "learn",
                     isDone: progress.contains(LearningProgress.key(learn: lesson))
                 ) { openLesson(lesson, .learn) }
                 row(

@@ -14,7 +14,7 @@ struct TrainingView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                Text("Learn a famous play, then learn to stop it when someone tries it on you.")
+                Text("Learn to pull off a famous play, then learn to stop it when someone tries it on you.")
                     .foregroundStyle(.secondary)
                 ForEach(GameKind.allCases, id: \.self) { kind in
                     VStack(alignment: .leading, spacing: 14) {
@@ -59,7 +59,7 @@ struct TrainingView: View {
 
     @ViewBuilder
     private func buttons(_ lesson: Lesson) -> some View {
-        button("Learn it", "play", lesson, .learn, isDone: progress.contains(LearningProgress.key(learn: lesson)))
+        button("Pull it off", "play", lesson, .learn, isDone: progress.contains(LearningProgress.key(learn: lesson)))
         button("Stop it", "shield", lesson, .stop, isDone: progress.contains(LearningProgress.key(stop: lesson)))
     }
 

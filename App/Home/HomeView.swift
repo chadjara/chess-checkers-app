@@ -64,7 +64,7 @@ struct HomeView: View {
                             identifier: "open-guides"
                         ) { path = [.guides] }
                         LearnCard(
-                            title: "Training ground", detail: "Famous plays, and how to stop them",
+                            title: "Training ground", detail: "Pull off famous plays, and stop them",
                             symbol: "graduationcap.fill", done: lessonsDone, total: LearningLibrary.lessons.count * 2,
                             identifier: "open-training"
                         ) { path = [.training] }
