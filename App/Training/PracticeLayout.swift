@@ -21,7 +21,7 @@ struct PracticeLayout<Position: CoachedPosition, Panel: View>: View {
                 : min(proxy.size.width - 16, proxy.size.height * (typeSize.isAccessibilitySize ? 0.45 : 0.62))
             layout {
                 BoardView(board: board)
-                    .clipShape(.rect(cornerRadius: 6))
+                    .boardFrame()
                     .frame(width: max(side, 0), height: max(side, 0))
                     .frame(maxWidth: isWide ? .infinity : nil)
                 ScrollView {

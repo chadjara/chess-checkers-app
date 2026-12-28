@@ -5,19 +5,57 @@ import SwiftUI
 /// no screen needs to change.
 struct Theme: Sendable {
     struct Board: Sendable {
+        /// The material the squares are drawn in.
+        var skin: Skin
+        /// The main color of each kind of square.
         var lightSquare: Color
         var darkSquare: Color
+        /// The numbers and letters on each kind of square.
+        var lightSquareLabel: Color
+        var darkSquareLabel: Color
         /// Marks the selected piece, its moves, hints, and the last move.
         var highlight: Color
         /// Outlines marks so they stand out without relying on color.
         var highlightEdge: Color
         var check: Color
+        var frame: [Color]
+        var frameTrim: Color
     }
 
     struct PieceStyle: Sendable {
-        var fill: Color
+        /// The direction in which the fill gets darker.
+        enum Shading: Sendable {
+            case across, down, diagonal
+        }
+
+        var fill: [Color]
         var outline: Color
-        var accent: Color
+        var line: Color
+        var accent: [Color]
+        var outlineWidth: Double
+        var lineWidth: Double
+        var shading: Shading
+        var shine: Color
+        var glow: Color?
+        /// How dark the shadow under the piece is, from 0 to 1.
+        var shadow: Double
+
+        init(
+            fill: [UInt32], outline: UInt32, line: UInt32, accent: [UInt32],
+            outlineWidth: Double, lineWidth: Double, shading: Shading,
+            shine: Color = .clear, glow: Color? = nil, shadow: Double = 0
+        ) {
+            self.fill = fill.map { Color(hex: $0) }
+            self.outline = Color(hex: outline)
+            self.line = Color(hex: line)
+            self.accent = accent.map { Color(hex: $0) }
+            self.outlineWidth = outlineWidth
+            self.lineWidth = lineWidth
+            self.shading = shading
+            self.shine = shine
+            self.glow = glow
+            self.shadow = shadow
+        }
     }
 
     var background: Color
@@ -30,11 +68,28 @@ struct Theme: Sendable {
     var warning: Color
     var titleDesign: Font.Design
     var board: Board
+    /// The style of the pieces, which can differ from the board's.
+    var pieces: Skin
     /// White in chess and Light in checkers.
     var palePieces: PieceStyle
     /// Black in chess and Dark in checkers.
     var deepPieces: PieceStyle
-    var artwork: @Sendable (PieceShape) -> [ArtworkLayer]
+
+    init(board: Skin, pieces: Skin) {
+        let look = board.look
+        background = look.background
+        panel = look.panel
+        tint = look.tint
+        accent = look.accent
+        button = look.button
+        warning = Color(light: 0xB01E42, dark: 0xFF8FA3)
+        titleDesign = look.titleDesign
+        self.board = look.board
+        self.pieces = pieces
+        (palePieces, deepPieces) = pieces.pieceStyles
+    }
+
+    func artwork(_ shape: PieceShape) -> [ArtworkLayer] { pieces.pieceSet[shape] }
 
     func style(for piece: BoardPiece) -> PieceStyle {
         let isPale: Bool = switch piece.shape {
@@ -45,36 +100,8 @@ struct Theme: Sendable {
     }
 }
 
-extension Theme {
-    static func crownhead(board: BoardStyle) -> Theme {
-        Theme(
-            background: Color(light: 0xF6F3F8, dark: 0x17121F),
-            panel: Color(light: 0xFFFFFF, dark: 0x251D32),
-            tint: Color(light: 0x5A467F, dark: 0xCDBDEB),
-            accent: Color(light: 0x8A5D0F, dark: 0xE3B04B),
-            button: Color(light: 0x5A467F, dark: 0x7B62AB),
-            warning: Color(light: 0xB01E42, dark: 0xFF8FA3),
-            titleDesign: .serif,
-            board: Board(
-                lightSquare: board.lightSquare,
-                darkSquare: board.darkSquare,
-                highlight: Color(hex: 0xF0BC4E),
-                highlightEdge: Color(hex: 0x33264A),
-                check: Color(hex: 0xC2264B)
-            ),
-            palePieces: PieceStyle(
-                fill: Color(hex: 0xFBF7EE), outline: Color(hex: 0x33264A), accent: Color(hex: 0xC08A2B)
-            ),
-            deepPieces: PieceStyle(
-                fill: Color(hex: 0x33264A), outline: Color(hex: 0xEDE6F5), accent: Color(hex: 0xE3B04B)
-            ),
-            artwork: { PieceArtwork.layers(for: $0) }
-        )
-    }
-}
-
 extension EnvironmentValues {
-    @Entry var theme = Theme.crownhead(board: .heather)
+    @Entry var theme = Theme(board: .heather, pieces: .heather)
 }
 
 /// The main action on a screen.

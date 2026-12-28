@@ -31,6 +31,7 @@ struct BoardGeometry {
 struct BoardView<Position: GamePosition>: View {
     let board: BoardModel<Position>
 
+    @Environment(\.theme) private var theme
     @Environment(AppSettings.self) private var settings
 
     private struct Drag {
@@ -48,6 +49,7 @@ struct BoardView<Position: GamePosition>: View {
             let size = min(proxy.size.width, proxy.size.height)
             let geometry = BoardGeometry(square: size / 8, bottomSide: board.bottomSide)
             ZStack {
+                BoardSurface(skin: theme.board.skin).equatable()
                 squares(geometry)
                 pieces(geometry)
                 if let arrow = board.arrow {
@@ -150,7 +152,7 @@ struct BoardView<Position: GamePosition>: View {
     }
 }
 
-/// One square, with marks that differ in shape as well as color.
+/// The marks and labels on one square. The marks differ in shape as well as color.
 struct SquareView: View {
     struct Marks: Equatable {
         var isSelected = false
@@ -177,7 +179,7 @@ struct SquareView: View {
             let size = proxy.size.width
             let board = theme.board
             ZStack {
-                Rectangle().fill(isDark ? board.darkSquare : board.lightSquare)
+                Color.clear
                 if marks.isLastMove {
                     Rectangle().fill(board.highlight.opacity(0.42))
                 }
@@ -234,7 +236,7 @@ struct SquareView: View {
     private func label(_ text: String, size: CGFloat, alignment: Alignment) -> some View {
         Text(text)
             .font(.system(size: size * 0.17, weight: .semibold))
-            .foregroundStyle(isDark ? theme.board.lightSquare : theme.board.darkSquare)
+            .foregroundStyle(isDark ? theme.board.darkSquareLabel : theme.board.lightSquareLabel)
             .padding(size * 0.05)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
     }

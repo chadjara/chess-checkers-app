@@ -5,7 +5,6 @@ struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
-    @Environment(\.featureAccess) private var access
 
     var body: some View {
         @Bindable var settings = settings
@@ -19,13 +18,18 @@ struct SettingsView: View {
                         .pickerStyle(.segmented)
                         .labelsHidden()
                     }
-                    Section("Board") {
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 12)], spacing: 16) {
-                            ForEach(BoardStyle.allCases) { style in
-                                if access.isUnlocked(.boardStyle(style)) { swatch(style) }
+                    Section("Boards and pieces") {
+                        NavigationLink {
+                            SkinsView().toolbar { done }
+                        } label: {
+                            HStack(spacing: 14) {
+                                BoardSample(board: settings.board, pieces: settings.pieces, columns: 2, rows: 2)
+                                    .frame(width: 72)
+                                    .clipShape(.rect(cornerRadius: 10))
+                                Text(settings.lookTitle)
                             }
                         }
-                        .padding(.vertical, 8)
+                        .accessibilityIdentifier("open-skins")
                     }
                     Section {
                         Toggle("Coach", isOn: $settings.coach)
@@ -50,54 +54,14 @@ struct SettingsView: View {
             .background(theme.background)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
-                }
-            }
+            .toolbar { done }
         }
         .tint(theme.tint)
     }
 
-    private func swatch(_ style: BoardStyle) -> some View {
-        let isSelected = settings.board == style
-        return Button {
-            settings.board = style
-        } label: {
-            VStack(spacing: 6) {
-                Grid(horizontalSpacing: 0, verticalSpacing: 0) {
-                    ForEach(0..<2, id: \.self) { row in
-                        GridRow {
-                            ForEach(0..<2, id: \.self) { column in
-                                ZStack {
-                                    Rectangle().fill(row == column ? style.lightSquare : style.darkSquare)
-                                    if row != column {
-                                        PieceView(piece: BoardPiece(
-                                            shape: row == 0 ? .queen : .knight, side: row == 0 ? .black : .white))
-                                            .padding(3)
-                                    }
-                                }
-                                .aspectRatio(1, contentMode: .fit)
-                            }
-                        }
-                    }
-                }
-                .clipShape(.rect(cornerRadius: 10))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 10)
-                        .strokeBorder(isSelected ? theme.tint : .clear, lineWidth: 3)
-                }
-                HStack(spacing: 4) {
-                    if isSelected { Image(systemName: "checkmark") }
-                    Text(style.title)
-                }
-                .font(.footnote.weight(isSelected ? .semibold : .regular))
-            }
+    private var done: some ToolbarContent {
+        ToolbarItem(placement: .confirmationAction) {
+            Button("Done") { dismiss() }
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(style.title)
-        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
-        .accessibilityIdentifier("board-\(style.rawValue)")
     }
 }

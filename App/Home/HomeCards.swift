@@ -111,14 +111,16 @@ struct GameCard: View {
     private var banner: some View {
         HStack(spacing: 0) {
             ForEach(Array(shapes.enumerated()), id: \.offset) { index, shape in
-                let isDark = kind == .checkers || index.isMultiple(of: 2)
-                ZStack {
-                    Rectangle().fill(isDark ? theme.board.darkSquare : theme.board.lightSquare)
-                    PieceView(piece: BoardPiece(shape: shape, side: index < 2 ? .first : .second))
-                        .padding(isShort ? 5 : 8)
-                }
-                .aspectRatio(isShort ? 1.5 : 1, contentMode: .fit)
+                PieceView(piece: BoardPiece(shape: shape, side: index < 2 ? .first : .second))
+                    .padding(isShort ? 5 : 8)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .aspectRatio(isShort ? 1.5 : 1, contentMode: .fit)
             }
+        }
+        .background {
+            BoardSurface(
+                skin: theme.board.skin, columns: shapes.count, rows: 1,
+                pattern: kind == .checkers ? .allDark : .darkFirst)
         }
         .accessibilityHidden(true)
     }

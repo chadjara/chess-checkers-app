@@ -41,21 +41,71 @@ final class FeatureTests: AppTestCase {
         try launch()
         tap("Settings")
         tap("Dark")
-        tap("board-walnut")
-        try screenshot("15-settings-dark")
+        tap("open-skins")
+        tap("skin-walnut")
+        try screenshot("15-skins-dark")
         tap("Done")
         try screenshot("26-home-dark")
         tap("Settings")
         tap("Light")
-        tap("board-harbor")
-        try screenshot("16-settings-light")
         // With the coach off, the light bulb is gone.
         app.switches["Coach"].firstMatch.switches.firstMatch.tap()
+        try screenshot("16-settings-light")
         tap("Done")
         startTwoPlayers("checkers")
-        try screenshot("17-checkers-harbor")
         XCTAssertTrue(app.buttons["Undo"].firstMatch.waitForExistence(timeout: 30))
         XCTAssertFalse(app.buttons["Hint"].exists)
+
+        // The look can also change during a game, and be mixed.
+        tap("Options")
+        tap("Boards and pieces")
+        tap("skin-glacier")
+        XCTAssertTrue(app.buttons["skin-glacier"].isSelected)
+        for _ in 0..<4 where !app.buttons["pieces-clockwork"].isHittable { app.swipeUp() }
+        tap("pieces-clockwork")
+        XCTAssertTrue(app.buttons["pieces-clockwork"].isSelected)
+        XCTAssertTrue(app.buttons["board-glacier"].isSelected)
+        try screenshot("17-skins-mix")
+        tap("Done")
+        play("11", "15")
+        expectStatus("Light to move")
+        try screenshot("33-checkers-mixed")
+    }
+
+    func testMainMenuKeepsTheGame() throws {
+        try launch()
+        startTwoPlayers("chess")
+        play("e2", "e4")
+        expectStatus("Black to move")
+        tap("main-menu")
+        tap("continue-chess-two-player")
+        expectStatus("Black to move")
+        tap("main-menu")
+
+        // It also works from deeper screens, in one step.
+        tap("open-training")
+        tap("learn-fools-mate")
+        expectPanel("Pawn to e5")
+        tap("main-menu")
+        XCTAssertTrue(app.buttons["new-chess"].waitForExistence(timeout: 30))
+        tap("open-campaign")
+        tap("play-ranked")
+        expectStatus("White to move")
+        tap("main-menu")
+        XCTAssertTrue(app.buttons["continue-chess-ranked"].waitForExistence(timeout: 30))
+    }
+
+    func testEveryLook() throws {
+        let start = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+        for skin in ["heather", "walnut", "marble", "glacier", "atelier", "ink", "neon", "clockwork"] {
+            app.launchArguments = ["-board", skin, "-pieces", skin]
+            try launch(chess: (start, ["e2e4", "d7d5", "e4d5", "g8f6"]))
+            tap("continue-chess-two-player")
+            expectStatus("White to move")
+            play("b1")
+            try screenshot("40-look-\(skin)")
+            app.terminate()
+        }
     }
 
     func testLearningAndStoppingFoolsMate() throws {

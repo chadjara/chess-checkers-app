@@ -27,6 +27,7 @@ struct HomeView: View {
     @State private var checkers: [GameSlot: UnfinishedGame<CheckersPosition>] = [:]
     @State private var newGame: GameKind?
     @State private var isShowingSettings = false
+    @State private var isShowingSkins = false
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -37,10 +38,13 @@ struct HomeView: View {
                             .font(.system(.largeTitle, design: theme.titleDesign).bold())
                             .accessibilityAddTraits(.isHeader)
                         Spacer()
-                        Button("Settings", systemImage: "gearshape") { isShowingSettings = true }
-                            .labelStyle(.iconOnly)
-                            .font(.title2)
-                            .frame(minWidth: 44, minHeight: 44)
+                        Group {
+                            Button("Boards and pieces", systemImage: "paintpalette") { isShowingSkins = true }
+                            Button("Settings", systemImage: "gearshape") { isShowingSettings = true }
+                        }
+                        .labelStyle(.iconOnly)
+                        .font(.title2)
+                        .frame(minWidth: 44, minHeight: 44)
                     }
                     grid {
                         card(chess) { path = [.chess($0)] }
@@ -68,12 +72,19 @@ struct HomeView: View {
             }
             .background(theme.background)
             .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: Route.self, destination: destination)
+            .navigationDestination(for: Route.self) { route in
+                destination(route)
+                    .environment(\.goHome, { path = [] })
+                    .toolbar {
+                        ToolbarItem(placement: .primaryAction) { HomeButton { path = [] } }
+                    }
+            }
         }
         .tint(theme.tint)
         .onAppear(perform: refresh)
         .onChange(of: path) { refresh() }
         .sheet(isPresented: $isShowingSettings) { SettingsView() }
+        .sheet(isPresented: $isShowingSkins) { SkinsSheet() }
         .sheet(item: $newGame) { kind in
             NewGameSheet(kind: kind, inProgress: Set(kind == .chess ? Array(chess.keys) : Array(checkers.keys))) {
                 start(kind, against: $0.opponent)

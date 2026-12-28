@@ -2,7 +2,8 @@
 
 This app contains no third-party code, artwork, sounds, or puzzles.
 
-- **Pieces, boards, and app icon:** original drawings made for this app.
+- **Pieces, boards, and app icon:** original drawings made for this app. Board
+  textures are drawn by the app's own code, not taken from photos.
 - **Rules and engines:** original code in `Packages/GameCore`.
 - **Puzzles:** found in games the app's own engine played against itself, then
   checked by its tests.

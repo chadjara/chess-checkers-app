@@ -26,7 +26,8 @@ final class AppSettings {
     }
 
     var appearance: Appearance { didSet { store.set(appearance.rawValue, forKey: Key.appearance) } }
-    var board: BoardStyle { didSet { store.set(board.rawValue, forKey: Key.board) } }
+    var board: Skin { didSet { store.set(board.rawValue, forKey: Key.board) } }
+    var pieces: Skin { didSet { store.set(pieces.rawValue, forKey: Key.pieces) } }
     /// Shows the light bulb button in games.
     var coach: Bool { didSet { store.set(coach, forKey: Key.coach) } }
     /// Marks where a selected piece can go.
@@ -37,10 +38,11 @@ final class AppSettings {
     private enum Key {
         static let appearance = "appearance"
         static let board = "board"
+        static let pieces = "pieces"
         static let coach = "coach"
         static let legalMoves = "showsLegalMoves"
         static let turnsBoard = "turnsBoardAfterEachMove"
-        static let all = [appearance, board, coach, legalMoves, turnsBoard]
+        static let all = [appearance, board, pieces, coach, legalMoves, turnsBoard]
     }
 
     @ObservationIgnored private let store: UserDefaults
@@ -48,7 +50,8 @@ final class AppSettings {
     init(store: UserDefaults = .standard) {
         self.store = store
         appearance = store.string(forKey: Key.appearance).flatMap(Appearance.init) ?? .system
-        board = store.string(forKey: Key.board).flatMap(BoardStyle.init) ?? .heather
+        board = store.string(forKey: Key.board).flatMap(Skin.init) ?? .heather
+        pieces = store.string(forKey: Key.pieces).flatMap(Skin.init) ?? .heather
         coach = store.object(forKey: Key.coach) as? Bool ?? true
         showsLegalMoves = store.object(forKey: Key.legalMoves) as? Bool ?? true
         turnsBoard = store.bool(forKey: Key.turnsBoard)
@@ -59,5 +62,10 @@ final class AppSettings {
         for key in Key.all + ["lastOpponent", "lastLevel", "puzzleGame", "campaignGame"] { store.removeObject(forKey: key) }
     }
 
-    var theme: Theme { .crownhead(board: board) }
+    /// The name of the current look, or of both parts of a mix.
+    var lookTitle: String {
+        board == pieces ? board.title : String(localized: "\(board.title) with \(pieces.title) pieces")
+    }
+
+    var theme: Theme { Theme(board: board, pieces: pieces) }
 }

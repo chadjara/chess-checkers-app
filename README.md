@@ -10,7 +10,7 @@ works fully offline and collects nothing.
 - Training ground: eleven famous plays, each with a lesson on how to win with it
   and a lesson on how to stop it.
 - Puzzles: 24 for each game, in three difficulties.
-- Light and dark mode, and five board colors.
+- Light and dark mode, and eight sets of boards and pieces that can be mixed.
 
 ## Code
 

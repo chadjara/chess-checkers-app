@@ -11,7 +11,7 @@ struct FeatureAccess: Sendable {
         case puzzle(String)
         case campaign(GameKind)
         case coach
-        case boardStyle(BoardStyle)
+        case skin(Skin)
     }
 
     func isUnlocked(_ feature: Feature) -> Bool { true }

@@ -34,4 +34,7 @@ The training ground teaches famous plays from both sides: how to win with them,
 and how to stop them. Test yourself with 48 original puzzles. Then climb the ranks
 in the campaign, from Newcomer to Grand Champion.
 
+Make it yours with eight original sets: turned walnut, marble and gold, cast glass,
+neon, brass clockwork, and more. Mix any board with any pieces.
+
 No ads, no accounts, no tracking, and no internet needed.

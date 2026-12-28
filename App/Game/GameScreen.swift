@@ -12,10 +12,12 @@ struct GameScreen<Position: CoachedPosition>: View {
 
     @Environment(\.theme) private var theme
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.goHome) private var goHome
     @Environment(\.featureAccess) private var access
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppSettings.self) private var settings
     @State private var confirmation: Confirmation?
+    @State private var isShowingSkins = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -29,9 +31,10 @@ struct GameScreen<Position: CoachedPosition>: View {
         .navigationTitle(session.ranked == nil ? session.kind.title : String(localized: "Ranked \(session.kind.title.lowercased())"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if session.opponent == nil {
-                ToolbarItem(placement: .primaryAction) {
-                    Menu("Options", systemImage: "ellipsis.circle") {
+            ToolbarItem(placement: .primaryAction) {
+                Menu("Options", systemImage: "ellipsis.circle") {
+                    Button("Boards and pieces", systemImage: "paintpalette") { isShowingSkins = true }
+                    if session.opponent == nil {
                         Toggle(
                             "Turn board after each move",
                             systemImage: "arrow.triangle.2.circlepath",
@@ -41,6 +44,7 @@ struct GameScreen<Position: CoachedPosition>: View {
                 }
             }
         }
+        .sheet(isPresented: $isShowingSkins) { SkinsSheet() }
         .onChange(of: settings.turnsBoard) { session.turnBoard() }
         .onAppear { session.resume() }
         .onDisappear { session.pause() }
@@ -87,7 +91,7 @@ struct GameScreen<Position: CoachedPosition>: View {
             PlayerBar(session: session, side: session.board.bottomSide.opponent)
                 .padding(.horizontal)
             BoardView(board: session.board)
-                .clipShape(.rect(cornerRadius: 6))
+                .boardFrame()
                 .padding(.horizontal, 8)
                 .layoutPriority(1)
             PlayerBar(session: session, side: session.board.bottomSide)
@@ -112,7 +116,7 @@ struct GameScreen<Position: CoachedPosition>: View {
     private func wideLayout(panelWidth: CGFloat) -> some View {
         HStack(spacing: 20) {
             BoardView(board: session.board)
-                .clipShape(.rect(cornerRadius: 6))
+                .boardFrame()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             Group {
                 if typeSize.isAccessibilitySize {
@@ -189,6 +193,9 @@ struct GameScreen<Position: CoachedPosition>: View {
                 Spacer()
             }
             if session.game.isOver {
+                Button("Main menu", systemImage: "house", action: goHome)
+                    .accessibilityIdentifier("finish-home")
+                Spacer()
                 Button("Play again", systemImage: "arrow.counterclockwise") { session.restart() }
                     .prominentButton()
             } else {
