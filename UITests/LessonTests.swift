@@ -36,11 +36,18 @@ final class LessonTests: AppTestCase {
         var stop: Stop
     }
 
-    func testEveryChessLesson() throws { try playLessons("chess") }
-    func testEveryCheckersLesson() throws { try playLessons("checkers") }
+    // The longest chess lesson has as many moves as the others together. The
+    // tests are divided so that a slow machine can finish each one in time.
+    func testLongestChessLesson() throws { try playLessons { $0.game == "chess" && isLongest($0) } }
+    func testOtherChessLessons() throws { try playLessons { $0.game == "chess" && !isLongest($0) } }
+    func testEveryCheckersLesson() throws { try playLessons { $0.game == "checkers" } }
 
-    private func playLessons(_ game: String) throws {
-        let lessons = try resource("lessons", as: [Lesson].self).filter { $0.game == game }
+    private func isLongest(_ lesson: Lesson) -> Bool {
+        lesson.learn.rounds.reduce(0) { $0 + $1.steps.count } > 20
+    }
+
+    private func playLessons(where isIncluded: (Lesson) -> Bool) throws {
+        let lessons = try resource("lessons", as: [Lesson].self).filter(isIncluded)
         XCTAssertFalse(lessons.isEmpty)
         try launch()
         tap("open-training")

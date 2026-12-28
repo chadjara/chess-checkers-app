@@ -160,6 +160,8 @@ struct LearnCard: View {
                     .accessibilityHidden(true)
             }
             .padding(16)
+            // Cards side by side are all as tall as the tallest.
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(theme.panel, in: .rect(cornerRadius: 20))
             .contentShape(Rectangle())
         }

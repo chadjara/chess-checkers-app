@@ -55,7 +55,11 @@ jobs:
           - device: iPhone
             suite: GuideTests
           - device: iPad
-            suite: LessonTests
+            suite: LessonTests/testLongestChessLesson
+          - device: iPad
+            suite: LessonTests/testOtherChessLessons
+          - device: iPad
+            suite: LessonTests/testEveryCheckersLesson
     runs-on: macos-26-intel
     timeout-minutes: 60
     env:
@@ -106,6 +110,16 @@ jobs:
               echo "error: no test started, trying once more" | tee -a test.log
               tail -40 last.log
               attempt "$@" && return
+            else
+              # Or if it was too slow to open the app, and every other test passed.
+              # A crash or a failed check is never tried again.
+              failed=$(sed -nE "s/^Test Case '-\[UITests\.([A-Za-z]+) ([A-Za-z]+)\]' failed.*/-only-testing:UITests\/\1\/\2/p" last.log | sort -u)
+              slow=$(grep 'Timed out while launching application' last.log \
+                | sed -nE 's/.*error: -\[UITests\.([A-Za-z]+) ([A-Za-z]+)\] : Failed to launch.*/-only-testing:UITests\/\1\/\2/p' | sort -u || true)
+              if [ -n "$failed" ] && [ "$failed" = "$slow" ] && ! grep -q 'Restarting after' last.log; then
+                echo "error: the simulator was too slow to open the app, trying those tests once more" | tee -a test.log
+                attempt $failed && return
+              fi
             fi
             status=1
           }
