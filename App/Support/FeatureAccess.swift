@@ -7,6 +7,7 @@ struct FeatureAccess: Sendable {
     enum Feature: Hashable, Sendable {
         case twoPlayer(GameKind)
         case computer(GameKind, Difficulty)
+        case guide(String)
         case lesson(String)
         case puzzle(String)
         case campaign(GameKind)

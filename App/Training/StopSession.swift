@@ -61,7 +61,7 @@ final class StopSession<Position: CoachedPosition> {
 
     private func found() {
         practice.board.onTapSquare = nil
-        practice.board.spotlight = threatSquare
+        practice.board.spotlights = Set([threatSquare].compactMap(\.self))
         withCalmAnimation(.snappy) { phase = .answer }
         AccessibilityNotification.Announcement(stage.threat.note).post()
     }

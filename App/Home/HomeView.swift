@@ -1,11 +1,13 @@
 import GameCore
 import SwiftUI
 
-/// The first screen: start or continue a game, train, or solve puzzles.
+/// The first screen: start or continue a game, learn, train, or solve puzzles.
 struct HomeView: View {
     enum Route: Hashable {
         case chess(GameSession<ChessPosition>)
         case checkers(GameSession<CheckersPosition>)
+        case guides
+        case guide(Guide)
         case training
         case lesson(Lesson, TrainingView.Part)
         case puzzles
@@ -55,7 +57,12 @@ struct HomeView: View {
                     if GameKind.allCases.contains(where: { access.isUnlocked(.campaign($0)) }) {
                         CampaignCard { path = [.campaign] }
                     }
-                    grid {
+                    grid(minimum: 260) {
+                        LearnCard(
+                            title: "How to play", detail: "The rules, one step at a time",
+                            symbol: "book.fill", done: guidesDone, total: LearningLibrary.guides.count,
+                            identifier: "open-guides"
+                        ) { path = [.guides] }
                         LearnCard(
                             title: "Training ground", detail: "Famous plays, and how to stop them",
                             symbol: "graduationcap.fill", done: lessonsDone, total: LearningLibrary.lessons.count * 2,
@@ -101,6 +108,15 @@ struct HomeView: View {
         switch route {
         case .chess(let session): GameScreen(session: session)
         case .checkers(let session): GameScreen(session: session)
+        case .guides: GuidesView { path.append(.guide($0)) }
+        case .guide(let guide):
+            Group {
+                switch guide.game {
+                case .chess: guideScreen(guide, as: ChessPosition.self)
+                case .checkers: guideScreen(guide, as: CheckersPosition.self)
+                }
+            }
+            .id(route)
         case .training: TrainingView { path.append(.lesson($0, $1)) }
         case .lesson(let lesson, let part):
             Group {
@@ -129,6 +145,15 @@ struct HomeView: View {
             }
             .id(route)
         }
+    }
+
+    private func guideScreen<Position: CoachedPosition>(_ guide: Guide, as _: Position.Type) -> some View {
+        let all = LearningLibrary.guides(for: guide.game)
+        let next = all.drop { $0 != guide }.dropFirst().first
+        return GuideScreen<Position>(
+            session: GuideSession(guide) { progress.finish(LearningProgress.key(guide)) },
+            openNext: next.map { next in { path[path.count - 1] = .guide(next) } }
+        )
     }
 
     @ViewBuilder
@@ -168,8 +193,12 @@ struct HomeView: View {
 
     // MARK: Cards
 
-    private func grid<Content: View>(@ViewBuilder content: () -> Content) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 500 : 300), spacing: 20, alignment: .top)], spacing: 20, content: content)
+    private func grid<Content: View>(
+        minimum: CGFloat = 300, @ViewBuilder content: () -> Content
+    ) -> some View {
+        let width = typeSize.isAccessibilitySize ? 500 : minimum
+        return LazyVGrid(
+            columns: [GridItem(.adaptive(minimum: width), spacing: 20, alignment: .top)], spacing: 20, content: content)
     }
 
     @ViewBuilder
@@ -199,6 +228,10 @@ struct HomeView: View {
         case .chess: path = [.chess(GameSession(against: opponent, saves: saves, settings: settings))]
         case .checkers: path = [.checkers(GameSession(against: opponent, saves: saves, settings: settings))]
         }
+    }
+
+    private var guidesDone: Int {
+        LearningLibrary.guides.filter { progress.contains(LearningProgress.key($0)) }.count
     }
 
     private var lessonsDone: Int {

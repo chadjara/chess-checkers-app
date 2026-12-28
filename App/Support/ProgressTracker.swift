@@ -2,7 +2,7 @@ import Foundation
 import GameCore
 import OSLog
 
-/// Which lessons and puzzles are finished, saved as soon as that changes.
+/// Which guides, lessons, and puzzles are finished, saved as soon as that changes.
 @MainActor
 @Observable
 final class ProgressTracker {

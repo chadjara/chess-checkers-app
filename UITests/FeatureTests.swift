@@ -142,6 +142,44 @@ final class FeatureTests: AppTestCase {
         expectPanel("The king can now step to e2")
     }
 
+    func testHowToPlay() throws {
+        try launch()
+        try screenshot("34-home-guides")
+        tap("open-guides")
+        try screenshot("35-guides")
+        tap("guide-chess-pawns")
+        expectPanel("A pawn moves straight ahead")
+        try screenshot("36-guide")
+        // A legal move that is not the point gets a hint, and help is one tap away.
+        play("e1", "d1")
+        expectPanel("Move the pawn on e2 instead")
+        tap("Try again")
+        tap("Show me")
+        play("e2", "e4")
+        expectPanel("only on its first move")
+        try screenshot("37-guide-done")
+        tap("next")
+        expectPanel("one square at a time")
+
+        // A guide for checkers that starts by asking for a square.
+        app.navigationBars.buttons.firstMatch.tap()
+        tap("Checkers")
+        tap("guide-checkers-board")
+        tap("next")
+        play("14")
+        expectPanel("Not that square")
+        play("15")
+        expectPanel("That's 15")
+        try screenshot("38-guide-checkers")
+        tap("next")
+        tap("next")
+        expectPanel("Lesson learned")
+        tap("Done")
+        XCTAssertTrue(app.buttons["guide-checkers-board"].waitForExistence(timeout: 30))
+        XCTAssertEqual(app.buttons["guide-checkers-board"].value as? String, "Finished")
+        try screenshot("39-guides-checkers")
+    }
+
     func testCampaignRatingAndChapters() throws {
         // A ranked game for chapter 1, one move from winning.
         try launch(ranked: [

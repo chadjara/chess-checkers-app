@@ -1,10 +1,15 @@
 import Foundation
 
-/// The lessons and puzzles that ship with the app, read from local files.
+/// The guides, lessons, and puzzles that ship with the app, read from local files.
 public enum LearningLibrary {
+    public static let guides: [Guide] = load("guides")
     public static let lessons: [Lesson] = load("lessons")
     public static let puzzles: [Puzzle] = load("puzzles")
     public static let chapters: [Chapter] = load("campaign")
+
+    public static func guides(for game: GameKind) -> [Guide] {
+        guides.filter { $0.game == game }
+    }
 
     public static func lessons(for game: GameKind) -> [Lesson] {
         lessons.filter { $0.game == game }
@@ -27,12 +32,13 @@ public enum LearningLibrary {
     }
 }
 
-/// Which lessons and puzzles are finished, kept in one small file.
+/// Which guides, lessons, and puzzles are finished, kept in one small file.
 public struct LearningProgress: Codable, Equatable, Sendable {
     public private(set) var finished: Set<String> = []
 
     public init() {}
 
+    public static func key(_ guide: Guide) -> String { "guide:\(guide.id)" }
     public static func key(learn lesson: Lesson) -> String { "learn:\(lesson.id)" }
     public static func key(stop lesson: Lesson) -> String { "stop:\(lesson.id)" }
     public static func key(_ puzzle: Puzzle) -> String { "puzzle:\(puzzle.id)" }

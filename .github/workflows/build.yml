@@ -50,6 +50,12 @@ jobs:
       matrix:
         device: [iPhone, iPad]
         suite: [GameTests, FeatureTests]
+        # These play every guide and lesson, so one device each is enough.
+        include:
+          - device: iPhone
+            suite: GuideTests
+          - device: iPad
+            suite: LessonTests
     runs-on: macos-26-intel
     timeout-minutes: 60
     env:

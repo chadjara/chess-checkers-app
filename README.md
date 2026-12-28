@@ -7,6 +7,8 @@ works fully offline and collects nothing.
 - Campaign: chapters of lessons, puzzles, and ranked games. Results move a rating
   for each game, and ratings earn seven ranks, from Newcomer to Grand Champion.
 - Coach: tap the light bulb for a strong move and the reason for it.
+- How to play: 26 short lessons on the rules of both games, forks, and simple
+  endgames, all tried out on the board.
 - Training ground: eleven famous plays, each with a lesson on how to win with it
   and a lesson on how to stop it.
 - Puzzles: 24 for each game, in three difficulties.
@@ -15,11 +17,11 @@ works fully offline and collects nothing.
 ## Code
 
 - `App/`: the SwiftUI app
-- `Packages/GameCore/`: rules, engines, coach, lessons, and puzzles in pure
+- `Packages/GameCore/`: rules, engines, coach, guides, lessons, and puzzles in pure
   Swift, with tests
 - `UITests/`: play-throughs of the real interface
 
-Lessons, puzzles, and campaign chapters are JSON files in
+Guides, lessons, puzzles, and campaign chapters are JSON files in
 `Packages/GameCore/Sources/GameCore/Resources`. The tests replay every line and
 prove what each one claims, so run them after any change.
 

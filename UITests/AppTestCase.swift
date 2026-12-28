@@ -57,6 +57,26 @@ class AppTestCase: XCTestCase {
         for name in squares { tap("square-\(name)") }
     }
 
+    /// Plays a move written as in the app's files, such as "e2e4", "a7a8q", or "11x18x25".
+    func play(move: String) {
+        let (from, to) = squares(of: move)
+        play(from, to)
+        if move.count == 5, move.hasSuffix("q") { tap("promote-queen") }
+    }
+
+    func squares(of move: String) -> (String, String) {
+        let parts = move.split { $0 == "-" || $0 == "x" }.map(String.init)
+        return parts.count > 1
+            ? (parts[0], parts[parts.count - 1]) : (String(move.prefix(2)), String(move.dropFirst(2).prefix(2)))
+    }
+
+    /// Reads one of the app's lesson files. The simulator can see the Mac's files.
+    func resource<Content: Decodable>(_ name: String, as _: Content.Type) throws -> Content {
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Packages/GameCore/Sources/GameCore/Resources/\(name).json")
+        return try JSONDecoder().decode(Content.self, from: Data(contentsOf: file))
+    }
+
     func expect(_ name: String, _ content: String, line: UInt = #line) {
         expect(square(name), "label", "\(name), \(content)", line: line)
     }

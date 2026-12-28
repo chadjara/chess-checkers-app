@@ -126,7 +126,7 @@ struct GameCard: View {
     }
 }
 
-/// A way into the training ground or the puzzles, with progress so far.
+/// A way into the guides, the training ground, or the puzzles, with progress so far.
 struct LearnCard: View {
     let title: LocalizedStringKey
     let detail: LocalizedStringKey

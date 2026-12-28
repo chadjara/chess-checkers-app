@@ -26,8 +26,8 @@ final class BoardModel<Position: GamePosition> {
     }
     /// A move to point out with an arrow.
     var arrow: Move?
-    /// A square to point out.
-    var spotlight: BoardPoint?
+    /// Squares to point out.
+    var spotlights: Set<BoardPoint> = []
 
     /// Called with each complete, legal move the player makes.
     @ObservationIgnored var onMove: (Move) -> Void = { _ in }
@@ -172,7 +172,7 @@ final class BoardModel<Position: GamePosition> {
         selection = MoveSelection()
         choices = []
         arrow = nil
-        spotlight = nil
+        spotlights = []
     }
 
     private func advance(_ move: Move, step: Int) {

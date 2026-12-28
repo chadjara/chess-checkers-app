@@ -33,6 +33,9 @@ Learn chess and checkers by playing them. Pick one of five computer opponents,
 from a true beginner to a real challenge, or share the board with a friend. Stuck?
 Tap the light bulb for a strong move and a plain-English reason.
 
+New to the game? Twenty-six short lessons teach the rules of both games, forks, and
+simple endgames, one step at a time, right on the board.
+
 The training ground teaches famous plays from both sides: how to win with them,
 and how to stop them. Test yourself with 48 original puzzles. Then climb the ranks
 in the campaign, from Newcomer to Grand Champion.

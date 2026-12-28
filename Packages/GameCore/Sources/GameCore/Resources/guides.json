@@ -1,0 +1,1552 @@
+[
+  {
+    "id": "chess-board",
+    "game": "chess",
+    "topic": "rules",
+    "title": "The board and the goal",
+    "summary": "Two armies, 64 squares, and one king to catch.",
+    "steps": [
+      {
+        "title": "Two armies",
+        "text": "You play White, at the bottom. Black is at the top. White always moves first, and then you take turns, one move at a time.",
+        "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      {
+        "title": "Every square has a name",
+        "text": "Letters run from left to right, and numbers run from bottom to top. Tap the square e4.",
+        "task": {
+          "tap": "e4",
+          "hint": "Find the letter e along the bottom edge, then go up to row 4.",
+          "done": "That's e4: column e, row 4."
+        }
+      },
+      {
+        "title": "Meet your king",
+        "text": "The king is the piece you must protect. Yours starts on e1. Tap it.",
+        "task": {
+          "tap": "e1",
+          "hint": "Look at the bottom row, in column e.",
+          "done": "That's your king. If it is trapped, the game is over."
+        }
+      },
+      {
+        "title": "How you win",
+        "text": "This is checkmate. The rook attacks the king all along the top row, and Black's own pawns block the only other squares.",
+        "start": "3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+        "marks": [
+          "d8",
+          "g8"
+        ],
+        "shows": "checkmate"
+      }
+    ],
+    "finish": "Trap the other king and you win. Next, learn how each piece moves."
+  },
+  {
+    "id": "chess-pawns",
+    "game": "chess",
+    "topic": "rules",
+    "title": "Pawns",
+    "summary": "Small steps forward, and one big promise.",
+    "steps": [
+      {
+        "title": "One step, or two",
+        "text": "A pawn moves straight ahead. From its starting square it may go one square or two. Move the pawn.",
+        "start": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+        "marks": [
+          "e2"
+        ],
+        "task": {
+          "moves": [
+            "e2e3",
+            "e2e4"
+          ],
+          "hint": "Move the pawn on e2 instead of the king.",
+          "done": "Right. A pawn may choose only on its first move."
+        }
+      },
+      {
+        "title": "Then one at a time",
+        "text": "This pawn has already moved, so now it goes one square at a time. Move it to e5.",
+        "start": "4k3/8/8/8/4P3/8/8/4K3 w - - 0 1",
+        "marks": [
+          "e4"
+        ],
+        "task": {
+          "moves": [
+            "e4e5"
+          ],
+          "hint": "Move the pawn on e4 one square ahead.",
+          "done": "Good. Pawns never move backward."
+        }
+      },
+      {
+        "title": "Pawns capture diagonally",
+        "text": "The pawn on e5 blocks yours, because pawns can't capture straight ahead. They capture one square diagonally forward. Take the pawn on d5.",
+        "start": "6k1/8/8/3pp3/4P3/8/8/6K1 w - - 0 1",
+        "marks": [
+          "d5"
+        ],
+        "task": {
+          "moves": [
+            "e4d5"
+          ],
+          "goal": "bestCapture",
+          "hint": "Move your pawn from e4 to d5.",
+          "done": "Captured. Your piece takes the other one's place."
+        }
+      },
+      {
+        "title": "Reaching the far side",
+        "text": "A pawn that reaches the last row becomes a new piece. Move to b8 and choose the queen.",
+        "start": "6k1/1P6/8/8/8/8/8/6K1 w - - 0 1",
+        "marks": [
+          "b8"
+        ],
+        "task": {
+          "moves": [
+            "b7b8q"
+          ],
+          "goal": "promotion",
+          "hint": "Move the pawn to b8, then choose the queen. It is the strongest piece.",
+          "done": "You have a new queen. This is called promotion."
+        }
+      }
+    ],
+    "finish": "Pawns move straight ahead, capture diagonally, and never go back."
+  },
+  {
+    "id": "chess-lines",
+    "game": "chess",
+    "topic": "rules",
+    "title": "Rooks and bishops",
+    "summary": "Two pieces that slide as far as they like.",
+    "steps": [
+      {
+        "title": "The rook",
+        "text": "A rook moves in straight lines, as far as the way is clear. Move it to d8.",
+        "start": "8/7k/8/8/3R4/8/8/K7 w - - 0 1",
+        "marks": [
+          "d8"
+        ],
+        "task": {
+          "moves": [
+            "d4d8"
+          ],
+          "hint": "Move the rook on d4 straight up to d8.",
+          "done": "The rook crossed the board in one move."
+        }
+      },
+      {
+        "title": "Capturing with a rook",
+        "text": "A piece can't pass through others. Your own pawn stops this rook on one side, but you can capture the knight on the other. Take it.",
+        "start": "7k/8/8/8/3R2n1/8/3P4/K7 w - - 0 1",
+        "marks": [
+          "g4"
+        ],
+        "task": {
+          "moves": [
+            "d4g4"
+          ],
+          "goal": "bestCapture",
+          "hint": "Slide the rook along row 4 to g4.",
+          "done": "Captured. You land on the square of the piece you take."
+        }
+      },
+      {
+        "title": "The bishop",
+        "text": "A bishop slides diagonally, so it always stays on squares of one color. Move it to g5.",
+        "start": "8/7k/8/8/8/8/P7/K1B5 w - - 0 1",
+        "marks": [
+          "g5"
+        ],
+        "task": {
+          "moves": [
+            "c1g5"
+          ],
+          "hint": "Move the bishop from c1 along the diagonal to g5.",
+          "done": "The bishop began on a dark square, and it is on a dark square still."
+        }
+      },
+      {
+        "title": "Capturing with a bishop",
+        "text": "Bishops can strike from far away. Take the rook.",
+        "start": "7k/1r6/8/8/8/5B2/8/K7 w - - 0 1",
+        "task": {
+          "moves": [
+            "f3b7"
+          ],
+          "goal": "bestCapture",
+          "hint": "Follow the diagonal from f3 up and to the left.",
+          "done": "A rook, taken from the other side of the board."
+        }
+      }
+    ],
+    "finish": "Rooks go straight and bishops go diagonally. Neither can jump."
+  },
+  {
+    "id": "chess-royals",
+    "game": "chess",
+    "topic": "rules",
+    "title": "The queen and the king",
+    "summary": "The strongest piece, and the one you can't lose.",
+    "steps": [
+      {
+        "title": "The queen",
+        "text": "The queen moves like a rook and a bishop together: straight or diagonally, any distance. Move her to a4.",
+        "start": "8/7k/8/8/8/8/8/K2Q4 w - - 0 1",
+        "marks": [
+          "a4"
+        ],
+        "task": {
+          "moves": [
+            "d1a4"
+          ],
+          "hint": "Move the queen from d1 along the diagonal to a4.",
+          "done": "No other piece can reach so many squares."
+        }
+      },
+      {
+        "title": "Capturing with the queen",
+        "text": "The queen can take this rook in one move. Find it.",
+        "start": "7k/8/8/8/6r1/8/8/K2Q4 w - - 0 1",
+        "task": {
+          "moves": [
+            "d1g4"
+          ],
+          "goal": "bestCapture",
+          "hint": "Look along the diagonal from d1 toward the right.",
+          "done": "Well spotted."
+        }
+      },
+      {
+        "title": "The king",
+        "text": "The king moves one square in any direction, but never onto a square that is under attack. The rook guards all of column d. Move your king.",
+        "start": "3r3k/8/8/8/4K3/8/8/8 w - - 0 1",
+        "marks": [
+          "e4"
+        ],
+        "task": {
+          "moves": [
+            "e4e5",
+            "e4e3",
+            "e4f5",
+            "e4f4",
+            "e4f3"
+          ],
+          "hint": "Tap your king, then a square beside it.",
+          "done": "Safe. The three squares on column d were off limits."
+        }
+      }
+    ],
+    "finish": "The queen goes anywhere in a line. The king takes one careful step."
+  },
+  {
+    "id": "chess-knights",
+    "game": "chess",
+    "topic": "rules",
+    "title": "Knights",
+    "summary": "The only piece that jumps.",
+    "steps": [
+      {
+        "title": "An L shape",
+        "text": "A knight moves two squares in a straight line, then one to the side. Move it to any marked square.",
+        "start": "7k/8/8/8/3N4/8/P7/K7 w - - 0 1",
+        "marks": [
+          "b3",
+          "b5",
+          "c2",
+          "c6",
+          "e2",
+          "e6",
+          "f3",
+          "f5"
+        ],
+        "task": {
+          "moves": [
+            "d4b3",
+            "d4b5",
+            "d4c2",
+            "d4c6",
+            "d4e2",
+            "d4e6",
+            "d4f3",
+            "d4f5"
+          ],
+          "hint": "Move the knight on d4 to one of the marked squares.",
+          "done": "Notice that a knight always lands on a square of the other color."
+        }
+      },
+      {
+        "title": "Over the top",
+        "text": "Knights are the only pieces that can jump over others. Bring one out from behind your pawns.",
+        "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "marks": [
+          "b1",
+          "g1"
+        ],
+        "task": {
+          "moves": [
+            "b1a3",
+            "b1c3",
+            "g1f3",
+            "g1h3"
+          ],
+          "hint": "Move a knight, on b1 or g1, instead of a pawn.",
+          "done": "No other piece on the back row could have moved yet."
+        }
+      },
+      {
+        "title": "Capturing with a knight",
+        "text": "Take the rook with your knight.",
+        "start": "6k1/3r4/8/4N3/8/8/8/K7 w - - 0 1",
+        "marks": [
+          "d7"
+        ],
+        "task": {
+          "moves": [
+            "e5d7"
+          ],
+          "goal": "bestCapture",
+          "hint": "From e5, go two squares up and one to the left.",
+          "done": "Got it. You took a rook, and nothing can take your knight."
+        }
+      }
+    ],
+    "finish": "Two squares straight, then one to the side. Nothing can block a knight."
+  },
+  {
+    "id": "chess-values",
+    "game": "chess",
+    "topic": "rules",
+    "title": "What pieces are worth",
+    "summary": "A quick way to tell a good trade from a bad one.",
+    "steps": [
+      {
+        "title": "Counting",
+        "text": "Players count a pawn as 1, a knight or bishop as 3, a rook as 5, and a queen as 9. The king has no number, because losing it loses the game.",
+        "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+      },
+      {
+        "title": "Take the bigger prize",
+        "text": "Your rook can take the queen or the knight. Which is better?",
+        "start": "3q4/7k/8/8/3R3n/8/8/K7 w - - 0 1",
+        "task": {
+          "moves": [
+            "d4d8"
+          ],
+          "goal": "bestCapture",
+          "hint": "The knight is worth 3 and is guarded by the queen. The queen is worth 9.",
+          "done": "Nine points, and nothing can take back."
+        }
+      },
+      {
+        "title": "Is it guarded?",
+        "text": "Your queen can take the pawn on d6 or the knight on a6. One of them is guarded. Take the other.",
+        "start": "7k/2p5/n2p4/8/8/3Q4/8/K7 w - - 0 1",
+        "task": {
+          "moves": [
+            "d3a6"
+          ],
+          "goal": "bestCapture",
+          "hint": "The pawn on c7 guards d6, so taking there would lose your queen.",
+          "done": "The knight was free. Taking the guarded pawn would have lost your queen."
+        }
+      }
+    ],
+    "finish": "Before you capture, ask two things: what is it worth, and is it guarded?"
+  },
+  {
+    "id": "chess-check",
+    "game": "chess",
+    "topic": "rules",
+    "title": "Check",
+    "summary": "When a king is attacked, it can't wait.",
+    "steps": [
+      {
+        "title": "Give check",
+        "text": "Attacking the king is called check. Attack Black's king with your rook.",
+        "start": "4k3/8/8/8/8/8/8/R5K1 w - - 0 1",
+        "marks": [
+          "e8"
+        ],
+        "task": {
+          "moves": [
+            "a1a8",
+            "a1e1"
+          ],
+          "goal": "check",
+          "hint": "Put the rook on the same row or column as Black's king.",
+          "done": "Check. Black must deal with it right away."
+        }
+      },
+      {
+        "title": "Escape: move away",
+        "text": "Now your king is in check from the rook. The first way out is to step aside. Move your king.",
+        "start": "4r2k/8/8/8/8/8/3P1P2/4K3 w - - 0 1",
+        "marks": [
+          "e8"
+        ],
+        "task": {
+          "moves": [
+            "e1d1",
+            "e1f1"
+          ],
+          "goal": "stepAway",
+          "hint": "Move the king off column e.",
+          "done": "Out of the line of fire."
+        }
+      },
+      {
+        "title": "Escape: block",
+        "text": "This time the king has no free square. Put a piece in the way.",
+        "start": "4r2k/8/8/8/8/8/3P1P2/3RKB2 w - - 0 1",
+        "marks": [
+          "e8"
+        ],
+        "task": {
+          "moves": [
+            "f1e2"
+          ],
+          "goal": "block",
+          "hint": "Your bishop can reach e2.",
+          "done": "Blocked. The bishop shields the king."
+        }
+      },
+      {
+        "title": "Escape: capture",
+        "text": "The third way is often the best: take the piece that gives check.",
+        "start": "4r2k/8/8/8/B7/8/3P4/4K3 w - - 0 1",
+        "marks": [
+          "e8"
+        ],
+        "task": {
+          "moves": [
+            "a4e8"
+          ],
+          "goal": "captureChecker",
+          "hint": "That also gets out of check, but your bishop can take the rook.",
+          "done": "No more check, and you won a rook."
+        }
+      }
+    ],
+    "finish": "Move away, block, or capture. If none of these works, it is checkmate."
+  },
+  {
+    "id": "chess-endings",
+    "game": "chess",
+    "topic": "rules",
+    "title": "Checkmate and stalemate",
+    "summary": "How a game ends, and one trap to avoid.",
+    "steps": [
+      {
+        "title": "Checkmate with a rook",
+        "text": "Black's king is stuck behind its own pawns. Give checkmate in one move.",
+        "start": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+        "task": {
+          "moves": [
+            "d1d8"
+          ],
+          "goal": "checkmate",
+          "hint": "That isn't checkmate. Use the rook on the top row.",
+          "done": "Checkmate. The king is attacked and has nowhere to go."
+        }
+      },
+      {
+        "title": "Checkmate with the queen",
+        "text": "Put your queen right beside Black's king, on a square your own king guards.",
+        "start": "7k/8/5K2/6Q1/8/8/8/8 w - - 0 1",
+        "task": {
+          "moves": [
+            "g5g7"
+          ],
+          "goal": "checkmate",
+          "hint": "That isn't checkmate. Your king guards g7.",
+          "done": "Checkmate. The king can't take the queen, because your king protects her."
+        }
+      },
+      {
+        "title": "Stalemate",
+        "text": "It is Black's turn. The king is not in check, but Black has no legal move. That is stalemate, and the game is a draw.",
+        "start": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+        "marks": [
+          "h8"
+        ],
+        "shows": "stalemate"
+      },
+      {
+        "title": "Finish it properly",
+        "text": "The queen on f7 would be stalemate again. Find checkmate instead.",
+        "start": "7k/8/6K1/8/8/5Q2/8/8 w - - 0 1",
+        "task": {
+          "moves": [
+            "f3a8",
+            "f3f8"
+          ],
+          "goal": "checkmate",
+          "hint": "That isn't checkmate. Attack the king along the top row.",
+          "done": "Checkmate. When you are far ahead, always check that the other side can still move."
+        }
+      },
+      {
+        "title": "Other draws",
+        "text": "Two lone kings can never give checkmate, so this is a draw. In this app, a game is also drawn when the same position comes up three times, or after 50 moves by each side without a capture or a pawn move.",
+        "start": "8/8/4k3/8/8/3K4/8/8 w - - 0 1",
+        "shows": "draw"
+      }
+    ],
+    "finish": "Checkmate wins. Stalemate is a draw, so leave a lone king a move until you can finish."
+  },
+  {
+    "id": "chess-castling",
+    "game": "chess",
+    "topic": "rules",
+    "title": "Castling",
+    "summary": "Two pieces in one move, and a safer king.",
+    "steps": [
+      {
+        "title": "Castle on the short side",
+        "text": "Once a game, the king may move two squares toward a rook, and the rook hops to its other side. Tap your king, then g1.",
+        "start": "4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1",
+        "marks": [
+          "g1"
+        ],
+        "task": {
+          "moves": [
+            "e1g1"
+          ],
+          "goal": "castle",
+          "hint": "Move the king from e1 to g1. The rook moves by itself.",
+          "done": "Your king is now behind its pawns, and the rook is in play."
+        }
+      },
+      {
+        "title": "Castle on the long side",
+        "text": "It works the other way too. Tap your king, then c1.",
+        "start": "4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1",
+        "marks": [
+          "c1"
+        ],
+        "task": {
+          "moves": [
+            "e1c1"
+          ],
+          "goal": "castle",
+          "hint": "Move the king from e1 to c1.",
+          "done": "On this side the rook travels three squares."
+        }
+      },
+      {
+        "title": "When you can't",
+        "text": "The king and that rook must not have moved, with nothing between them. The king can't castle out of check, across an attacked square, or onto one. Black's rook attacks f1. Castle on the side that is still allowed.",
+        "start": "4kr2/8/8/8/8/8/PPP3PP/R3K2R w KQ - 0 1",
+        "marks": [
+          "f1"
+        ],
+        "task": {
+          "moves": [
+            "e1c1"
+          ],
+          "goal": "castle",
+          "hint": "That move is legal, but it isn't castling. Try the king to c1.",
+          "done": "Right. To reach g1, the king would have crossed f1."
+        }
+      }
+    ],
+    "finish": "Castle early in most games. It tucks the king away and brings a rook into play."
+  },
+  {
+    "id": "chess-en-passant",
+    "game": "chess",
+    "topic": "rules",
+    "title": "En passant",
+    "summary": "The strangest move in chess, in two steps.",
+    "steps": [
+      {
+        "title": "Go past the middle",
+        "text": "Move your pawn to e5, and watch what Black does.",
+        "start": "4k3/3p4/8/8/4P3/8/8/4K3 w - - 0 1",
+        "marks": [
+          "e5"
+        ],
+        "task": {
+          "moves": [
+            "e4e5"
+          ],
+          "hint": "Move the pawn from e4 to e5.",
+          "done": "Black's pawn jumped two squares and landed beside yours.",
+          "reply": "d7d5"
+        }
+      },
+      {
+        "title": "Take it in passing",
+        "text": "You may capture that pawn as if it had moved only one square. Move your pawn to d6.",
+        "marks": [
+          "d6"
+        ],
+        "task": {
+          "moves": [
+            "e5d6"
+          ],
+          "goal": "enPassant",
+          "hint": "Move your pawn from e5 diagonally to d6.",
+          "done": "The black pawn is gone. En passant is French for in passing."
+        }
+      }
+    ],
+    "finish": "Only a pawn can do this, only to a pawn that just moved two squares, and only right away."
+  },
+  {
+    "id": "chess-opening",
+    "game": "chess",
+    "topic": "rules",
+    "title": "Starting a game well",
+    "summary": "Three simple habits for your first moves.",
+    "steps": [
+      {
+        "title": "Take the center",
+        "text": "The four squares in the middle matter most. Move the pawn in front of your king two squares.",
+        "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+        "marks": [
+          "d4",
+          "e4",
+          "d5",
+          "e5"
+        ],
+        "task": {
+          "moves": [
+            "e2e4"
+          ],
+          "hint": "That is legal, but for this lesson move the pawn from e2 to e4.",
+          "done": "Your pawn stands in the center, and your queen and a bishop can now move.",
+          "reply": "e7e5"
+        }
+      },
+      {
+        "title": "Bring out a knight",
+        "text": "Get your pieces off the back row. Move a knight to f3, where it attacks the pawn on e5.",
+        "marks": [
+          "f3"
+        ],
+        "task": {
+          "moves": [
+            "g1f3"
+          ],
+          "hint": "That is legal, but for this lesson move the knight from g1 to f3.",
+          "done": "Black brings out a knight too, to guard the pawn.",
+          "reply": "b8c6"
+        }
+      },
+      {
+        "title": "Bring out a bishop",
+        "text": "Move the bishop to c4. It aims at f7, a square that only Black's king guards.",
+        "marks": [
+          "c4"
+        ],
+        "task": {
+          "moves": [
+            "f1c4"
+          ],
+          "hint": "That is legal, but for this lesson move the bishop from f1 to c4.",
+          "done": "Now nothing stands between your king and rook.",
+          "reply": "g8f6"
+        }
+      },
+      {
+        "title": "Keep the king safe",
+        "text": "Castle on the short side.",
+        "marks": [
+          "g1"
+        ],
+        "task": {
+          "moves": [
+            "e1g1"
+          ],
+          "goal": "castle",
+          "hint": "Tap your king, then g1.",
+          "done": "Four moves, and you have a pawn in the center, two pieces out, and a safe king."
+        }
+      }
+    ],
+    "finish": "Take the center, bring out your pieces, and castle. That is a good start to almost any game."
+  },
+  {
+    "id": "chess-knight-forks",
+    "game": "chess",
+    "topic": "forks",
+    "title": "Knight forks",
+    "summary": "One knight, two targets.",
+    "steps": [
+      {
+        "title": "Attack two at once",
+        "text": "A fork attacks two pieces with one move. Find a knight move that attacks both the king and the rook.",
+        "start": "r3k3/8/8/1N6/8/8/8/6K1 w - - 0 1",
+        "marks": [
+          "a8",
+          "e8"
+        ],
+        "task": {
+          "moves": [
+            "b5c7"
+          ],
+          "goal": "fork",
+          "hint": "The knight has a square that attacks both a8 and e8.",
+          "done": "Fork. The king has to move, so the rook can't be saved.",
+          "reply": "e8d7"
+        }
+      },
+      {
+        "title": "Collect the prize",
+        "text": "Take the rook.",
+        "marks": [
+          "a8"
+        ],
+        "task": {
+          "moves": [
+            "c7a8"
+          ],
+          "goal": "bestCapture",
+          "hint": "Your knight on c7 can take on a8.",
+          "done": "A whole rook, won with one good move."
+        }
+      },
+      {
+        "title": "Find it yourself",
+        "text": "White has another fork here. Find it.",
+        "start": "2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1",
+        "task": {
+          "moves": [
+            "d5e7"
+          ],
+          "goal": "fork",
+          "hint": "Look for a check that also attacks the queen.",
+          "done": "The knight attacks the king and the queen. The king must move first.",
+          "reply": "g8f8"
+        }
+      },
+      {
+        "title": "Collect the queen",
+        "text": "Now take her.",
+        "marks": [
+          "c8"
+        ],
+        "task": {
+          "moves": [
+            "e7c8"
+          ],
+          "goal": "bestCapture",
+          "hint": "Your knight on e7 can take on c8.",
+          "done": "That is the best prize on the board."
+        }
+      }
+    ],
+    "finish": "Look for squares where your knight would attack two pieces at once, above all the king."
+  },
+  {
+    "id": "chess-more-forks",
+    "game": "chess",
+    "topic": "forks",
+    "title": "Pawn and queen forks",
+    "summary": "Every piece can fork, even the smallest.",
+    "steps": [
+      {
+        "title": "The pawn fork",
+        "text": "A pawn attacks two squares at once. Find the pawn move that attacks two black pieces.",
+        "start": "6k1/pp3ppp/2n1b3/8/3PP3/8/PP3PPP/6K1 w - - 0 1",
+        "marks": [
+          "c6",
+          "e6"
+        ],
+        "task": {
+          "moves": [
+            "d4d5"
+          ],
+          "goal": "fork",
+          "hint": "A pawn on d5 would attack both c6 and e6.",
+          "done": "Only one of them can get away.",
+          "reply": "c6a5"
+        }
+      },
+      {
+        "title": "Take the other",
+        "text": "The knight ran. Take the bishop.",
+        "marks": [
+          "e6"
+        ],
+        "task": {
+          "moves": [
+            "d5e6"
+          ],
+          "goal": "bestCapture",
+          "hint": "Your pawn on d5 can take on e6.",
+          "done": "Black takes your pawn back, but a bishop is worth more than a pawn.",
+          "reply": "f7e6"
+        }
+      },
+      {
+        "title": "The queen fork",
+        "text": "The queen attacks in eight directions. Give a check that also attacks the rook.",
+        "start": "r7/5ppk/7p/8/8/8/4QPPP/6K1 w - - 0 1",
+        "marks": [
+          "a8",
+          "h7"
+        ],
+        "task": {
+          "moves": [
+            "e2e4"
+          ],
+          "goal": "fork",
+          "hint": "Find the square where one diagonal reaches the king and the other reaches the rook.",
+          "done": "Black must answer the check, so the rook is lost.",
+          "reply": "g7g6"
+        }
+      },
+      {
+        "title": "Take the rook",
+        "text": "Finish the job.",
+        "marks": [
+          "a8"
+        ],
+        "task": {
+          "moves": [
+            "e4a8"
+          ],
+          "goal": "bestCapture",
+          "hint": "Your queen on e4 can take on a8.",
+          "done": "Another rook, because it had no guard."
+        }
+      }
+    ],
+    "finish": "Pieces that stand apart and unguarded are easy to fork. Keep yours protected."
+  },
+  {
+    "id": "chess-stop-forks",
+    "game": "chess",
+    "topic": "forks",
+    "title": "Stop a fork",
+    "summary": "See it coming, one move ahead.",
+    "steps": [
+      {
+        "title": "Spot the square",
+        "text": "Black's knight is one jump away from attacking your king and your rook. Tap the square it wants.",
+        "start": "4k3/pp1p1ppp/8/8/1n6/8/PPP2PPP/R3K3 w - - 0 1",
+        "marks": [
+          "b4"
+        ],
+        "task": {
+          "tap": "c2",
+          "hint": "Check each square the knight can reach. Which one attacks both a1 and e1?",
+          "done": "From c2, the knight would check your king, attack your rook, and take a pawn as well."
+        }
+      },
+      {
+        "title": "Stop it",
+        "text": "It is your move. Bring your king next to c2, so the knight can't land there safely.",
+        "marks": [
+          "c2"
+        ],
+        "task": {
+          "moves": [
+            "e1d1",
+            "e1d2"
+          ],
+          "goal": "stopFork",
+          "hint": "After that, the knight could still take on c2 and win something. Guard c2 with your king.",
+          "done": "Now if the knight takes on c2, your king takes it back."
+        }
+      }
+    ],
+    "finish": "When an enemy knight comes close, look for squares where it would attack two of your pieces."
+  },
+  {
+    "id": "chess-two-rooks",
+    "game": "chess",
+    "topic": "endgames",
+    "title": "Checkmate with two rooks",
+    "summary": "Walk the king to the edge, one row at a time.",
+    "steps": [
+      {
+        "title": "Build a wall",
+        "text": "The rook on a5 guards all of row 5, so the king can't come down. Give check on row 6 with the other rook.",
+        "start": "8/8/5k2/R7/1R6/8/8/6K1 w - - 0 1",
+        "marks": [
+          "b6"
+        ],
+        "task": {
+          "moves": [
+            "b4b6"
+          ],
+          "hint": "Keep the rook on a5 where it is, and move the other rook to b6.",
+          "done": "The king has to step back a row.",
+          "reply": "f6f7"
+        }
+      },
+      {
+        "title": "Swap jobs",
+        "text": "Now the rook on b6 is the wall. Give check on row 7.",
+        "marks": [
+          "a7"
+        ],
+        "task": {
+          "moves": [
+            "a5a7"
+          ],
+          "hint": "Keep the rook on b6 where it is, and move the other rook to a7.",
+          "done": "Back again, and now the king is on the last row.",
+          "reply": "f7f8"
+        }
+      },
+      {
+        "title": "Finish",
+        "text": "The king has no row left. Give checkmate.",
+        "task": {
+          "moves": [
+            "b6b8"
+          ],
+          "goal": "checkmate",
+          "hint": "That isn't checkmate. The rook on a7 is the wall, so use the other one.",
+          "done": "Checkmate. Your own king never had to help."
+        }
+      }
+    ],
+    "finish": "One rook guards a row while the other gives check on the next. Then they swap jobs."
+  },
+  {
+    "id": "chess-queen-mate",
+    "game": "chess",
+    "topic": "endgames",
+    "title": "Checkmate with the queen",
+    "summary": "The queen builds the box, and the king helps finish.",
+    "steps": [
+      {
+        "title": "Trap it on the edge",
+        "text": "Black's king is on the last row. Put your queen on a7, so it can't leave.",
+        "start": "5k2/8/8/4K3/8/8/8/Q7 w - - 0 1",
+        "marks": [
+          "a7"
+        ],
+        "task": {
+          "moves": [
+            "a1a7"
+          ],
+          "hint": "Move the queen up column a to a7. From there she guards all of row 7.",
+          "done": "The king can only shuffle along the last row.",
+          "reply": "f8g8"
+        }
+      },
+      {
+        "title": "Bring your king",
+        "text": "The queen can't do it alone. Move your king to f6.",
+        "marks": [
+          "f6"
+        ],
+        "task": {
+          "moves": [
+            "e5f6"
+          ],
+          "hint": "Leave the queen where she is, and move your king closer, to f6.",
+          "done": "Your king now guards g7, right beside the corner.",
+          "reply": "g8h8"
+        }
+      },
+      {
+        "title": "Finish",
+        "text": "Give checkmate. Take care: the queen on f7 would be stalemate.",
+        "task": {
+          "moves": [
+            "a7g7"
+          ],
+          "goal": "checkmate",
+          "hint": "That isn't checkmate. Your king guards g7.",
+          "done": "Checkmate. The king can't take a queen that your king protects."
+        }
+      }
+    ],
+    "finish": "Trap the king on the edge, bring your own king, then finish. Watch out for stalemate."
+  },
+  {
+    "id": "chess-king-pawn",
+    "game": "chess",
+    "topic": "endgames",
+    "title": "Turning a pawn into a queen",
+    "summary": "One pawn is enough, if you know when to run and when to walk.",
+    "steps": [
+      {
+        "title": "Run",
+        "text": "Black's king is chasing your pawn. If you push it now, the king is one step too late.",
+        "start": "8/8/8/1P3k2/8/8/8/K7 w - - 0 1",
+        "marks": [
+          "b8"
+        ],
+        "task": {
+          "moves": [
+            "b5b6"
+          ],
+          "goal": "forcedPromotion",
+          "hint": "There is no time for that. Push the pawn, or Black's king will catch it.",
+          "done": "Keep running.",
+          "reply": "f5e6"
+        }
+      },
+      {
+        "title": "Keep going",
+        "text": "Push again.",
+        "marks": [
+          "b8"
+        ],
+        "task": {
+          "moves": [
+            "b6b7"
+          ],
+          "goal": "forcedPromotion",
+          "hint": "Black's king is close. Push the pawn.",
+          "done": "Black's king gets close, but it is too late.",
+          "reply": "e6d7"
+        }
+      },
+      {
+        "title": "Make a queen",
+        "text": "Reach the last row.",
+        "marks": [
+          "b8"
+        ],
+        "task": {
+          "moves": [
+            "b7b8q"
+          ],
+          "goal": "promotion",
+          "hint": "Move the pawn to b8, and choose the queen.",
+          "done": "A new queen, one step ahead of the king."
+        }
+      },
+      {
+        "title": "Lead with the king",
+        "text": "Here Black's king stands in the way, so running won't work. Step aside with your king, forward and to one side, to clear the path.",
+        "start": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+        "marks": [
+          "e8"
+        ],
+        "task": {
+          "moves": [
+            "e6d6",
+            "e6f6"
+          ],
+          "goal": "forcedPromotion",
+          "hint": "Your king needs to stay in front of the pawn. Try d6 or f6.",
+          "done": "Your king guards the squares the pawn needs."
+        }
+      },
+      {
+        "title": "Push at the right moment",
+        "text": "A few moves later, the pawn is on e6 and Black's king is back on e8. Push the pawn.",
+        "start": "4k3/8/3KP3/8/8/8/8/8 w - - 0 1",
+        "marks": [
+          "e7"
+        ],
+        "task": {
+          "moves": [
+            "e6e7"
+          ],
+          "goal": "forcedPromotion",
+          "hint": "Push the pawn to e7. Black's king will have to step aside.",
+          "done": "Black's king had only one move.",
+          "reply": "e8f7"
+        }
+      },
+      {
+        "title": "Guard the last square",
+        "text": "Move your king so that it protects e8.",
+        "marks": [
+          "e8"
+        ],
+        "task": {
+          "moves": [
+            "d6d7"
+          ],
+          "goal": "forcedPromotion",
+          "hint": "From d7, your king guards e8 and the pawn.",
+          "done": "Nothing can stop the pawn now.",
+          "reply": "f7g7"
+        }
+      },
+      {
+        "title": "Finish the walk",
+        "text": "Make a queen.",
+        "marks": [
+          "e8"
+        ],
+        "task": {
+          "moves": [
+            "e7e8q"
+          ],
+          "goal": "promotion",
+          "hint": "Move the pawn to e8, and choose the queen.",
+          "done": "With a king and queen against a lone king, you know how to finish."
+        }
+      }
+    ],
+    "finish": "If the enemy king is too far away, run. If it is close, lead with your own king."
+  },
+  {
+    "id": "checkers-board",
+    "game": "checkers",
+    "topic": "rules",
+    "title": "The board and the goal",
+    "summary": "Twelve pieces each, and only the dark squares count.",
+    "steps": [
+      {
+        "title": "Two sides",
+        "text": "You play Dark, at the bottom. Light is at the top. Dark always moves first, and then you take turns.",
+        "start": "B:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12"
+      },
+      {
+        "title": "Dark squares only",
+        "text": "Pieces stand and move only on the dark squares, and each of those has a number. Tap square 15.",
+        "task": {
+          "tap": "15",
+          "hint": "The numbers are in the corners of the empty squares. Look for 15 in the middle.",
+          "done": "That's 15. Moves are written with these numbers, such as 11-15."
+        }
+      },
+      {
+        "title": "How you win",
+        "text": "You win when the other side has no legal move. Usually that means you have captured every piece."
+      }
+    ],
+    "finish": "Leave the other side without a move and you win. Next, learn how pieces move."
+  },
+  {
+    "id": "checkers-moving",
+    "game": "checkers",
+    "topic": "rules",
+    "title": "Moving",
+    "summary": "One step at a time, always forward.",
+    "steps": [
+      {
+        "title": "One step forward",
+        "text": "A piece moves one square diagonally forward. Move yours.",
+        "start": "B:W30:B14",
+        "marks": [
+          "14"
+        ],
+        "task": {
+          "moves": [
+            "14-17",
+            "14-18"
+          ],
+          "hint": "Tap your piece, then one of the two squares ahead of it.",
+          "done": "Right. A regular piece never moves backward."
+        }
+      },
+      {
+        "title": "Your first move",
+        "text": "At the start, only the front row can move. Make any move.",
+        "start": "B:W21,22,23,24,25,26,27,28,29,30,31,32:B1,2,3,4,5,6,7,8,9,10,11,12",
+        "marks": [
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "task": {
+          "moves": [
+            "9-13",
+            "9-14",
+            "10-14",
+            "10-15",
+            "11-15",
+            "11-16",
+            "12-16"
+          ],
+          "hint": "Move one of the pieces in your front row.",
+          "done": "There are only seven ways to start a game."
+        }
+      }
+    ],
+    "finish": "Pieces move diagonally forward, one square, onto an empty square."
+  },
+  {
+    "id": "checkers-jumping",
+    "game": "checkers",
+    "topic": "rules",
+    "title": "Jumping",
+    "summary": "How to capture, and why you sometimes have to.",
+    "steps": [
+      {
+        "title": "Jump to capture",
+        "text": "If an enemy piece is next to yours and the square right behind it is empty, you can jump over it and take it off the board. Do it.",
+        "start": "B:W18:B14",
+        "marks": [
+          "18"
+        ],
+        "task": {
+          "moves": [
+            "14x23"
+          ],
+          "goal": "longestJump",
+          "hint": "Tap your piece on 14, then square 23.",
+          "done": "Jumped and captured."
+        }
+      },
+      {
+        "title": "Protected pieces",
+        "text": "You can't jump a piece when the square behind it is taken. The piece on 18 is protected by the one on 23. Jump the other one.",
+        "start": "B:W17,18,23:B14",
+        "marks": [
+          "17",
+          "18"
+        ],
+        "task": {
+          "moves": [
+            "14x21"
+          ],
+          "goal": "longestJump",
+          "hint": "Jump over 17, to square 21.",
+          "done": "Pieces that stand together protect each other."
+        }
+      },
+      {
+        "title": "You have to jump",
+        "text": "If you can jump, you must. Here you have three pieces, but only one legal move. Find it.",
+        "start": "B:W18:B6,12,14",
+        "task": {
+          "moves": [
+            "14x23"
+          ],
+          "goal": "longestJump",
+          "hint": "Look for the piece that can jump.",
+          "done": "Pieces that must jump have a ring around them."
+        }
+      }
+    ],
+    "finish": "Jump when the square behind is empty. If you can jump, you must."
+  },
+  {
+    "id": "checkers-multi-jumps",
+    "game": "checkers",
+    "topic": "rules",
+    "title": "Longer jumps",
+    "summary": "One turn can take several pieces.",
+    "steps": [
+      {
+        "title": "Two in one turn",
+        "text": "If your piece can jump again from where it lands, the turn goes on. Jump over both pieces.",
+        "start": "B:W15,22,28:B11",
+        "marks": [
+          "15",
+          "22"
+        ],
+        "task": {
+          "moves": [
+            "11x18x25"
+          ],
+          "goal": "longestJump",
+          "hint": "Tap your piece on 11, then square 25.",
+          "done": "Two pieces in one turn. Once you start, you must take every jump on the way."
+        }
+      },
+      {
+        "title": "Choose your jump",
+        "text": "When there is more than one jump, you may pick any of them. It doesn't have to be the longest, but here the longer one is better. Find it.",
+        "start": "B:W14,16,22:B9,12",
+        "task": {
+          "moves": [
+            "9x18x25"
+          ],
+          "goal": "longestJump",
+          "hint": "That takes only one piece. Your other piece can take two.",
+          "done": "Always look at every jump before you choose."
+        }
+      }
+    ],
+    "finish": "Keep jumping while you can, and look at every jump before you choose."
+  },
+  {
+    "id": "checkers-kings",
+    "game": "checkers",
+    "topic": "rules",
+    "title": "Kings",
+    "summary": "Cross the board and earn a crown.",
+    "steps": [
+      {
+        "title": "Get a king",
+        "text": "A piece that reaches the far row becomes a king. Move there.",
+        "start": "B:W12:B26",
+        "task": {
+          "moves": [
+            "26-30",
+            "26-31"
+          ],
+          "goal": "crown",
+          "hint": "Move your piece to the last row, on 30 or 31.",
+          "done": "Your piece has a crown now. It is a king."
+        }
+      },
+      {
+        "title": "Kings go both ways",
+        "text": "A king also moves one square at a time, but backward as well as forward. Move it.",
+        "start": "B:W5:BK18",
+        "marks": [
+          "14",
+          "15",
+          "22",
+          "23"
+        ],
+        "task": {
+          "moves": [
+            "18-14",
+            "18-15",
+            "18-22",
+            "18-23"
+          ],
+          "hint": "Move your king to one of the marked squares.",
+          "done": "That makes a king much harder to trap."
+        }
+      },
+      {
+        "title": "Kings jump both ways",
+        "text": "Jump backward with your king.",
+        "start": "B:W14:BK18",
+        "marks": [
+          "14"
+        ],
+        "task": {
+          "moves": [
+            "18x9"
+          ],
+          "goal": "longestJump",
+          "hint": "Jump over 14, to square 9.",
+          "done": "A regular piece could not have done that."
+        }
+      },
+      {
+        "title": "A crown ends the turn",
+        "text": "Jump into the far row.",
+        "start": "B:W26,27:B22",
+        "marks": [
+          "26"
+        ],
+        "task": {
+          "moves": [
+            "22x31"
+          ],
+          "goal": "crown",
+          "hint": "Jump over 26, to square 31.",
+          "done": "Your new king is next to another piece it could jump, but becoming a king ends the turn."
+        }
+      }
+    ],
+    "finish": "Kings move and jump both ways, so getting the first one matters."
+  },
+  {
+    "id": "checkers-winning",
+    "game": "checkers",
+    "topic": "rules",
+    "title": "Winning and draws",
+    "summary": "Capture everything, or leave no way to move.",
+    "steps": [
+      {
+        "title": "Take the last piece",
+        "text": "Light has one piece left. Win the game.",
+        "start": "B:W23:BK26",
+        "task": {
+          "moves": [
+            "26x19"
+          ],
+          "goal": "win",
+          "hint": "Jump over 23.",
+          "done": "Light has nothing left, so you win."
+        }
+      },
+      {
+        "title": "Block the last piece",
+        "text": "Light's piece on 21 can only move to 17, and you are already there. Behind you, square 14 is empty, so Light could jump. Fill it, and Light has no move at all.",
+        "start": "B:W21:B10,17",
+        "marks": [
+          "14",
+          "21"
+        ],
+        "task": {
+          "moves": [
+            "10-14"
+          ],
+          "goal": "win",
+          "hint": "Move your piece from 10 to 14.",
+          "done": "Light still has a piece, but no legal move. You win."
+        }
+      },
+      {
+        "title": "Draws",
+        "text": "Sometimes nobody can win. In this app, a game is drawn when the same position comes up three times, or after 40 moves by each side without a jump or a move by a regular piece.",
+        "start": "B:WK5:BK28"
+      }
+    ],
+    "finish": "No moves means no game. Count the other side's moves as well as its pieces."
+  },
+  {
+    "id": "checkers-good-habits",
+    "game": "checkers",
+    "topic": "rules",
+    "title": "Playing it safe",
+    "summary": "Look at the reply before you let go.",
+    "steps": [
+      {
+        "title": "Look before you move",
+        "text": "Most moves here lose a piece at once or very soon. Find one that doesn't.",
+        "start": "B:W17,21,22,23:B2,4,10,15",
+        "task": {
+          "moves": [
+            "2-6",
+            "4-8"
+          ],
+          "goal": "safe",
+          "hint": "Look at what Light could jump after that.",
+          "done": "Nothing is lost. Moving up from the back also protects the pieces in front."
+        }
+      },
+      {
+        "title": "Guard your back row",
+        "text": "Light wants a king. Your piece on 1 is guarding the back row. Make a move that keeps it there and loses nothing.",
+        "start": "B:W13,14,20,30:B1,11,16,19",
+        "marks": [
+          "1"
+        ],
+        "task": {
+          "moves": [
+            "19-23",
+            "19-24"
+          ],
+          "goal": "safe",
+          "hint": "That gives something away. Keep the piece on 1 at home.",
+          "done": "Good. The guard stays home while another piece heads for its own crown."
+        }
+      }
+    ],
+    "finish": "Before each move, ask what the other side could jump next."
+  },
+  {
+    "id": "checkers-double-threat",
+    "game": "checkers",
+    "topic": "forks",
+    "title": "Attack two at once",
+    "summary": "The checkers version of a fork.",
+    "steps": [
+      {
+        "title": "Two threats, one move",
+        "text": "Light gets only one move at a time. Move your king next to two pieces it could jump.",
+        "start": "B:W10,14,23:B5,K22",
+        "marks": [
+          "14",
+          "23"
+        ],
+        "task": {
+          "moves": [
+            "22-18"
+          ],
+          "goal": "doubleThreat",
+          "hint": "Look for a square beside both 14 and 23.",
+          "done": "Light saves one piece, but not both.",
+          "reply": "23-19"
+        }
+      },
+      {
+        "title": "Take the other",
+        "text": "Jump the piece that was left behind.",
+        "marks": [
+          "14"
+        ],
+        "task": {
+          "moves": [
+            "18x9"
+          ],
+          "goal": "bestJump",
+          "hint": "Jump over 14.",
+          "done": "One good move won a piece."
+        }
+      },
+      {
+        "title": "Find it yourself",
+        "text": "Your king can do it again here.",
+        "start": "B:W15,16,23:B3,K24",
+        "task": {
+          "moves": [
+            "24-19"
+          ],
+          "goal": "doubleThreat",
+          "hint": "Look for a square that touches more than one light piece.",
+          "done": "This time the king is beside three pieces.",
+          "reply": "23-18"
+        }
+      },
+      {
+        "title": "Take one",
+        "text": "Two pieces are still in danger. Jump either one.",
+        "task": {
+          "moves": [
+            "19x10",
+            "19x12"
+          ],
+          "goal": "bestJump",
+          "hint": "Jump with your king.",
+          "done": "Look for these squares whenever you have a king."
+        }
+      }
+    ],
+    "finish": "A king in the middle can threaten several pieces. The other side has only one move to answer."
+  },
+  {
+    "id": "checkers-last-piece",
+    "game": "checkers",
+    "topic": "endgames",
+    "title": "Catch the last piece",
+    "summary": "Meet it head-on, and it has nowhere to go.",
+    "steps": [
+      {
+        "title": "Get in its way",
+        "text": "Light's last piece wants to reach your back row and become a king. Move toward it with your king.",
+        "start": "B:W26:BK6",
+        "marks": [
+          "26"
+        ],
+        "task": {
+          "moves": [
+            "6-10"
+          ],
+          "goal": "forcedWin",
+          "hint": "There is a faster way. Move to 10.",
+          "done": "You are in its way.",
+          "reply": "26-22"
+        }
+      },
+      {
+        "title": "Stand in front",
+        "text": "Move so that every step forward runs into your king.",
+        "marks": [
+          "22"
+        ],
+        "task": {
+          "moves": [
+            "10-14"
+          ],
+          "goal": "forcedWin",
+          "hint": "There is a faster way. Move to 14.",
+          "done": "Light must move, and both squares are next to your king.",
+          "reply": "22-17"
+        }
+      },
+      {
+        "title": "Finish",
+        "text": "Take the last piece.",
+        "task": {
+          "moves": [
+            "14x21"
+          ],
+          "goal": "win",
+          "hint": "Jump over 17.",
+          "done": "You win. For the next step, try Two Kings Against One in the training ground."
+        }
+      }
+    ],
+    "finish": "Stay in front of the last piece, one row away, and let it walk into your jump."
+  }
+]

@@ -44,8 +44,8 @@ final class PuzzleSession<Position: CoachedPosition> {
     func hint() {
         guard let expected else { return }
         hintsUsed += 1
-        if practice.board.spotlight == nil {
-            practice.board.spotlight = expected.points[0]
+        if practice.board.spotlights.isEmpty {
+            practice.board.spotlights = [expected.points[0]]
         } else {
             practice.board.arrow = expected
         }

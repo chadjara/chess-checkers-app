@@ -95,7 +95,7 @@ struct BoardView<Position: GamePosition>: View {
                     isLastMove: lastMove.contains(point),
                     isInCheck: checkedKing == point,
                     mustJump: jumpers.contains(point),
-                    isSpotlit: board.spotlight == point
+                    isSpotlit: board.spotlights.contains(point)
                 )
             )
             .accessibilityAction { board.tap(point) }
