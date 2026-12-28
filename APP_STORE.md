@@ -16,6 +16,9 @@
 - A public web page with the privacy policy, and a support contact. App Store
   Connect asks for both.
 - A test on a real iPhone and iPad, including VoiceOver.
+- On those devices, look closely at every board. In the simulator, about 1 board in
+  500 showed uneven squares. The cause is unknown. The screen tests check for it, so
+  an "Uneven board" failure means it happened again.
 
 ## Answers for App Store Connect
 

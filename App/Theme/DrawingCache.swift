@@ -18,8 +18,7 @@ final class DrawingCache {
         guard pixels.width >= 1, pixels.height >= 1 else { return UIImage() }
         let key = "\(name) \(Int(pixels.width))x\(Int(pixels.height))" as NSString
         if let image = images.object(forKey: key) { return image }
-        // A plain bitmap in memory. Pictures from UIGraphicsImageRenderer sometimes
-        // reached the screen with blocks missing.
+        // A plain bitmap in memory, so a picture is the same on every device.
         guard let context = CGContext(
             data: nil, width: Int(pixels.width), height: Int(pixels.height), bitsPerComponent: 8, bytesPerRow: 0,
             space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
