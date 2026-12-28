@@ -91,6 +91,7 @@ final class FeatureTests: AppTestCase {
         tap("open-campaign")
         tap("play-ranked")
         expectStatus("White to move")
+        play("e2", "e4")
         tap("main-menu")
         XCTAssertTrue(app.buttons["continue-chess-ranked"].waitForExistence(timeout: 30))
     }

@@ -144,9 +144,9 @@ struct LearnCard: View {
             HStack(spacing: 14) {
                 Image(systemName: symbol)
                     .font(.title2)
-                    .foregroundStyle(theme.board.highlight)
+                    .foregroundStyle(theme.board.badge)
                     .frame(width: iconSize, height: iconSize)
-                    .background(theme.board.highlightEdge, in: .rect(cornerRadius: 14))
+                    .background(theme.board.badgeFill, in: .rect(cornerRadius: 14))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.system(.title3, design: theme.titleDesign).bold())

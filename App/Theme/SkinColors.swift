@@ -19,7 +19,8 @@ extension Skin {
                     lightSquare: Color(hex: 0xE8E2EC), darkSquare: Color(hex: 0x7C6E94),
                     lightSquareLabel: Color(hex: 0x5A467F), darkSquareLabel: Color(hex: 0xFFFFFF),
                     highlight: Color(hex: 0xF0BC4E), highlightEdge: Color(hex: 0x33264A), check: Color(hex: 0xC2264B),
-                    frame: [Color(hex: 0x5A467F), Color(hex: 0x33264A)], frameTrim: Color(hex: 0xC08A2B)))
+                    frame: [Color(hex: 0x5A467F), Color(hex: 0x33264A)], frameTrim: Color(hex: 0xC08A2B),
+                    badge: Color(hex: 0xF0BC4E), badgeFill: Color(hex: 0x33264A)))
         case .walnut:
             Look(
                 background: Color(light: 0xF7F1E8, dark: 0x1B130D),
@@ -33,7 +34,8 @@ extension Skin {
                     lightSquare: Color(hex: 0xE3C495), darkSquare: Color(hex: 0x75452B),
                     lightSquareLabel: Color(hex: 0x6E4223), darkSquareLabel: Color(hex: 0xF7DFB0),
                     highlight: Color(hex: 0xA9DB72), highlightEdge: Color(hex: 0x1F2A10), check: Color(hex: 0xD81E3F),
-                    frame: [Color(hex: 0x5E3620), Color(hex: 0x2F180C)], frameTrim: Color(hex: 0xC98F3A)))
+                    frame: [Color(hex: 0x5E3620), Color(hex: 0x2F180C)], frameTrim: Color(hex: 0xC98F3A),
+                    badge: Color(hex: 0xE6B35A), badgeFill: Color(hex: 0x2F180C)))
         case .marble:
             Look(
                 background: Color(light: 0xF4F3F1, dark: 0x121315),
@@ -47,7 +49,8 @@ extension Skin {
                     lightSquare: Color(hex: 0xF4F2EF), darkSquare: Color(hex: 0x2F3338),
                     lightSquareLabel: Color(hex: 0x5C5751), darkSquareLabel: Color(hex: 0xE9E4DA),
                     highlight: Color(hex: 0xEDBE55), highlightEdge: Color(hex: 0x1A1C1F), check: Color(hex: 0xD3264A),
-                    frame: [Color(hex: 0x2B2E33), Color(hex: 0x0F1012)], frameTrim: Color(hex: 0xCFA045)))
+                    frame: [Color(hex: 0x2B2E33), Color(hex: 0x0F1012)], frameTrim: Color(hex: 0xCFA045),
+                    badge: Color(hex: 0xEDBE55), badgeFill: Color(hex: 0x1A1C1F)))
         case .glacier:
             Look(
                 background: Color(light: 0xEEF7FB, dark: 0x0A1922),
@@ -61,7 +64,8 @@ extension Skin {
                     lightSquare: Color(hex: 0xE3F3F9), darkSquare: Color(hex: 0x3E7C9B),
                     lightSquareLabel: Color(hex: 0x1E5470), darkSquareLabel: Color(hex: 0xFFFFFF),
                     highlight: Color(hex: 0xFFC94D), highlightEdge: Color(hex: 0x0B2F44), check: Color(hex: 0xC2264B),
-                    frame: [Color(hex: 0x3E86B5), Color(hex: 0x145078)], frameTrim: Color(hex: 0xD8F4FF)))
+                    frame: [Color(hex: 0x3E86B5), Color(hex: 0x145078)], frameTrim: Color(hex: 0xD8F4FF),
+                    badge: Color(hex: 0xFFC94D), badgeFill: Color(hex: 0x0B2F44)))
         case .atelier:
             Look(
                 background: Color(light: 0xF6F0E4, dark: 0x161616),
@@ -75,7 +79,8 @@ extension Skin {
                     lightSquare: Color(hex: 0xF1E6D2), darkSquare: Color(hex: 0x4A7975),
                     lightSquareLabel: Color(hex: 0x2F5F5B), darkSquareLabel: Color(hex: 0xFFFDF7),
                     highlight: Color(hex: 0xF5B921), highlightEdge: Color(hex: 0x1D1D1F), check: Color(hex: 0xD4351F),
-                    frame: [Color(hex: 0x1D1D1F), Color(hex: 0x1D1D1F)], frameTrim: Color(hex: 0xF1E6D2)))
+                    frame: [Color(hex: 0x1D1D1F), Color(hex: 0x1D1D1F)], frameTrim: Color(hex: 0xF1E6D2),
+                    badge: Color(hex: 0xF5B921), badgeFill: Color(hex: 0x1D1D1F)))
         case .ink:
             Look(
                 background: Color(light: 0xF7F1E3, dark: 0x171512),
@@ -89,7 +94,8 @@ extension Skin {
                     lightSquare: Color(hex: 0xF3ECDB), darkSquare: Color(hex: 0xB5AA92),
                     lightSquareLabel: Color(hex: 0x5F5747), darkSquareLabel: Color(hex: 0x1B1A18),
                     highlight: Color(hex: 0xF2A33A), highlightEdge: Color(hex: 0x1B1A18), check: Color(hex: 0xC8321F),
-                    frame: [Color(hex: 0x2A2826), Color(hex: 0x141311)], frameTrim: Color(hex: 0xC8321F)))
+                    frame: [Color(hex: 0x2A2826), Color(hex: 0x141311)], frameTrim: Color(hex: 0xC8321F),
+                    badge: Color(hex: 0xF2A33A), badgeFill: Color(hex: 0x1B1A18)))
         case .neon:
             Look(
                 background: Color(light: 0xF3F1FC, dark: 0x0B0818),
@@ -103,7 +109,8 @@ extension Skin {
                     lightSquare: Color(hex: 0x3C318D), darkSquare: Color(hex: 0x110B2C),
                     lightSquareLabel: Color(hex: 0xD5CCFF), darkSquareLabel: Color(hex: 0xA996FF),
                     highlight: Color(hex: 0xFFE45C), highlightEdge: Color(hex: 0x120B2C), check: Color(hex: 0xFF4D6D),
-                    frame: [Color(hex: 0x1A1140), Color(hex: 0x0B0818)], frameTrim: Color(hex: 0x7B5CFF)))
+                    frame: [Color(hex: 0x1A1140), Color(hex: 0x0B0818)], frameTrim: Color(hex: 0x7B5CFF),
+                    badge: Color(hex: 0x5CF2FF), badgeFill: Color(hex: 0x120B2C)))
         case .clockwork:
             Look(
                 background: Color(light: 0xEFF1F3, dark: 0x14181C),
@@ -117,7 +124,8 @@ extension Skin {
                     lightSquare: Color(hex: 0x9BA5AE), darkSquare: Color(hex: 0x333A42),
                     lightSquareLabel: Color(hex: 0x14181C), darkSquareLabel: Color(hex: 0xDCE3E9),
                     highlight: Color(hex: 0x7FE0F0), highlightEdge: Color(hex: 0x10181D), check: Color(hex: 0xD81E3F),
-                    frame: [Color(hex: 0xC9963A), Color(hex: 0x7A5010)], frameTrim: Color(hex: 0xFBE7A8)))
+                    frame: [Color(hex: 0xC9963A), Color(hex: 0x7A5010)], frameTrim: Color(hex: 0xFBE7A8),
+                    badge: Color(hex: 0xFBE7A8), badgeFill: Color(hex: 0x3A2808)))
         }
     }
 

@@ -18,9 +18,9 @@ struct RankBadge: View {
     var body: some View {
         Image(systemName: isEarned ? rank.symbol : "lock.fill")
             .font(.system(size: size * 0.42, weight: .semibold))
-            .foregroundStyle(isEarned ? AnyShapeStyle(theme.board.highlight) : AnyShapeStyle(.secondary))
+            .foregroundStyle(isEarned ? AnyShapeStyle(theme.board.badge) : AnyShapeStyle(.secondary))
             .frame(width: size, height: size)
-            .background(isEarned ? theme.board.highlightEdge : theme.background, in: .circle)
+            .background(isEarned ? theme.board.badgeFill : theme.background, in: .circle)
             .overlay { Circle().strokeBorder(theme.accent, lineWidth: isEarned ? size * 0.05 : 0) }
             .accessibilityHidden(true)
     }

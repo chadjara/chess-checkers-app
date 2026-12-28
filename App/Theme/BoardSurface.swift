@@ -14,29 +14,45 @@ struct BoardSurface: View, Equatable {
     var rows = 8
     var pattern = Pattern.board
 
+    @Environment(\.displayScale) private var displayScale
+
+    nonisolated static func == (one: BoardSurface, other: BoardSurface) -> Bool {
+        one.skin == other.skin && one.columns == other.columns && one.rows == other.rows
+            && one.pattern == other.pattern
+    }
+
     var body: some View {
-        let board = skin.look.board
-        Canvas { context, size in
-            let cell = CGSize(width: size.width / CGFloat(columns), height: size.height / CGFloat(rows))
+        GeometryReader { proxy in
+            Image(uiImage: image(of: proxy.size)).resizable()
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func image(of size: CGSize) -> UIImage {
+        DrawingCache.shared.image("\(skin) \(columns)x\(rows) \(pattern)", size, displayScale) { context, size in
+            let board = skin.look.board
             for row in 0..<rows {
                 for column in 0..<columns {
-                    var square = context
-                    let frame = CGRect(
-                        x: CGFloat(column) * cell.width, y: CGFloat(row) * cell.height,
-                        width: cell.width, height: cell.height)
-                    square.clip(to: Path(frame))
+                    // Whole pixels leave no seams between squares.
+                    let left = (CGFloat(column) * size.width / CGFloat(columns)).rounded()
+                    let right = (CGFloat(column + 1) * size.width / CGFloat(columns)).rounded()
+                    let top = (CGFloat(row) * size.height / CGFloat(rows)).rounded()
+                    let bottom = (CGFloat(row + 1) * size.height / CGFloat(rows)).rounded()
+                    let frame = CGRect(x: left, y: top, width: right - left, height: bottom - top)
+                    context.saveGState()
+                    context.clip(to: frame)
                     // Draw on a 100 by 100 square that covers the cell.
-                    let scale = max(cell.width, cell.height) / 100
-                    square.translateBy(x: frame.midX - 50 * scale, y: frame.midY - 50 * scale)
-                    square.scaleBy(x: scale, y: scale)
+                    let scale = max(frame.width, frame.height) / 100
+                    context.translateBy(x: frame.midX - 50 * scale, y: frame.midY - 50 * scale)
+                    context.scaleBy(x: scale, y: scale)
                     var painter = SquarePainter(
-                        context: square, isDark: isDark(row + column),
+                        context: context, isDark: isDark(row + column),
                         random: SeededRandom(seed: UInt32(row * 8 + column + 7)))
                     painter.paint(skin, board)
+                    context.restoreGState()
                 }
             }
         }
-        .accessibilityHidden(true)
     }
 
     private func isDark(_ index: Int) -> Bool {
@@ -63,7 +79,7 @@ private struct SeededRandom {
 }
 
 private struct SquarePainter {
-    var context: GraphicsContext
+    let context: CGContext
     let isDark: Bool
     var random: SeededRandom
 
@@ -122,9 +138,9 @@ private struct SquarePainter {
     private mutating func glass() {
         isDark ? gradient(0x4F90AE, 0x2D6B8C) : gradient(0xF2FBFF, 0xCFE8F2)
         let reach = random.next(50, 80)
-        context.fill(
+        fill(
             Path { $0.addLines([.zero, CGPoint(x: reach, y: 0), CGPoint(x: 0, y: reach)]) },
-            with: .color(.white.opacity(isDark ? 0.16 : 0.5)))
+            .white.opacity(isDark ? 0.16 : 0.5))
         bevel(light: .white.opacity(isDark ? 0.5 : 0.95), dark: Color(hex: 0x1E5470).opacity(0.28))
     }
 
@@ -137,7 +153,7 @@ private struct SquarePainter {
             to: CGPoint(x: 100, y: 0), control1: CGPoint(x: 0, y: 45), control2: CGPoint(x: 45, y: 0))
         arc.addLine(to: CGPoint(x: 100, y: 100))
         arc.closeSubpath()
-        context.fill(arc, with: .color(Color(hex: 0x457370)))
+        fill(arc, Color(hex: 0x457370))
     }
 
     private mutating func paper() {
@@ -186,19 +202,21 @@ private struct SquarePainter {
     // MARK: Strokes
 
     private func fill(_ color: Color) {
-        context.fill(Path(CGRect(x: 0, y: 0, width: 100, height: 100)), with: .color(color))
+        fill(Path(CGRect(x: 0, y: 0, width: 100, height: 100)), color)
+    }
+
+    private func fill(_ path: Path, _ color: Color) {
+        context.fill(path, [color], from: .zero, to: .zero)
     }
 
     private func gradient(_ from: UInt32, _ to: UInt32) {
         context.fill(
-            Path(CGRect(x: 0, y: 0, width: 100, height: 100)),
-            with: .linearGradient(
-                Gradient(colors: [Color(hex: from), Color(hex: to)]),
-                startPoint: .zero, endPoint: CGPoint(x: 100, y: 100)))
+            Path(CGRect(x: 0, y: 0, width: 100, height: 100)), [Color(hex: from), Color(hex: to)],
+            from: .zero, to: CGPoint(x: 100, y: 100))
     }
 
     private func stroke(_ path: Path, _ color: Color, _ width: Double) {
-        context.stroke(path, with: .color(color), lineWidth: width)
+        context.stroke(path, color, StrokeStyle(lineWidth: width))
     }
 
     private func segment(_ x1: Double, _ y1: Double, _ x2: Double, _ y2: Double) -> Path {
@@ -206,9 +224,7 @@ private struct SquarePainter {
     }
 
     private func dot(_ x: Double, _ y: Double, _ radius: Double, _ color: Color) {
-        context.fill(
-            Path(ellipseIn: CGRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2)),
-            with: .color(color))
+        fill(Path(ellipseIn: CGRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2)), color)
     }
 
     /// Light on the top and left edges, and shade on the others.

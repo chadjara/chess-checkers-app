@@ -36,6 +36,9 @@ struct SkinsView: View {
             .frame(maxWidth: .infinity)
         }
         .background(theme.background)
+        // Without this, the title is hard to read over the samples.
+        .toolbarBackground(theme.background, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .navigationTitle("Boards and pieces")
         .navigationBarTitleDisplayMode(.inline)
     }

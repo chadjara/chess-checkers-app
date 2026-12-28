@@ -36,6 +36,8 @@ struct HomeView: View {
                     HStack {
                         Text("Crownhead")
                             .font(.system(.largeTitle, design: theme.titleDesign).bold())
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
                             .accessibilityAddTraits(.isHeader)
                         Spacer()
                         Group {

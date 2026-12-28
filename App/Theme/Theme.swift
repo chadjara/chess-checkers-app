@@ -20,6 +20,9 @@ struct Theme: Sendable {
         var check: Color
         var frame: [Color]
         var frameTrim: Color
+        /// Symbols and rank emblems, and the shape behind them.
+        var badge: Color
+        var badgeFill: Color
     }
 
     struct PieceStyle: Sendable {
@@ -134,7 +137,7 @@ extension Color {
 }
 
 extension UIColor {
-    fileprivate convenience init(hex: UInt32) {
+    convenience init(hex: UInt32) {
         self.init(
             red: CGFloat(hex >> 16 & 0xFF) / 255,
             green: CGFloat(hex >> 8 & 0xFF) / 255,
