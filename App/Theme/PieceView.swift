@@ -25,8 +25,9 @@ struct PieceView: View {
             if let glow = style.glow {
                 context.setShadow(offset: .zero, blur: 9 * scale, color: UIColor(glow).cgColor)
             } else if style.shadow > 0 {
+                // Shadows ignore the flipped drawing, so down is negative.
                 context.setShadow(
-                    offset: CGSize(width: 0, height: 2.5 * scale), blur: 5 * scale,
+                    offset: CGSize(width: 0, height: -2.5 * scale), blur: 5 * scale,
                     color: UIColor.black.withAlphaComponent(style.shadow).cgColor)
             }
             context.scaleBy(x: scale, y: scale)

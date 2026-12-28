@@ -18,9 +18,19 @@ final class DrawingCache {
         guard pixels.width >= 1, pixels.height >= 1 else { return UIImage() }
         let key = "\(name) \(Int(pixels.width))x\(Int(pixels.height))" as NSString
         if let image = images.object(forKey: key) { return image }
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        let image = UIGraphicsImageRenderer(size: pixels, format: format).image { draw($0.cgContext, pixels) }
+        // A plain bitmap in memory. Pictures from UIGraphicsImageRenderer sometimes
+        // reached the screen with blocks missing.
+        guard let context = CGContext(
+            data: nil, width: Int(pixels.width), height: Int(pixels.height), bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
+        else { return UIImage() }
+        // Start at the top left, like the rest of the app.
+        context.translateBy(x: 0, y: pixels.height)
+        context.scaleBy(x: 1, y: -1)
+        draw(context, pixels)
+        guard let picture = context.makeImage() else { return UIImage() }
+        let image = UIImage(cgImage: picture)
         images.setObject(image, forKey: key)
         return image
     }

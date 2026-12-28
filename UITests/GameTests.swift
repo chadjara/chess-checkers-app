@@ -107,6 +107,7 @@ final class GameTests: AppTestCase {
             expectStatus("White to move")
             play("b1")
             try screenshot("40-look-\(skin)")
+            expectEvenBoard(skin)
             app.terminate()
         }
     }
