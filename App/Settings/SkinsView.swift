@@ -1,3 +1,4 @@
+import GameCore
 import SwiftUI
 
 /// The gallery of boards and pieces: complete sets, or a mix of two.
