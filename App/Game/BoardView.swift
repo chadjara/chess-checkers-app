@@ -65,6 +65,7 @@ struct BoardView<Position: GamePosition>: View {
             .gesture(touch(geometry))
         }
         .aspectRatio(1, contentMode: .fit)
+        .overlay(alignment: .bottom) { PictureCheck().offset(y: 230) }
         .onChange(of: isTouching) { _, isTouching in
             // The system can cancel a touch without ending it.
             if !isTouching { endDrag() }
@@ -353,5 +354,12 @@ struct PromotionPicker<Position: GamePosition>: View {
             .padding(square * 0.3)
             .background(theme.panel, in: .rect(cornerRadius: square * 0.35))
         }
+    }
+}
+
+private struct PictureCheck: View {
+    @State private var text = "check"
+    var body: some View {
+        Button(text) { text = DrawingCache.shared.report() }.accessibilityIdentifier("picture-check")
     }
 }

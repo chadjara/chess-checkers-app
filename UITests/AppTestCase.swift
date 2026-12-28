@@ -81,7 +81,16 @@ class AppTestCase: XCTestCase {
         guard let first = unevenness(corners), first > 0.05 else { return }
         Thread.sleep(forTimeInterval: 3)
         let later = unevenness(corners) ?? -1
-        XCTFail("Uneven board in \(name): \(first), and \(later) after three seconds", line: line)
+        app.buttons["picture-check"].tap()
+        Thread.sleep(forTimeInterval: 2)
+        let report = app.buttons["picture-check"].label
+        let touched = unevenness(corners) ?? -1
+        XCUIDevice.shared.press(.home)
+        Thread.sleep(forTimeInterval: 3)
+        app.activate()
+        Thread.sleep(forTimeInterval: 4)
+        let returned = unevenness(corners) ?? -1
+        XCTFail("Uneven \(name): \(first), later \(later), \(report), touched \(touched), returned \(returned)", line: line)
     }
 
     /// The largest difference in average color between squares that should match, from 0 to 1.

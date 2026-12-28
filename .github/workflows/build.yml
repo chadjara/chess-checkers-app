@@ -10,17 +10,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        drawing: [old, new]
-        copy: [1, 2]
-    runs-on: macos-26-intel
-    timeout-minutes: 55
+        include:
+          - { mac: macos-26-intel, copy: 1 }
+          - { mac: macos-26-intel, copy: 2 }
+          - { mac: macos-26-intel, copy: 3 }
+          - { mac: macos-26, copy: 1 }
+          - { mac: macos-26, copy: 2 }
+    # Both kinds are standard runners, which are free for public repositories.
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Build
         run: |
-          if [ "${{ matrix.drawing }}" = old ]; then cp compare/OldDrawingCache.txt App/Theme/DrawingCache.swift; fi
           set -o pipefail
           xcodebuild build-for-testing -project ChessCheckers.xcodeproj -scheme ChessCheckers \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS="$(uname -m)" \
@@ -35,5 +39,5 @@ jobs:
           xcrun simctl boot "$device"; xcrun simctl bootstatus "$device" > /dev/null
           xcodebuild test-without-building -project ChessCheckers.xcodeproj -scheme ChessCheckers \
             -derivedDataPath build -destination "id=$device" -collect-test-diagnostics never \
-            -only-testing:UITests/GameTests/testEveryLook -test-iterations 6 2>&1 \
+            -only-testing:UITests/GameTests/testEveryLook -test-iterations 9 2>&1 \
             | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST"

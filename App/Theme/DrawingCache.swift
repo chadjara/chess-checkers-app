@@ -7,6 +7,17 @@ final class DrawingCache {
     static let shared = DrawingCache()
 
     private let images = NSCache<NSString, UIImage>()
+    private var known: [(UIImage, Data)] = []
+
+    /// Compares every picture's memory now with a second, separate drawing of it.
+    func report() -> String {
+        let bad = known.filter { bytes($0.0) != $0.1 }.count
+        return "pictures \(known.count), wrong \(bad)"
+    }
+
+    private func bytes(_ image: UIImage) -> Data {
+        (image.cgImage?.dataProvider?.data as Data?) ?? Data()
+    }
 
     private init() { images.countLimit = 300 }
 
@@ -20,19 +31,23 @@ final class DrawingCache {
         if let image = images.object(forKey: key) { return image }
         // A plain bitmap in memory. Pictures from UIGraphicsImageRenderer sometimes
         // reached the screen with blocks missing.
+        guard let image = render(pixels, draw), let second = render(pixels, draw) else { return UIImage() }
+        known.append((image, bytes(second)))
+        images.setObject(image, forKey: key)
+        return image
+    }
+
+    private func render(_ pixels: CGSize, _ draw: (CGContext, CGSize) -> Void) -> UIImage? {
         guard let context = CGContext(
             data: nil, width: Int(pixels.width), height: Int(pixels.height), bitsPerComponent: 8, bytesPerRow: 0,
             space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
             bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
-        else { return UIImage() }
+        else { return nil }
         // Start at the top left, like the rest of the app.
         context.translateBy(x: 0, y: pixels.height)
         context.scaleBy(x: 1, y: -1)
         draw(context, pixels)
-        guard let picture = context.makeImage() else { return UIImage() }
-        let image = UIImage(cgImage: picture)
-        images.setObject(image, forKey: key)
-        return image
+        return context.makeImage().map { UIImage(cgImage: $0) }
     }
 }
 
