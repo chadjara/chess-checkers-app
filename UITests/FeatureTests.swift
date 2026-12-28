@@ -49,7 +49,12 @@ final class FeatureTests: AppTestCase {
         tap("Settings")
         tap("Light")
         // With the coach off, the light bulb is gone.
-        app.switches["Coach"].firstMatch.switches.firstMatch.tap()
+        // A tap while the colors are still changing can be lost.
+        Thread.sleep(forTimeInterval: 2)
+        let coach = app.switches["Coach"].firstMatch
+        expect(coach, "value", "1", line: #line)
+        coach.switches.firstMatch.tap()
+        expect(coach, "value", "0", line: #line)
         try screenshot("16-settings-light")
         tap("Done")
         startTwoPlayers("checkers")
