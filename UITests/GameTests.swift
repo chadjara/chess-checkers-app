@@ -98,6 +98,19 @@ final class GameTests: AppTestCase {
 
     // MARK: Checkers
 
+    func testEveryLook() throws {
+        let start = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+        for skin in ["heather", "walnut", "marble", "glacier", "atelier", "ink", "neon", "clockwork"] {
+            app.launchArguments = ["-board", skin, "-pieces", skin]
+            try launch(chess: (start, ["e2e4", "d7d5", "e4d5", "g8f6"]))
+            tap("continue-chess-two-player")
+            expectStatus("White to move")
+            play("b1")
+            try screenshot("40-look-\(skin)")
+            app.terminate()
+        }
+    }
+
     func testCheckersMustJump() throws {
         try launch()
         startTwoPlayers("checkers")

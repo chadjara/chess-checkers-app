@@ -68,7 +68,8 @@ class AppTestCase: XCTestCase {
     func expect(_ element: XCUIElement, _ key: String, _ value: String, line: UInt) {
         let matches = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "\(key) == %@", value), object: element)
-        let result = XCTWaiter().wait(for: [matches], timeout: 30)
+        // The simulators for tests can take most of a minute to show a new screen.
+        let result = XCTWaiter().wait(for: [matches], timeout: 60)
         let found = element.exists ? element.label : "nothing"
         XCTAssertEqual(result, .completed, "Expected \(value), found \(found)", line: line)
     }

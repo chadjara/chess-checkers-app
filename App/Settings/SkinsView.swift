@@ -7,6 +7,7 @@ struct SkinsView: View {
     @Environment(\.theme) private var theme
     @Environment(\.featureAccess) private var access
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.colorScheme) private var colorScheme
 
     private var skins: [Skin] { Skin.allCases.filter { access.isUnlocked(.skin($0)) } }
 
@@ -41,6 +42,16 @@ struct SkinsView: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .navigationTitle("Boards and pieces")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            // The standard title turns white when dark samples scroll under it,
+            // even on a light bar, so this one keeps its own color.
+            ToolbarItem(placement: .principal) {
+                Text("Boards and pieces")
+                    .font(.headline)
+                    .foregroundStyle(colorScheme == .dark ? Color.white : Color.black)
+                    .accessibilityAddTraits(.isHeader)
+            }
+        }
     }
 
     /// A card in the skin's own colors, which picks its board and its pieces.
