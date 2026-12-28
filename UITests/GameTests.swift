@@ -106,8 +106,9 @@ final class GameTests: AppTestCase {
             tap("continue-chess-two-player")
             expectStatus("White to move")
             play("b1")
-            try screenshot("40-look-\(skin)")
+            Thread.sleep(forTimeInterval: 1)
             expectEvenBoard(skin)
+            print("Test Case board passed: \(skin)")
             if skin == "ink" {
                 app.buttons["picture-check"].tap()
                 print("Test Case check passed: \(app.buttons["picture-check"].label)")

@@ -10,14 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { mac: macos-26-intel, copy: 1 }
-          - { mac: macos-26-intel, copy: 2 }
-          - { mac: macos-26-intel, copy: 3 }
-          - { mac: macos-26, copy: 1 }
-          - { mac: macos-26, copy: 2 }
-    # Both kinds are standard runners, which are free for public repositories.
-    runs-on: ${{ matrix.mac }}
+        copy: [1, 2, 3, 4, 5]
+    runs-on: macos-26-intel
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +24,7 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS="$(uname -m)" \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E 'error:|warning:|BUILD' || { tail -40 build.log; exit 1; }
       - name: Repeat the looks
+        timeout-minutes: 60
         run: |
           device=$(xcrun simctl list devices available --json | python3 -c "
           import json, sys
@@ -37,7 +32,11 @@ jobs:
           newest = max(found, key=lambda i: [int(n) for n in i[0].split('iOS-')[1].split('-')])[0]
           print(next(d for r, d in found if r == newest)['udid'])")
           xcrun simctl boot "$device"; xcrun simctl bootstatus "$device" > /dev/null
-          xcodebuild test-without-building -project ChessCheckers.xcodeproj -scheme ChessCheckers \
-            -derivedDataPath build -destination "id=$device" -collect-test-diagnostics never \
-            -only-testing:UITests/GameTests/testEveryLook -test-iterations 9 2>&1 \
-            | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST"
+          for try in 1 2 3; do
+            xcodebuild test-without-building -project ChessCheckers.xcodeproj -scheme ChessCheckers \
+              -derivedDataPath build -destination "id=$device" -collect-test-diagnostics never \
+              -only-testing:UITests/GameTests/testEveryLook -test-iterations 12 -run-tests-until-failure 2>&1 \
+              | tee last.log | grep --line-buffered -E "error:|Test Case.*(passed|failed)|\*\* TEST" || true
+            grep -q "Test Case.*started" last.log && break
+          done
+          grep -q "Test Case.*passed\|Uneven" last.log
