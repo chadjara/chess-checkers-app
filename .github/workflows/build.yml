@@ -2,9 +2,9 @@ name: Build and test
 
 on:
   push:
-    branches-ignore: ["ci-results*"]
   workflow_dispatch:
 
+# Jobs can read the repository but never change it.
 permissions:
   contents: read
 
@@ -21,7 +21,7 @@ jobs:
     runs-on: macos-26-intel
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
 
@@ -52,15 +52,12 @@ jobs:
         suite: [GameTests, FeatureTests]
     runs-on: macos-26-intel
     timeout-minutes: 60
-    permissions:
-      # Needed only to publish logs and screenshots to a ci-results branch.
-      contents: write
     env:
       RESULTS: ${{ github.workspace }}/results
       DEVICE: ${{ matrix.device }}
       SUITE: ${{ matrix.suite }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           persist-credentials: false
 
@@ -111,23 +108,21 @@ jobs:
           if [ "$SUITE" = GameTests ]; then run dark "-only-testing:$dark"; fi
           exit $status
 
-      - name: Publish logs and screenshots
+      # Pictures go into the log as text. Logs are free, while files uploaded as
+      # artifacts count toward a storage allowance that can be billed.
+      - name: Show results and screenshots
         if: ${{ always() }}
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          cd "$RESULTS"
-          for image in *.png; do [ -e "$image" ] && sips -Z 1400 "$image" > /dev/null; done
           {
-            echo "commit: $GITHUB_SHA"
             echo "result: $DEVICE $SUITE ${{ job.status }}"
-            grep -hE 'error:|\.swift.*warning:|BUILD|encountered an error|Test Case.*(passed|failed)|\*\* TEST' ../build.log ../test.log 2>/dev/null | sort -u
-            tail -30 ../test.log 2>/dev/null || true
-          } > "summary-$DEVICE-$SUITE.txt"
-          branch="ci-results-$DEVICE-$SUITE"
-          git init -q -b "$branch"
-          git add -A
-          git -c user.name='github-actions[bot]' \
-              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -q -m "Results for $GITHUB_SHA"
-          git push -q -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "$branch"
+            grep -hE 'error:|\.swift.*warning:|BUILD|encountered an error|Test Case.*(passed|failed)|\*\* TEST' build.log test.log 2>/dev/null | sort -u
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          cd "$RESULTS"
+          for image in *.png; do
+            [ -f "$image" ] || continue
+            name="${image%.png}"
+            sips -Z 1400 -s format jpeg -s formatOptions 70 "$image" --out "$name.jpg" > /dev/null || continue
+            echo "::group::picture $name"
+            base64 -b 8000 -i "$name.jpg"
+            echo "::endgroup::"
+          done
