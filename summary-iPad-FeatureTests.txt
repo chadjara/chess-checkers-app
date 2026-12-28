@@ -1,0 +1,41 @@
+commit: 4e5cbe264dadcda1cdd838ac267b1153571ebba3
+result: iPad FeatureTests success
+** TEST BUILD SUCCEEDED **
+** TEST EXECUTE SUCCEEDED **
+Test Case '-[UITests.FeatureTests testCampaignRatingAndChapters]' passed (216.518 seconds).
+Test Case '-[UITests.FeatureTests testLearningAndStoppingFoolsMate]' passed (213.407 seconds).
+Test Case '-[UITests.FeatureTests testMainMenuKeepsTheGame]' passed (131.602 seconds).
+Test Case '-[UITests.FeatureTests testPlayingTheComputerWithHintsAndUndo]' passed (138.719 seconds).
+Test Case '-[UITests.FeatureTests testSettingsChangeTheBoardAndAppearance]' passed (215.684 seconds).
+Test Case '-[UITests.FeatureTests testSolvingAPuzzle]' passed (65.179 seconds).
+Test Case '-[UITests.FeatureTests testVeryLargeTextAndAccessibility]' passed (65.061 seconds).
+    t =    48.68s         Checking existence of `"continue-chess-two-player" Button`
+    t =    48.80s Tap "continue-chess-two-player" Button
+    t =    48.80s     Wait for com.chadjara.crownhead to idle
+    t =    48.81s     Find the "continue-chess-two-player" Button
+    t =    49.05s     Check for interrupting elements affecting "continue-chess-two-player" Button
+    t =    49.28s         Wait for com.apple.springboard to idle
+    t =    49.41s     Synthesize event
+    t =    49.80s     Wait for com.chadjara.crownhead to idle
+    t =    52.46s Checking `Expect predicate `label == "White to move"` for object "status" StaticText`
+    t =    52.46s     Find the "status" StaticText
+    t =    53.40s Checking existence of `"status" StaticText`
+    t =    54.00s Find the "status" StaticText
+    t =    61.19s Tear Down
+Test Case '-[UITests.FeatureTests testVeryLargeTextAndAccessibility]' passed (65.061 seconds).
+Test Suite 'FeatureTests' passed at 2026-12-28 13:43:48.582.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1046.169 (1046.181) seconds
+Test Suite 'UITests.xctest' passed at 2026-12-28 13:43:48.585.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1046.169 (1046.185) seconds
+Test Suite 'Selected tests' passed at 2026-12-28 13:43:48.586.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 1046.169 (1046.188) seconds
+2026-12-28 13:43:55.542 xcodebuild[6127:28024] [MT] IDETestOperationsObserverDebug: 1288.330 elapsed -- Testing started completed.
+2026-12-28 13:43:55.542 xcodebuild[6127:28024] [MT] IDETestOperationsObserverDebug: 0.001 sec, +0.001 sec -- start
+2026-12-28 13:43:55.542 xcodebuild[6127:28024] [MT] IDETestOperationsObserverDebug: 1288.330 sec, +1288.329 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/chess-checkers-app/chess-checkers-app/build/Logs/Test/Test-ChessCheckers-2026.12.28_13-22-07-+0000.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
