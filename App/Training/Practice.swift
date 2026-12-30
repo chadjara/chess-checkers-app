@@ -26,6 +26,14 @@ final class Practice<Position: CoachedPosition> {
         _ move: Move, judge: @escaping @Sendable (Position) -> Verdict<Move>,
         accepted: @escaping @MainActor (String) -> Void
     ) {
+        attempt(move, judge: judge) { _, text in accepted(text) }
+    }
+
+    /// The same, but also passes on the other side's answer to a good move.
+    func attempt(
+        _ move: Move, judge: @escaping @Sendable (Position) -> Verdict<Move>,
+        accepted: @escaping @MainActor (Move?, String) -> Void
+    ) {
         let start = board.position
         let lastMove = board.lastMove
         board.play(move)
@@ -37,7 +45,7 @@ final class Practice<Position: CoachedPosition> {
             isChecking = false
             if verdict.isAccepted {
                 misses = 0
-                accepted(verdict.explanation)
+                accepted(verdict.reply, verdict.explanation)
                 return
             }
             misses += 1

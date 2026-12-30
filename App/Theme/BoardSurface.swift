@@ -86,6 +86,9 @@ private struct SquarePainter {
     mutating func paint(_ skin: Skin, _ board: Theme.Board) {
         switch skin {
         case .heather: fill(isDark ? board.darkSquare : board.lightSquare)
+        case .retro: pixels()
+        case .futuristic: panel()
+        case .bricks: studs()
         case .walnut: wood()
         case .marble: stone()
         case .glacier: glass()
@@ -97,6 +100,74 @@ private struct SquarePainter {
     }
 
     // MARK: Materials
+
+    /// Three flat colors, mixed pixel by pixel to look like a gradient, as on
+    /// computers that could show only a few colors at once.
+    private func pixels() {
+        fill(Color(hex: isDark ? 0x47825A : 0xF1E8BF))
+        let thresholds: [[Double]] = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+        var bright = Path(), dim = Path()
+        for row in 0..<25 {
+            for column in 0..<25 {
+                let depth = Double(row + column) / 24
+                let threshold = (thresholds[row % 4][column % 4] + 0.5) / 16
+                let pixel = CGRect(x: column * 4, y: row * 4, width: 4, height: 4)
+                if depth < threshold { bright.addRect(pixel) }
+                if depth - 1 > threshold { dim.addRect(pixel) }
+            }
+        }
+        fill(bright, Color(hex: isDark ? 0x579364 : 0xFAF3D2))
+        fill(dim, Color(hex: isDark ? 0x3A7249 : 0xE4D9A8))
+        raise(4, light: Color(hex: isDark ? 0x86BC92 : 0xFFFFF0), dark: Color(hex: isDark ? 0x2F6640 : 0xC4B884))
+    }
+
+    /// A panel of faint hexagons with a bracket in each corner.
+    private func panel() {
+        isDark ? gradient(0x314253, 0x223040) : gradient(0xBCCBD8, 0xA2B4C3)
+        let light = Color(hex: isDark ? 0x7FE3FF : 0x35576F)
+        for column in -1..<6 {
+            for row in -1..<5 {
+                let center = CGPoint(
+                    x: Double(column) * 21 + 8,
+                    y: Double(row) * 24.25 + (column.isMultiple(of: 2) ? 4 : 16.12))
+                var cell = Path()
+                cell.addLines((0..<6).map { corner in
+                    let angle = Double(corner) * .pi / 3
+                    return CGPoint(x: center.x + 13 * cos(angle), y: center.y + 13 * sin(angle))
+                })
+                cell.closeSubpath()
+                stroke(cell, light.opacity(isDark ? 0.13 : 0.16), 0.8)
+            }
+        }
+        for (x, inward) in [(5.0, 13.0), (95, -13)] {
+            for (y, down) in [(5.0, 13.0), (95, -13)] {
+                let bracket = Path {
+                    $0.addLines([CGPoint(x: x, y: y + down), CGPoint(x: x, y: y), CGPoint(x: x + inward, y: y)])
+                }
+                stroke(bracket, light.opacity(isDark ? 0.75 : 0.5), 1.6)
+            }
+        }
+        let seam = Color(hex: 0x0A141C).opacity(0.55)
+        stroke(segment(0, 0, 100, 0), seam, 2.4)
+        stroke(segment(0, 0, 0, 100), seam, 2.4)
+    }
+
+    /// The top of a flat toy brick.
+    private func studs() {
+        let base = Color(hex: isDark ? 0x2A73B2 : 0xEADFC4)
+        let light = Color(hex: isDark ? 0x5A9BD2 : 0xFFF8E6)
+        let dark = Color(hex: isDark ? 0x1A5488 : 0xC2B48F)
+        fill(base)
+        for row in 0..<4 {
+            for column in 0..<4 {
+                let x = 12.5 + 25 * Double(column), y = 12.5 + 25 * Double(row)
+                dot(x + 1.6, y + 2, 8, dark)
+                dot(x, y, 7.6, light)
+                dot(x + 0.5, y + 0.6, 7, base)
+            }
+        }
+        raise(1.6, light: light, dark: dark)
+    }
 
     private mutating func wood() {
         isDark ? gradient(0x82502F, 0x683C24) : gradient(0xE9CDA0, 0xDDBB86)
@@ -225,6 +296,22 @@ private struct SquarePainter {
 
     private func dot(_ x: Double, _ y: Double, _ radius: Double, _ color: Color) {
         fill(Path(ellipseIn: CGRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2)), color)
+    }
+
+    /// Makes the square look raised, with solid edges that meet at the corners.
+    private func raise(_ width: Double, light: Color, dark: Color) {
+        let inner = 100 - width
+        func edge(_ corner: CGPoint, _ inside: CGPoint) -> Path {
+            Path {
+                $0.addLines([
+                    CGPoint(x: 100, y: 0), corner, CGPoint(x: 0, y: 100),
+                    CGPoint(x: width, y: inner), inside, CGPoint(x: inner, y: width),
+                ])
+                $0.closeSubpath()
+            }
+        }
+        fill(edge(.zero, CGPoint(x: width, y: width)), light)
+        fill(edge(CGPoint(x: 100, y: 100), CGPoint(x: inner, y: inner)), dark)
     }
 
     /// Light on the top and left edges, and shade on the others.

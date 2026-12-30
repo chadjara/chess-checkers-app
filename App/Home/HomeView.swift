@@ -64,8 +64,8 @@ struct HomeView: View {
                             identifier: "open-guides"
                         ) { path = [.guides] }
                         LearnCard(
-                            title: "Training ground", detail: "Pull off famous plays, and stop them",
-                            symbol: "graduationcap.fill", done: lessonsDone, total: LearningLibrary.lessons.count * 2,
+                            title: "Training ground", detail: "Pull off famous plays, stop them, and use them",
+                            symbol: "graduationcap.fill", done: lessonsDone, total: LearningLibrary.lessons.count * 3,
                             identifier: "open-training"
                         ) { path = [.training] }
                         LearnCard(
@@ -170,6 +170,12 @@ struct HomeView: View {
         case .stop:
             StopScreen<Position>(session: StopSession(lesson) {
                 progress.finish(LearningProgress.key(stop: lesson))
+            }) {
+                path[path.count - 1] = .lesson(lesson, .use)
+            }
+        case .use:
+            UseScreen<Position>(session: UseSession(lesson) {
+                progress.finish(LearningProgress.key(use: lesson))
             })
         }
     }
@@ -238,6 +244,7 @@ struct HomeView: View {
         LearningLibrary.lessons.reduce(0) { count, lesson in
             count + (progress.contains(LearningProgress.key(learn: lesson)) ? 1 : 0)
                 + (progress.contains(LearningProgress.key(stop: lesson)) ? 1 : 0)
+                + (progress.contains(LearningProgress.key(use: lesson)) ? 1 : 0)
         }
     }
 

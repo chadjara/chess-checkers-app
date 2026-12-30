@@ -9,10 +9,10 @@ works fully offline and collects nothing.
 - Coach: tap the light bulb for a strong move and the reason for it.
 - How to play: 26 short lessons on the rules of both games, forks, and simple
   endgames, all tried out on the board.
-- Training ground: eleven famous plays, each with a lesson on how to win with it
-  and a lesson on how to stop it.
+- Training ground: eleven famous plays, each with a lesson on how to win with it,
+  a lesson on how to stop it, and new positions where you judge whether it works.
 - Puzzles: 24 for each game, in three difficulties.
-- Light and dark mode, and eight sets of boards and pieces that can be mixed.
+- Light and dark mode, and eleven sets of boards and pieces that can be mixed.
 
 ## Code
 

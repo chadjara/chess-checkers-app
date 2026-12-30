@@ -98,9 +98,13 @@ final class GameTests: AppTestCase {
 
     // MARK: Checkers
 
-    func testEveryLook() throws {
+    // Two halves, so that a slow machine can finish each one in time.
+    func testNewLooks() throws { try show(["heather", "retro", "futuristic", "bricks", "walnut"]) }
+    func testOtherLooks() throws { try show(["marble", "glacier", "atelier", "ink", "neon", "clockwork"]) }
+
+    private func show(_ skins: [String]) throws {
         let start = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
-        for skin in ["heather", "walnut", "marble", "glacier", "atelier", "ink", "neon", "clockwork"] {
+        for skin in skins {
             app.launchArguments = ["-board", skin, "-pieces", skin]
             try launch(chess: (start, ["e2e4", "d7d5", "e4d5", "g8f6"]))
             tap("continue-chess-two-player")

@@ -1,4 +1,4 @@
-/// One famous win, taught from both sides of the board.
+/// One famous win: how to play it, how to stop it, and when it works.
 public struct Lesson: Codable, Hashable, Identifiable, Sendable {
     public let id: String
     public let game: GameKind
@@ -6,6 +6,7 @@ public struct Lesson: Codable, Hashable, Identifiable, Sendable {
     public let summary: String
     public let learn: Attack
     public let stop: Defense
+    public let use: Trial
 
     /// The winning side: play it with an explanation of each move, then alone.
     public struct Attack: Codable, Hashable, Sendable {
@@ -65,6 +66,43 @@ public struct Lesson: Codable, Hashable, Identifiable, Sendable {
 
     public struct Otherwise: Codable, Hashable, Sendable {
         public let isAccepted: Bool
+        public let note: String
+    }
+
+    /// New positions, some where the play works and some where it only looks that
+    /// way. The player always moves first.
+    public struct Trial: Codable, Hashable, Sendable {
+        public let intro: String
+        public let chances: [Chance]
+        public let finish: String
+    }
+
+    /// Holds either a win or a trap.
+    public struct Chance: Codable, Hashable, Sendable {
+        public let start: String
+        public let question: String
+        public let win: Win?
+        public let trap: Trap?
+
+        /// Whether the play works here.
+        public var works: Bool { win != nil }
+    }
+
+    /// The play works, however the other side defends.
+    public struct Win: Codable, Hashable, Sendable {
+        public let result: Result
+        /// How many moves of their own the player needs.
+        public let turns: Int
+        /// Said to a player who missed the chance.
+        public let hint: String
+        /// Said when it is done.
+        public let note: String
+    }
+
+    /// The play fails.
+    public struct Trap: Codable, Hashable, Sendable {
+        /// The tempting move, the reply that spoils it, and what follows.
+        public let line: [String]
         public let note: String
     }
 }

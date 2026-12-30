@@ -37,10 +37,11 @@ New to the game? Twenty-six short lessons teach the rules of both games, forks, 
 simple endgames, one step at a time, right on the board.
 
 The training ground teaches famous plays from both sides: how to win with them,
-and how to stop them. Test yourself with 48 original puzzles. Then climb the ranks
+and how to stop them. Then you use them: decide whether a play works in a position
+you haven't seen, and prove it against a computer that fights back. Test yourself with 48 original puzzles. Then climb the ranks
 in the campaign, from Newcomer to Grand Champion.
 
-Make it yours with eight original sets: turned walnut, marble and gold, cast glass,
-neon, brass clockwork, and more. Mix any board with any pieces.
+Make it yours with eleven original sets: retro pixels, a futuristic light panel, toy
+bricks, turned walnut, marble and gold, brass clockwork, and more. Mix any board with any pieces.
 
 No ads, no accounts, no tracking, and no internet needed.

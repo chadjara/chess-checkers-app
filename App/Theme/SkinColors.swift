@@ -21,6 +21,51 @@ extension Skin {
                     highlight: Color(hex: 0xF0BC4E), highlightEdge: Color(hex: 0x33264A), check: Color(hex: 0xC2264B),
                     frame: [Color(hex: 0x5A467F), Color(hex: 0x33264A)], frameTrim: Color(hex: 0xC08A2B),
                     badge: Color(hex: 0xF0BC4E), badgeFill: Color(hex: 0x33264A)))
+        case .retro:
+            Look(
+                background: Color(light: 0xE3E0D9, dark: 0x17191F),
+                panel: Color(light: 0xFFFFFF, dark: 0x262A34),
+                tint: Color(light: 0x0A246A, dark: 0xA6CAF0),
+                accent: Color(light: 0x8A4B00, dark: 0xF0C040),
+                button: Color(light: 0x0A246A, dark: 0x2F5FB0),
+                titleDesign: .monospaced,
+                board: Theme.Board(
+                    skin: self,
+                    lightSquare: Color(hex: 0xF1E8BF), darkSquare: Color(hex: 0x47825A),
+                    lightSquareLabel: Color(hex: 0x4A4326), darkSquareLabel: Color(hex: 0xFFFFFF),
+                    highlight: Color(hex: 0xFFD83D), highlightEdge: Color(hex: 0x101014), check: Color(hex: 0xC81E1E),
+                    frame: [Color(hex: 0xFFFFFF), Color(hex: 0x6E6E72)], frameTrim: Color(hex: 0x3A3A40),
+                    badge: Color(hex: 0xFFD83D), badgeFill: Color(hex: 0x0A246A)))
+        case .futuristic:
+            Look(
+                background: Color(light: 0xEDF2F6, dark: 0x0B1118),
+                panel: Color(light: 0xFFFFFF, dark: 0x17212C),
+                tint: Color(light: 0x0B5A78, dark: 0x7FE3FF),
+                accent: Color(light: 0xA84300, dark: 0xFFA05C),
+                button: Color(light: 0x0B5A78, dark: 0x126C8F),
+                titleDesign: .rounded,
+                board: Theme.Board(
+                    skin: self,
+                    lightSquare: Color(hex: 0xAFC0CE), darkSquare: Color(hex: 0x2A3948),
+                    lightSquareLabel: Color(hex: 0x14212E), darkSquareLabel: Color(hex: 0x9FEBFF),
+                    highlight: Color(hex: 0x5CF0C0), highlightEdge: Color(hex: 0x0A1A20), check: Color(hex: 0xE0304A),
+                    frame: [Color(hex: 0xDCE5EC), Color(hex: 0x7F93A5)], frameTrim: Color(hex: 0x00B8E6),
+                    badge: Color(hex: 0x7FE3FF), badgeFill: Color(hex: 0x14212E)))
+        case .bricks:
+            Look(
+                background: Color(light: 0xFFF8E8, dark: 0x1A1A1F),
+                panel: Color(light: 0xFFFFFF, dark: 0x2A2A31),
+                tint: Color(light: 0xB3211A, dark: 0xFFC93D),
+                accent: Color(light: 0x1B62A5, dark: 0x6FB8F5),
+                button: Color(light: 0xB3211A, dark: 0xB3211A),
+                titleDesign: .rounded,
+                board: Theme.Board(
+                    skin: self,
+                    lightSquare: Color(hex: 0xEADFC4), darkSquare: Color(hex: 0x2A73B2),
+                    lightSquareLabel: Color(hex: 0x4A3F22), darkSquareLabel: Color(hex: 0xFFFFFF),
+                    highlight: Color(hex: 0xFFD02E), highlightEdge: Color(hex: 0x2A2A2E), check: Color(hex: 0xE5352B),
+                    frame: [Color(hex: 0xD92C22), Color(hex: 0xA81A12)], frameTrim: Color(hex: 0xFFCF1F),
+                    badge: Color(hex: 0xFFCF1F), badgeFill: Color(hex: 0xB3211A)))
         case .walnut:
             Look(
                 background: Color(light: 0xF7F1E8, dark: 0x1B130D),
@@ -143,6 +188,40 @@ extension Skin {
                     fill: [0x33264A, 0x33264A], outline: 0xEDE6F5, line: 0xB5ACC2,
                     accent: [0xE3B04B], outlineWidth: 6, lineWidth: 2.6,
                     shading: .down))
+        case .retro:
+            (
+                pale: PieceStyle(
+                    fill: [0xF3EBCB, 0xF3EBCB], outline: 0x101014, line: 0x6B6040,
+                    accent: [0xC03028], outlineWidth: 8, lineWidth: 2,
+                    shading: .down, shine: Color(hex: 0xFFFFFF),
+                    shade: Color(hex: 0xBDAF7E), hasSquareCorners: true),
+                deep: PieceStyle(
+                    fill: [0x4B5268, 0x4B5268], outline: 0xD9DEEA, line: 0x14161F,
+                    accent: [0xF0B030], outlineWidth: 8, lineWidth: 2,
+                    shading: .down, shine: Color(hex: 0x8D97B5),
+                    shade: Color(hex: 0x2A2E3D), hasSquareCorners: true))
+        case .futuristic:
+            (
+                pale: PieceStyle(
+                    fill: [0xFFFFFF, 0xEEF3F7, 0xB4C3D0], outline: 0x14212E, line: 0x8FA3B4,
+                    accent: [0x00B8E6, 0x0090C8], outlineWidth: 4.4, lineWidth: 1.4,
+                    shading: .across, shadow: 0.4),
+                deep: PieceStyle(
+                    fill: [0x4A5663, 0x232C36, 0x0E141A], outline: 0xFFC49A, line: 0x6B7B8B,
+                    accent: [0xFFC08A, 0xFF7A1F], outlineWidth: 3, lineWidth: 1.4,
+                    shading: .across, shadow: 0.4))
+        case .bricks:
+            (
+                pale: PieceStyle(
+                    fill: [0xFBFAF5, 0xECEAE1], outline: 0x2A2A2E, line: 0x8F8D84,
+                    accent: [0xFFCF1F, 0xF5B800], outlineWidth: 4.8, lineWidth: 1.3,
+                    shading: .down, shine: Color(hex: 0xFFFFFF).opacity(0.8),
+                    shade: Color(hex: 0x000000).opacity(0.16), shadow: 0.35, hasSquareCorners: true),
+                deep: PieceStyle(
+                    fill: [0x3A3B42, 0x2A2B31], outline: 0xF2F0E8, line: 0x0E0E11,
+                    accent: [0xE5352B, 0xC9241B], outlineWidth: 4.8, lineWidth: 1.3,
+                    shading: .down, shine: Color(hex: 0xFFFFFF).opacity(0.25),
+                    shade: Color(hex: 0x000000).opacity(0.35), shadow: 0.35, hasSquareCorners: true))
         case .walnut:
             (
                 pale: PieceStyle(

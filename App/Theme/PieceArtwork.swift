@@ -10,8 +10,12 @@ struct ArtworkLayer {
         case line
         /// A filled detail in the accent color.
         case accent
-        /// A reflection on a glossy piece.
+        /// A reflection, or an edge that catches the light.
         case shine
+        /// An edge that faces away from the light.
+        case shade
+        /// A filled detail in the color of the lines.
+        case ink
     }
 
     let role: Role
@@ -31,6 +35,14 @@ struct ArtworkLayer {
 
     static func shine(_ outline: String) -> ArtworkLayer {
         ArtworkLayer(role: .shine, path: Path(outline: outline))
+    }
+
+    static func shade(_ outline: String) -> ArtworkLayer {
+        ArtworkLayer(role: .shade, path: Path(outline: outline))
+    }
+
+    static func ink(_ outline: String) -> ArtworkLayer {
+        ArtworkLayer(role: .ink, path: Path(outline: outline))
     }
 
     static func disc(_ role: Role, x: Double, y: Double, radius: Double) -> ArtworkLayer {

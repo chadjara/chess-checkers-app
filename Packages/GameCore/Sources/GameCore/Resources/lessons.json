@@ -88,6 +88,54 @@
         }
       ],
       "finish": "When the f-pawn has moved, check h4 (or h5 for Black) before every move."
+    },
+    "use": {
+      "intro": "You play Black in four new games. Sometimes the queen's check is checkmate, and sometimes White has an answer.",
+      "chances": [
+        {
+          "start": "rnbqkbnr/pppp1ppp/8/4p3/5PP1/8/PPPPP2P/RNBQKBNR b KQkq - 0 2",
+          "question": "White moved the f-pawn two squares this time. Does Fool's Mate work here?",
+          "win": {
+            "result": "checkmate",
+            "turns": 1,
+            "hint": "It does work. The diagonal from h4 to the king is open, and White can't block it.",
+            "note": "Checkmate. It doesn't matter whether the f-pawn moves one square or two. The diagonal is open either way."
+          }
+        },
+        {
+          "start": "r1bqkbnr/pppp1ppp/2n1p3/8/5PP1/5N2/PPPPP2P/RNBQKB1R b KQkq - 2 3",
+          "question": "White has brought out a knight. Does Fool's Mate still work?",
+          "trap": {
+            "line": [
+              "d8h4",
+              "f3h4"
+            ],
+            "note": "The knight on f3 guards h4. It would take your queen."
+          }
+        },
+        {
+          "start": "rnbqkbnr/ppp2ppp/8/3pp3/6P1/2N2P2/PPPPP2P/R1BQKBNR b KQkq - 1 3",
+          "question": "White has developed the other knight. Does Fool's Mate work here?",
+          "win": {
+            "result": "checkmate",
+            "turns": 1,
+            "hint": "It does work. The knight on c3 can't reach the diagonal or guard h4.",
+            "note": "Checkmate. The knight on c3 was too far away to help."
+          }
+        },
+        {
+          "start": "rnbqkbnr/ppp2ppp/8/3pp3/6P1/3P1P2/PPP1P2P/RNBQKBNR b KQkq - 0 3",
+          "question": "White has moved the d-pawn. Does Fool's Mate work here?",
+          "trap": {
+            "line": [
+              "d8h4",
+              "e1d2"
+            ],
+            "note": "The d-pawn's move gave the king a way out. It steps to d2, so this is only a check."
+          }
+        }
+      ],
+      "finish": "Before you go for it, ask two things. Can anything block or take the queen? Can the king step away?"
     }
   },
   {
@@ -200,6 +248,54 @@
         }
       ],
       "finish": "Once the threat is stopped, White's early queen becomes a target."
+    },
+    "use": {
+      "intro": "New games, and you won't always play White. Look for a queen and a bishop aiming at the same weak square.",
+      "chances": [
+        {
+          "start": "r1bqkbnr/ppp2ppp/2np4/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+          "question": "You play White, with the queen on f3 this time. Does Scholar's Mate work here?",
+          "win": {
+            "result": "checkmate",
+            "turns": 1,
+            "hint": "It does work. Queen and bishop both attack f7, and only the king guards it.",
+            "note": "Checkmate. The queen can start from f3 or from h5. What counts is two attackers against a lone king."
+          }
+        },
+        {
+          "start": "rnbqkb1r/ppp2ppp/3p3n/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 2 4",
+          "question": "You play White. Black has moved a knight to the edge. Does Scholar's Mate work here?",
+          "trap": {
+            "line": [
+              "h5f7",
+              "h6f7"
+            ],
+            "note": "The knight on h6 guards f7. It would take your queen."
+          }
+        },
+        {
+          "start": "rnb1k1nr/pppp1ppp/5q2/2bNp3/4P3/P7/1PPP1PPP/R1BQKBNR b KQkq - 4 4",
+          "question": "You play Black this time. White's knight attacks your queen. Does the same idea work for you?",
+          "win": {
+            "result": "checkmate",
+            "turns": 1,
+            "hint": "It does work. Your queen and bishop both attack f2, and only the king guards it.",
+            "note": "Checkmate. The square f2 is White's weak point, just as f7 is Black's."
+          }
+        },
+        {
+          "start": "r1b2rk1/ppppqppp/2n2n2/2b1p2Q/2B1P3/2NP4/PPP2PPP/R1B1K1NR w KQ - 0 7",
+          "question": "You play White. Black has castled. Does Scholar's Mate work here?",
+          "trap": {
+            "line": [
+              "h5f7",
+              "f8f7"
+            ],
+            "note": "After castling, the rook guards f7 too. It would take your queen."
+          }
+        }
+      ],
+      "finish": "Count the guards. The play works only when the king is the one piece protecting that square."
     }
   },
   {
@@ -285,6 +381,54 @@
         }
       ],
       "finish": "Moving one pawn in front of a castled king often prevents this for the rest of the game."
+    },
+    "use": {
+      "intro": "Four kings stand behind their own pawns. Find out which ones are really trapped.",
+      "chances": [
+        {
+          "start": "r3r1k1/5ppp/1q6/8/8/P7/4QPPP/4R1K1 w - - 0 1",
+          "question": "You play White. Black has two rooks on the back row. Does the back-rank mate work here?",
+          "win": {
+            "result": "checkmate",
+            "turns": 2,
+            "hint": "It does work. You have two attackers on the e-file. Black guards e8 with one other rook.",
+            "note": "Checkmate. You gave up the queen, because your rook was behind it, ready to finish."
+          }
+        },
+        {
+          "start": "r5k1/pp3ppp/2p5/6b1/8/2P5/PP3PPP/3R2K1 w - - 0 1",
+          "question": "You play White, and the d-file is open. Does the back-rank mate work here?",
+          "trap": {
+            "line": [
+              "d1d8",
+              "g5d8"
+            ],
+            "note": "Two pieces guard d8: the rook on a8, and the bishop on g5 from far away. Either could take your rook."
+          }
+        },
+        {
+          "start": "3r2k1/pp3ppp/8/8/8/1P3N2/P4PPP/2B3K1 b - - 0 1",
+          "question": "You play Black. White's knight and bishop are both near the king. Does the back-rank mate work here?",
+          "win": {
+            "result": "checkmate",
+            "turns": 2,
+            "hint": "It does work. The knight can step in the way, but nothing protects it there.",
+            "note": "Checkmate. A piece that blocks only helps if something protects it."
+          }
+        },
+        {
+          "start": "6k1/p4pp1/7p/8/8/8/Pr3PPP/2R3K1 w - - 0 1",
+          "question": "You play White, and Black's back row is empty except for the king. Does the back-rank mate work here?",
+          "trap": {
+            "line": [
+              "c1c8",
+              "g8h7"
+            ],
+            "note": "The pawn on h6 left a gap. The king steps out to h7."
+          }
+        }
+      ],
+      "finish": "Two questions decide it. Can the king step out? Can anything take or block the rook?"
     }
   },
   {
@@ -381,6 +525,53 @@
         }
       ],
       "finish": "When a knight and queen aim at your cornered king, make room for it or remove the knight early."
+    },
+    "use": {
+      "intro": "A knight can finish off a king that is boxed in by its own pieces. Decide when the box is really closed.",
+      "chances": [
+        {
+          "start": "6k1/ppp2ppp/8/8/4n3/8/PP4PP/6RK b - - 0 1",
+          "question": "You play Black. White's king is in the corner beside its own rook. Does a smothered mate work here?",
+          "win": {
+            "result": "checkmate",
+            "turns": 1,
+            "hint": "It does work. The rook and both pawns take every square the king could use.",
+            "note": "Checkmate with a single knight. White's own pieces closed the box."
+          }
+        },
+        {
+          "start": "5r1k/ppp3pp/5n1N/8/8/1Q6/PP3PPP/6K1 w - - 0 1",
+          "question": "You play White, with the knight on h6. Black has a knight on f6. Does the smothered mate work here?",
+          "trap": {
+            "line": [
+              "b3g8",
+              "f6g8"
+            ],
+            "note": "Black's knight takes the queen, so the rook stays on f8, where it guards f7."
+          }
+        },
+        {
+          "start": "r3r2k/ppp3pp/7N/8/8/1Q6/PP3PPP/6K1 w - - 0 1",
+          "question": "You play White, with the knight on h6. Black has two rooks and no knight. Does the smothered mate work here?",
+          "win": {
+            "result": "checkmate",
+            "turns": 2,
+            "hint": "It does work. Offer the queen right next to the king. A rook has to take it.",
+            "note": "Checkmate. The rook that took your queen closed the king's last way out."
+          }
+        },
+        {
+          "start": "2r2rk1/pp3Npp/8/8/8/1Q6/PP3PPP/6K1 w - - 0 1",
+          "question": "You play White. Your knight stands between your queen and the king. Does the smothered mate work here?",
+          "win": {
+            "result": "checkmate",
+            "turns": 3,
+            "hint": "It does work. When the knight moves away with check, the queen checks as well.",
+            "note": "Checkmate. Double check, queen offer, knight. You played the whole pattern."
+          }
+        }
+      ],
+      "finish": "Make sure a rook, not a knight, has to take your queen. Then the box is closed."
     }
   },
   {
@@ -518,6 +709,66 @@
         }
       ],
       "finish": "Before you take a free queen, ask what it is trying to distract you from."
+    },
+    "use": {
+      "intro": "You play White each time. A bishop pins your knight to your queen. Decide whether you can move the knight anyway.",
+      "chances": [
+        {
+          "start": "rn1qkbnr/ppp2pp1/3p3p/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+          "question": "Black has just moved a pawn to h6. Can the pinned knight take on e5?",
+          "win": {
+            "result": "winsPieces",
+            "turns": 2,
+            "hint": "It does work. If Black takes your queen, you have a checkmate. If Black takes the knight, you take the bishop.",
+            "note": "You are a pawn ahead. If Black had taken your queen, your bishop would check on f7 and your knight would give checkmate on d5."
+          }
+        },
+        {
+          "start": "r2qkbnr/ppp2ppp/2np4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 2 5",
+          "question": "Black has a knight on c6 this time. Can the pinned knight take on e5?",
+          "trap": {
+            "line": [
+              "f3e5",
+              "c6e5"
+            ],
+            "note": "The knight on c6 takes yours and also protects the bishop on g4. You would lose a knight for a pawn."
+          }
+        },
+        {
+          "start": "rn1qkbnr/1pp2ppp/p2p4/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+          "question": "You moved the knight, and Black took your queen. Can you still win?",
+          "win": {
+            "result": "checkmate",
+            "turns": 2,
+            "hint": "Yes. Black's king is still in the middle, and your bishop and two knights are close to it.",
+            "note": "Checkmate with two knights and a bishop. Black won a queen and lost the game."
+          }
+        },
+        {
+          "start": "rn1qkb1r/ppp2ppp/3p1n2/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 5",
+          "question": "Black has a knight on f6 this time. Can the pinned knight take on e5?",
+          "trap": {
+            "line": [
+              "f3e5",
+              "d6e5",
+              "d1g4",
+              "f6g4"
+            ],
+            "note": "The knight on f6 protects the bishop on g4. After the pawn takes your knight, your queen can't safely take back."
+          }
+        },
+        {
+          "start": "rn1qkbnr/1pp2ppp/p2p4/4p2b/2B1P3/2N2N1P/PPPP1PP1/R1BQK2R w KQkq - 0 6",
+          "question": "You chased the bishop back to h5. Can the pinned knight take on e5?",
+          "win": {
+            "result": "winsPieces",
+            "turns": 2,
+            "hint": "It does work. On h5 the bishop has no protection, just as on g4.",
+            "note": "You are a pawn ahead again. The bishop on h5 was still unprotected."
+          }
+        }
+      ],
+      "finish": "Look at Black's knights first. If one of them guards the bishop or can take on e5, keep your knight at home."
     }
   },
   {
@@ -744,6 +995,56 @@
         }
       ],
       "finish": "Develop quickly, protect the center, and get your king to safety. That is the whole defense."
+    },
+    "use": {
+      "intro": "You play White each time. Morphy gave up his queen to pull the last guard away. See where that works.",
+      "chances": [
+        {
+          "start": "1r2kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1",
+          "question": "Black's rook stands on b8, guarded by a knight. Does Morphy's queen offer work here?",
+          "win": {
+            "result": "checkmate",
+            "turns": 2,
+            "hint": "It does work. Take the rook. When the knight takes back, it leaves the d-file open.",
+            "note": "Checkmate. The knight had to leave d7, and your rook came straight down the file."
+          }
+        },
+        {
+          "start": "1r2k2r/p2nbppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1",
+          "question": "Black's bishop has moved to e7. Does Morphy's queen offer work here?",
+          "trap": {
+            "line": [
+              "b3b8",
+              "d7b8",
+              "d1d8",
+              "e7d8"
+            ],
+            "note": "The bishop on e7 guards d8 and blocks your own bishop. It would take your rook."
+          }
+        },
+        {
+          "start": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+          "question": "Black has just taken your knight. Your queen and rook share the d-file. Is there a queen offer that works?",
+          "win": {
+            "result": "checkmate",
+            "turns": 3,
+            "hint": "There is. Offer the queen on d8. The king must take it, and then your bishop and rook attack together.",
+            "note": "Checkmate. The queen pulled the king onto d8, and the double check did the rest."
+          }
+        },
+        {
+          "start": "r3k2r/pp2qppp/2p1bn2/4p1B1/2B1P3/1QN5/PPP2PPP/2KR3R w kq - 0 12",
+          "question": "All of Black's pieces are out. Can your rook give checkmate on d8?",
+          "trap": {
+            "line": [
+              "d1d8",
+              "a8d8"
+            ],
+            "note": "The rook on a8 and the queen on e7 both guard d8. When every piece is out, there are plenty of guards."
+          }
+        }
+      ],
+      "finish": "Giving up the queen works when it pulls away the last guard, or pulls the king into the open. Check that no other piece can step in."
     }
   },
   {
@@ -837,6 +1138,58 @@
         }
       ],
       "finish": "Pieces with empty squares behind them are what make double jumps possible. Keep the gaps closed."
+    },
+    "use": {
+      "intro": "You play Dark each time. Some of these offers win a piece, and some lose more than they take.",
+      "chances": [
+        {
+          "start": "B:W13,14,22,27,28:B1,5,6,16,19,20",
+          "question": "Is there a shot here?",
+          "win": {
+            "result": "winsPieces",
+            "turns": 2,
+            "hint": "There is. Offer the piece on 6. Light's forced jump lands right in front of your piece on 1.",
+            "note": "Three jumps in one turn. You gave one piece and took three."
+          }
+        },
+        {
+          "start": "B:W14,17,20,23,24,29:B1,5,8,11,15,16",
+          "question": "You could offer the piece on 15 and then jump two. Is it a good shot?",
+          "trap": {
+            "line": [
+              "15-19",
+              "24x15",
+              "11x18x27",
+              "20x11x4"
+            ],
+            "note": "You would take two pieces, but you'd leave two of your own open. Light takes both and gets a king."
+          }
+        },
+        {
+          "start": "B:W17,20,22,24,29,32:B5,6,10,12,15,23",
+          "question": "Is there a shot here?",
+          "win": {
+            "result": "winsPieces",
+            "turns": 2,
+            "hint": "There is. Offer the piece on 15. Light's forced jump puts a piece right in front of yours on 10.",
+            "note": "One piece given, two taken. Your jumping piece passed right through Light's side."
+          }
+        },
+        {
+          "start": "B:W15,18,23,28,30:B6,7,8,14,17",
+          "question": "You could offer the piece on 7 and then jump two. Is it a good shot?",
+          "trap": {
+            "line": [
+              "7-10",
+              "18x9x2",
+              "10x19x26",
+              "30x23"
+            ],
+            "note": "Light's forced jump takes two of yours, not one, and gets a king. Then Light takes your jumper as well."
+          }
+        }
+      ],
+      "finish": "Before you offer a piece, count every jump, including the ones Light makes after yours."
     }
   },
   {
@@ -921,6 +1274,61 @@
         }
       ],
       "finish": "Before taking or allowing a jump, picture where the jumping piece will land."
+    },
+    "use": {
+      "intro": "You play Light each time. Each trap costs two pieces, so be sure the big jump at the end is worth it.",
+      "chances": [
+        {
+          "start": "W:W18,25,30:B4,9,10,17",
+          "question": "You have only three pieces. Can you set a trap that comes out ahead?",
+          "win": {
+            "result": "winsPieces",
+            "turns": 3,
+            "hint": "You can. Offer the piece on 18 first, then the one on 25.",
+            "note": "Three jumps in one turn. You gave two pieces and took three."
+          }
+        },
+        {
+          "start": "W:W18,25,26,30:B9,10,17,21",
+          "question": "You could offer the pieces on 18 and 26 and then jump two. Does the trap come out ahead?",
+          "trap": {
+            "line": [
+              "18-15",
+              "10x19",
+              "26-22",
+              "17x26",
+              "30x23x16",
+              "21x30"
+            ],
+            "note": "You would give two and take two, but the piece on 21 then jumps yours on 25 and becomes a king."
+          }
+        },
+        {
+          "start": "W:W19,21,27,28,31:B9,11,12,14,20",
+          "question": "Can you set a trap that comes out ahead here?",
+          "win": {
+            "result": "winsPieces",
+            "turns": 3,
+            "hint": "You can. Offer the piece on 19 first, then the one on 27.",
+            "note": "Three jumps in one turn. Every Dark reply was forced."
+          }
+        },
+        {
+          "start": "W:W20,21,23,24,27:B4,10,14,15,17",
+          "question": "You could offer the pieces on 24 and 23 and then jump two. Does the trap come out ahead?",
+          "trap": {
+            "line": [
+              "24-19",
+              "15x24x31",
+              "23-18",
+              "14x23",
+              "21x14x7"
+            ],
+            "note": "Dark's first jump takes two pieces and gets a king. You would give three and take only two."
+          }
+        }
+      ],
+      "finish": "Follow every forced jump to the very end. If you can't see the end, don't start."
     }
   },
   {
@@ -1022,6 +1430,55 @@
         }
       ],
       "finish": "A piece that breaks through becomes a king, so stop runners while they are still in the middle of the board."
+    },
+    "use": {
+      "intro": "You play Light each time. A guard that has to jump leaves a hole. Check that no other guard can fill it.",
+      "chances": [
+        {
+          "start": "W:W11,12,14,18,28:B3,5,6,17,22",
+          "question": "One guard is left on Dark's back row, on 3. Can you break through?",
+          "win": {
+            "result": "crowned",
+            "turns": 3,
+            "hint": "You can. Offer the piece on 11 to the guard. Your piece on 14 is ready to jump back.",
+            "note": "You have a king. The guard had to jump, and nobody was left at home."
+          }
+        },
+        {
+          "start": "W:W12,16,20,29:B2,4,9,23",
+          "question": "Two guards are at home, on 2 and 4. Can you break through by offering the piece on 12?",
+          "trap": {
+            "line": [
+              "12-8",
+              "4x11",
+              "16x7",
+              "2x11"
+            ],
+            "note": "The guard on 2 jumps your piece before it can get through. You would give two and take one."
+          }
+        },
+        {
+          "start": "W:W14,16,21,28:B5,7,10,18",
+          "question": "Nobody is home, but two Dark pieces stand in your way. Can you break through?",
+          "win": {
+            "result": "crowned",
+            "turns": 3,
+            "hint": "You can. Offer the piece on 16. The jump pulls the piece on 7 aside.",
+            "note": "You have a king. With nobody at home, one offer was enough."
+          }
+        },
+        {
+          "start": "W:W17,19,32:B11,13,20",
+          "question": "You have three pieces each, and Dark is attacking yours on 17. Can you still break through?",
+          "win": {
+            "result": "crowned",
+            "turns": 3,
+            "hint": "You can. Leave the piece on 17 and offer the one on 19 as well. Dark can only jump one way.",
+            "note": "You have a king. You let one piece go, because the other was racing home."
+          }
+        }
+      ],
+      "finish": "Look at the back row before you offer anything. A second guard two squares away usually closes the hole."
     }
   },
   {
@@ -1114,6 +1571,58 @@
         }
       ],
       "finish": "Move your other pieces first. Leave the back row only when you have a clear reason."
+    },
+    "use": {
+      "intro": "You play Dark each time. A runner is close to your back row. Decide whether stepping up will catch it.",
+      "chances": [
+        {
+          "start": "B:W10,21,23,24,30:B1,2,3,8,12",
+          "question": "A runner is on 10. Can your back row catch it?",
+          "win": {
+            "result": "winsPieces",
+            "turns": 2,
+            "hint": "It can. Step up with one guard and let another wait. Watch where the runner can go.",
+            "note": "Caught. One guard attacked, and the other was waiting at home."
+          }
+        },
+        {
+          "start": "B:W9,19,29:B1,3,11",
+          "question": "A runner is on 9, and nobody is home on 2. Can the guard on 1 catch it?",
+          "trap": {
+            "line": [
+              "1-5",
+              "9-6",
+              "3-8",
+              "6-2"
+            ],
+            "note": "The runner slips to 6 and then to the empty square 2, where it becomes a king. A second guard on 2 would have caught it."
+          }
+        },
+        {
+          "start": "B:W9,16,22,31:B1,2,3,19",
+          "question": "A runner is on 9 again, and now 2 is guarded. Can your back row catch it?",
+          "win": {
+            "result": "winsPieces",
+            "turns": 2,
+            "hint": "It can. Step up from 1 and attack the runner. If it slips to 6, the guard on 2 is waiting.",
+            "note": "Caught. The guard on 2 made the difference."
+          }
+        },
+        {
+          "start": "B:W10,18,23,25:B1,2,5,13",
+          "question": "A runner is on 10, and nobody is home on 3. Can the guard on 2 catch it?",
+          "trap": {
+            "line": [
+              "2-6",
+              "10-7",
+              "5-9",
+              "7-3"
+            ],
+            "note": "The runner slips to 7 and then to the empty square 3, where it becomes a king."
+          }
+        }
+      ],
+      "finish": "Stepping up catches a runner only when another guard covers the square it runs to."
     }
   },
   {
@@ -1220,6 +1729,54 @@
         }
       ],
       "finish": "One king against one is usually a draw. Trade or catch the last ordinary piece while you can."
+    },
+    "use": {
+      "intro": "You play Light with two kings against one. It is your move each time. See whether you can close the net.",
+      "chances": [
+        {
+          "start": "W:WK4,K23:BK25",
+          "question": "Dark's king is near the edge. Can you catch it within three moves?",
+          "win": {
+            "result": "winsGame",
+            "turns": 3,
+            "hint": "You can. Keep your near king close, and shut the way back to the middle.",
+            "note": "You win. The lone king ran out of safe squares at the edge."
+          }
+        },
+        {
+          "start": "W:WK14,K23:BK18",
+          "question": "Dark's king stands between your two kings. Can you save them both?",
+          "trap": {
+            "line": [
+              "14-9",
+              "18x27"
+            ],
+            "note": "Dark attacks both kings, and you can move only one. You will lose the other."
+          }
+        },
+        {
+          "start": "W:WK1,K9:BK21",
+          "question": "Dark's king has reached the edge. Can you catch it within four moves?",
+          "win": {
+            "result": "winsGame",
+            "turns": 4,
+            "hint": "You can. Bring your near king toward the middle to cut it off.",
+            "note": "You win. Your king and the edge of the board closed the net together."
+          }
+        },
+        {
+          "start": "W:WK3,K12:BK11",
+          "question": "Nothing is attacked yet, but it is your move. Can you keep both kings?",
+          "trap": {
+            "line": [
+              "3-8",
+              "11x4"
+            ],
+            "note": "Every move you have puts a king where Dark can jump it. With Dark to move, you would be safe."
+          }
+        }
+      ],
+      "finish": "Keep your kings apart from the lone king until the net is ready, and never let it stand between them with its move to come."
     }
   }
 ]

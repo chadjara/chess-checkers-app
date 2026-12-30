@@ -3,7 +3,7 @@ import SwiftUI
 /// A complete look: a board, a style of pieces, and colors for the app around
 /// them. Boards and pieces can also be mixed.
 enum Skin: String, CaseIterable, Identifiable, Sendable {
-    case heather, walnut, marble, glacier, atelier, ink, neon, clockwork
+    case heather, retro, futuristic, bricks, walnut, marble, glacier, atelier, ink, neon, clockwork
 
     /// The app's colors and board that go with a skin.
     struct Look {
@@ -21,6 +21,9 @@ enum Skin: String, CaseIterable, Identifiable, Sendable {
     var title: String {
         switch self {
         case .heather: String(localized: "Heather")
+        case .retro: String(localized: "Retro")
+        case .futuristic: String(localized: "Futuristic")
+        case .bricks: String(localized: "Bricks")
         case .walnut: String(localized: "Grand Walnut")
         case .marble: String(localized: "Marble & Gold")
         case .glacier: String(localized: "Glacier")
@@ -34,6 +37,9 @@ enum Skin: String, CaseIterable, Identifiable, Sendable {
     var detail: String {
         switch self {
         case .heather: String(localized: "The original, soft and clear")
+        case .retro: String(localized: "Pixels from the old family computer")
+        case .futuristic: String(localized: "Hovering pieces with strips of light")
+        case .bricks: String(localized: "Snapped together, stud by stud")
         case .walnut: String(localized: "Turned wood, like a tournament set")
         case .marble: String(localized: "Veined stone with gilded columns")
         case .glacier: String(localized: "Smooth, polished glass")
@@ -47,6 +53,9 @@ enum Skin: String, CaseIterable, Identifiable, Sendable {
     var pieceSet: PieceSet {
         switch self {
         case .heather: .heather
+        case .retro: .retro
+        case .futuristic: .futuristic
+        case .bricks: .bricks
         case .walnut: .walnut
         case .marble: .marble
         case .glacier: .glacier

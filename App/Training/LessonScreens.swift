@@ -81,6 +81,7 @@ struct LearnScreen<Position: CoachedPosition>: View {
 /// The defending side of a famous play.
 struct StopScreen<Position: CoachedPosition>: View {
     @State var session: StopSession<Position>
+    let openUse: () -> Void
 
     @Environment(\.dismiss) private var dismiss
 
@@ -133,11 +134,15 @@ struct StopScreen<Position: CoachedPosition>: View {
             PanelText(
                 title: String(localized: "Lesson learned"), text: session.lesson.stop.finish,
                 symbol: "checkmark.seal.fill")
-            Button("Done") { dismiss() }
+            Button("Now use it", systemImage: "bolt", action: openUse)
                 .prominentButton()
                 .controlSize(.large)
-            Button("Start over") { session.startOver() }
-                .buttonStyle(.bordered)
+                .accessibilityIdentifier("open-use")
+            HStack {
+                Button("Start over") { session.startOver() }
+                Button("Done") { dismiss() }
+            }
+            .buttonStyle(.bordered)
         }
     }
 }

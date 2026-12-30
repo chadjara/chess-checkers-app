@@ -39,14 +39,18 @@ struct Theme: Sendable {
         var lineWidth: Double
         var shading: Shading
         var shine: Color
+        var shade: Color
         var glow: Color?
         /// How dark the shadow under the piece is, from 0 to 1.
         var shadow: Double
+        /// Keeps the outline as sharp as the drawing's own corners.
+        var hasSquareCorners: Bool
 
         init(
             fill: [UInt32], outline: UInt32, line: UInt32, accent: [UInt32],
             outlineWidth: Double, lineWidth: Double, shading: Shading,
-            shine: Color = .clear, glow: Color? = nil, shadow: Double = 0
+            shine: Color = .clear, shade: Color = .clear, glow: Color? = nil, shadow: Double = 0,
+            hasSquareCorners: Bool = false
         ) {
             self.fill = fill.map { Color(hex: $0) }
             self.outline = Color(hex: outline)
@@ -56,8 +60,10 @@ struct Theme: Sendable {
             self.lineWidth = lineWidth
             self.shading = shading
             self.shine = shine
+            self.shade = shade
             self.glow = glow
             self.shadow = shadow
+            self.hasSquareCorners = hasSquareCorners
         }
     }
 

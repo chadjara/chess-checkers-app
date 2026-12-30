@@ -135,6 +135,178 @@ struct LearningTests {
         }
     }
 
+    // MARK: Use it
+
+    @Test(arguments: LearningLibrary.lessons)
+    func chancesAreMixedAndNew(_ lesson: Lesson) {
+        let chances = lesson.use.chances
+        #expect(chances.count >= 4)
+        #expect(chances.count { $0.works } >= 2)
+        #expect(chances.count { $0.trap != nil } >= 1)
+        #expect(chances.allSatisfy { ($0.win == nil) != ($0.trap == nil) })
+        let seen = LearningLibrary.lessons.flatMap {
+            $0.learn.rounds.compactMap(\.start) + $0.stop.stages.compactMap(\.start)
+        } + LearningLibrary.puzzles.map(\.start)
+        #expect(Set(seen).isDisjoint(with: chances.map(\.start)))
+        #expect(Set(LearningLibrary.lessons.flatMap(\.use.chances).map(\.start)).count
+            == LearningLibrary.lessons.reduce(0) { $0 + $1.use.chances.count })
+    }
+
+    @Test(arguments: chessLessons)
+    func chessChancesWinAgainstEveryDefense(_ lesson: Lesson) throws {
+        for chance in lesson.use.chances {
+            guard let win = chance.win else { continue }
+            let start = try ChessPosition(notation: chance.start)
+            let side = start.sideToMove
+            #expect(win.result == .checkmate || lesson.id == "legals-mate")
+            if win.result == .checkmate {
+                #expect(!start.canForceMate(within: win.turns - 1))
+            }
+            #expect(Contest(win, from: start).winningMoves(in: start).count == 1)
+            try playOut(win, from: start) { end in
+                if win.result == .checkmate {
+                    #expect(end.outcome(repetitions: 1) == .win(side, .checkmate))
+                } else {
+                    #expect(material(end, side) >= material(start, side) + 100)
+                }
+            }
+        }
+    }
+
+    @Test(arguments: checkersLessons)
+    func checkersChancesWinAgainstEveryDefense(_ lesson: Lesson) throws {
+        for chance in lesson.use.chances {
+            guard let win = chance.win else { continue }
+            let start = try CheckersPosition(notation: chance.start)
+            let side = start.sideToMove
+            func kings(_ position: CheckersPosition) -> Int {
+                (position.pieces(of: side) & position.kings).nonzeroBitCount
+            }
+            let target = start.securedLead(within: win.turns * 2 - 1)
+            #expect(target > start.materialLead)
+            // The gain lasts.
+            #expect(start.securedLead(within: win.turns * 2 + 3) > start.materialLead)
+            if win.result == .winsGame {
+                #expect(target == CheckersPosition.wonGame)
+                #expect(start.securedLead(within: win.turns * 2 - 3) < target)
+            } else {
+                #expect(Contest(win, from: start).winningMoves(in: start).count == 1)
+            }
+            try playOut(win, from: start) { end in
+                switch win.result {
+                case .winsPieces: #expect(-end.materialLead > start.materialLead)
+                case .crowned: #expect(kings(end) > kings(start))
+                case .winsGame: #expect(end.outcome(repetitions: 1) == .win(side, .noLegalMoves))
+                case .checkmate: Issue.record("There is no checkmate in checkers")
+                }
+            }
+        }
+    }
+
+    @Test(arguments: chessLessons)
+    func chessTrapsFail(_ lesson: Lesson) throws {
+        for chance in lesson.use.chances {
+            guard let trap = chance.trap else { continue }
+            let start = try ChessPosition(notation: chance.start)
+            let side = start.sideToMove
+            #expect(!start.canForceMate(within: 2))
+            let end = try follow(trap.line, from: start)
+            // The line ends with an answer that leaves the player no better off.
+            #expect(trap.line.count.isMultiple(of: 2))
+            #expect(material(end, side) <= material(start, side))
+            #expect(!end.canForceMate(within: 2))
+            // The tempting move doesn't win anything in another way.
+            let gain = Contest(Lesson.Win(result: .winsPieces, turns: 2, hint: "", note: ""), from: start)
+            #expect(!gain.winningMoves(in: start).contains { $0.notation == trap.line[0] })
+        }
+    }
+
+    @Test(arguments: checkersLessons)
+    func checkersTrapsFail(_ lesson: Lesson) throws {
+        for chance in lesson.use.chances {
+            guard let trap = chance.trap else { continue }
+            let start = try CheckersPosition(notation: chance.start)
+            let side = start.sideToMove
+            // Nothing else wins quickly either.
+            #expect(start.securedLead(within: 5) <= start.materialLead)
+            let end = try follow(trap.line, from: start)
+            let lead = end.sideToMove == side ? end.securedLead(within: 4) : -end.securedLead(within: 4)
+            #expect(lead < start.materialLead)
+        }
+    }
+
+    @Test func wordsAboutChancesAreTrue() throws {
+        func canJump(_ position: CheckersPosition) -> Bool { position.legalMoves().contains { $0.isJump } }
+        func alwaysLosesAPiece(_ position: CheckersPosition) -> Bool {
+            position.legalMoves().allSatisfy { canJump(position.applying($0)) }
+        }
+        let twoKings = try #require(Self.checkersLessons.last).use.chances
+        // "Every move you have puts a king where Dark can jump it. With Dark to move, you would be safe."
+        let still = try CheckersPosition(notation: twoKings[3].start)
+        #expect(alwaysLosesAPiece(still))
+        #expect(!canJump(still.withoutMoving))
+        // "Dark attacks both kings, and you can move only one."
+        let between = try CheckersPosition(notation: twoKings[1].start)
+        #expect(alwaysLosesAPiece(between))
+        let attacked = Set(between.withoutMoving.legalMoves().flatMap { $0.jumped })
+        #expect(attacked.count == 2)
+        // "Every Dark reply was forced."
+        let forced = LearningLibrary.lessons.flatMap(\.use.chances)
+            .filter { $0.win?.note.contains("reply was forced") == true }
+        #expect(forced.count == 1)
+        for chance in forced {
+            let win = try #require(chance.win)
+            var position = try CheckersPosition(notation: chance.start)
+            var contest = Contest(win, from: position)
+            for _ in 1..<win.turns {
+                position = position.applying(try #require(contest.winningMoves(in: position).first))
+                #expect(position.legalMoves().count == 1)
+                position = position.applying(position.legalMoves()[0])
+                contest.countTurn()
+            }
+        }
+    }
+
+    /// Tries every winning move against every defense, and the computer's own defense.
+    private func playOut<Position: CoachedPosition>(
+        _ win: Lesson.Win, from start: Position, check: (Position) -> Void
+    ) throws {
+        func visit(_ position: Position, _ contest: Contest<Position>) throws {
+            let moves = contest.winningMoves(in: position)
+            try #require(!moves.isEmpty, "No way to finish from \(position.notation)")
+            for move in moves {
+                let verdict = contest.verdict(on: move, in: position)
+                #expect(verdict.isAccepted)
+                let next = position.applying(move)
+                guard let reply = verdict.reply else {
+                    check(next)
+                    continue
+                }
+                #expect(next.legalMoves().contains(reply))
+                var rest = contest
+                rest.countTurn()
+                // In chess, a defense that gives up the queen can end somewhere else than ahead in
+                // material, so pieces are counted only against the computer's own choice.
+                let replies = win.result == .winsPieces && Position.kind == .chess ? [reply] : next.legalMoves()
+                for reply in replies where next.applying(reply).outcome(repetitions: 1) == nil {
+                    try visit(next.applying(reply), rest)
+                }
+            }
+            for move in position.legalMoves() where !moves.contains(move) {
+                let verdict = contest.verdict(on: move, in: position)
+                #expect(!verdict.isAccepted)
+                #expect(!verdict.explanation.isEmpty)
+            }
+        }
+        try visit(start, Contest(win, from: start))
+    }
+
+    private func follow<Position: GamePosition>(_ line: [String], from start: Position) throws -> Position {
+        try line.reduce(start) { position, text in
+            position.applying(try #require(position.legalMoves().first { $0.notation == text }, "\(text) is not legal"))
+        }
+    }
+
     // MARK: Puzzles
 
     @Test(arguments: GameKind.allCases)

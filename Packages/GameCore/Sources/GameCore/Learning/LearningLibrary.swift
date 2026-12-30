@@ -41,6 +41,7 @@ public struct LearningProgress: Codable, Equatable, Sendable {
     public static func key(_ guide: Guide) -> String { "guide:\(guide.id)" }
     public static func key(learn lesson: Lesson) -> String { "learn:\(lesson.id)" }
     public static func key(stop lesson: Lesson) -> String { "stop:\(lesson.id)" }
+    public static func key(use lesson: Lesson) -> String { "use:\(lesson.id)" }
     public static func key(_ puzzle: Puzzle) -> String { "puzzle:\(puzzle.id)" }
 
     public func contains(_ key: String) -> Bool { finished.contains(key) }

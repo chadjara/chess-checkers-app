@@ -44,13 +44,16 @@ struct PieceView: View {
         // Outlining every part first leaves one clean edge around the whole piece.
         for layer in layers where layer.role == .body {
             context.stroke(
-                layer.path, style.outline, StrokeStyle(lineWidth: style.outlineWidth, lineJoin: .round))
+                layer.path, style.outline,
+                StrokeStyle(lineWidth: style.outlineWidth, lineJoin: style.hasSquareCorners ? .miter : .round))
         }
         for layer in layers {
             switch layer.role {
             case .body: context.fill(layer.path, style.fill, from: start, to: end)
             case .accent: context.fill(layer.path, style.accent, from: start, to: end)
             case .shine: context.fill(layer.path, [style.shine], from: start, to: end)
+            case .shade: context.fill(layer.path, [style.shade], from: start, to: end)
+            case .ink: context.fill(layer.path, [style.line], from: start, to: end)
             case .line:
                 context.stroke(
                     layer.path, style.line,

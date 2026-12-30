@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The training ground: famous plays, each taught from both sides.
 struct TrainingView: View {
-    enum Part: Hashable { case learn, stop }
+    enum Part: Hashable { case learn, stop, use }
 
     let open: (Lesson, Part) -> Void
 
@@ -14,7 +14,7 @@ struct TrainingView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                Text("Learn to pull off a famous play, then learn to stop it when someone tries it on you.")
+                Text("Learn to pull off a famous play, learn to stop it, then use it in positions you haven't seen.")
                     .foregroundStyle(.secondary)
                 ForEach(GameKind.allCases, id: \.self) { kind in
                     VStack(alignment: .leading, spacing: 14) {
@@ -61,6 +61,7 @@ struct TrainingView: View {
     private func buttons(_ lesson: Lesson) -> some View {
         button("Pull it off", "play", lesson, .learn, isDone: progress.contains(LearningProgress.key(learn: lesson)))
         button("Stop it", "shield", lesson, .stop, isDone: progress.contains(LearningProgress.key(stop: lesson)))
+        button("Use it", "bolt", lesson, .use, isDone: progress.contains(LearningProgress.key(use: lesson)))
     }
 
     private func button(
@@ -75,6 +76,6 @@ struct TrainingView: View {
         .controlSize(.large)
         .accessibilityHint(Text(lesson.title))
         .accessibilityValue(isDone ? Text("Finished") : Text(verbatim: ""))
-        .accessibilityIdentifier("\(part == .learn ? "learn" : "stop")-\(lesson.id)")
+        .accessibilityIdentifier("\(part)-\(lesson.id)")
     }
 }

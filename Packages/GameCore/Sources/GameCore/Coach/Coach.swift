@@ -19,6 +19,17 @@ public protocol CoachedPosition: EnginePosition {
 
     /// The clearest problem with a move, or nil if none stands out.
     func drawback(of move: Move) -> Drawback<Move>?
+
+    /// What `seeking` this result can be worth to the player to move, within
+    /// this many of their own turns. The scale is private to each game.
+    func prospect(seeking result: Lesson.Result, within turns: Int) -> Int
+
+    /// Whether this move still leads to `target` within this many turns, against any defense.
+    func reaches(_ target: Int, seeking result: Lesson.Result, by move: Move, within turns: Int) -> Bool
+
+    /// The defense that holds out longest against a player who has this many
+    /// turns left. Returns nil if there is no legal move.
+    func toughestReply(to result: Lesson.Result, within turns: Int) -> Move?
 }
 
 public enum Coach {
