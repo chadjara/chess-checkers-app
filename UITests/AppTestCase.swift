@@ -12,7 +12,7 @@ class AppTestCase: XCTestCase {
 
     override func tearDown() async throws {
         // Show what was on screen when a check failed.
-        guard testRun?.hasSucceeded == false else { return }
+        guard let testRun, testRun.totalFailureCount > 0 else { return }
         try screenshot("failed-" + name.filter { $0.isLetter || $0.isNumber })
     }
 

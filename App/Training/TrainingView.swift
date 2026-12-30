@@ -11,6 +11,7 @@ struct TrainingView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.featureAccess) private var access
     @Environment(ProgressTracker.self) private var progress
+    @ScaledMetric(relativeTo: .body) private var symbolHeight = 22
 
     var body: some View {
         ScrollView {
@@ -74,6 +75,8 @@ struct TrainingView: View {
             VStack(spacing: 4) {
                 Image(systemName: isDone ? "checkmark.circle.fill" : symbol)
                     .font(.body.weight(.semibold))
+                    // The symbols differ in height, but the tiles must not.
+                    .frame(height: symbolHeight)
                     .accessibilityHidden(true)
                 Text(title)
                     .font(.subheadline.weight(.medium))
@@ -94,11 +97,11 @@ private struct TileButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .foregroundStyle(theme.accent)
+            .foregroundStyle(theme.tint)
             .padding(.horizontal, 6)
             .padding(.vertical, 10)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(theme.accent.opacity(configuration.isPressed ? 0.28 : 0.14), in: .rect(cornerRadius: 12))
+            .background(theme.tint.opacity(configuration.isPressed ? 0.28 : 0.14), in: .rect(cornerRadius: 12))
             .contentShape(.rect(cornerRadius: 12))
     }
 }

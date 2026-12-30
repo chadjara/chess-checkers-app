@@ -235,7 +235,7 @@ struct SquareView: View {
 
     private func label(_ text: String, size: CGFloat, alignment: Alignment) -> some View {
         Text(text)
-            .font(.system(size: size * 0.16, weight: .semibold))
+            .font(.system(size: size * 0.15, weight: .semibold))
             .foregroundStyle(isDark ? theme.board.darkSquareLabel : theme.board.lightSquareLabel)
             .padding(.vertical, size * 0.04)
             // Close to the edge, where even the widest pieces leave room.

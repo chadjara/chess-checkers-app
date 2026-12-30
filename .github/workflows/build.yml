@@ -126,10 +126,18 @@ jobs:
           set -o pipefail
           status=0
           attempt() {
+            : > last.log
+            # Give up on a machine that has not begun any test after 15 minutes.
+            (sleep 900; grep -q "Test Case.*started" last.log || pkill -f "xcodebuild test-without-building") \
+              > /dev/null 2>&1 &
+            local watcher=$! result=0
             TEST_RUNNER_SCREENSHOT_DIR="$RESULTS" xcodebuild test-without-building \
               -project ChessCheckers.xcodeproj -scheme ChessCheckers -derivedDataPath build \
               -destination "id=$device" -collect-test-diagnostics never "$@" \
-              2>&1 | tee last.log | tee -a test.log | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST"
+              2>&1 | tee last.log | tee -a test.log | grep -E "error:|Test Case.*(passed|failed)|\*\* TEST" || result=$?
+            pkill -P $watcher || true
+            kill $watcher 2>/dev/null || true
+            return $result
           }
           run() {
             xcrun simctl ui "$device" appearance "$1"; shift
