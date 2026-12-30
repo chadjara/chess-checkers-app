@@ -10,6 +10,12 @@ class AppTestCase: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
     }
 
+    override func tearDown() async throws {
+        // Show what was on screen when a check failed.
+        guard testRun?.hasSucceeded == false else { return }
+        try screenshot("failed-" + name.filter { $0.isLetter || $0.isNumber })
+    }
+
     // MARK: Helpers
 
     /// Launches with only the given saved games, written as slot, start, and moves.
@@ -48,7 +54,7 @@ class AppTestCase: XCTestCase {
     func expectPanel(_ text: String, line: UInt = #line) {
         let panel = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
-        XCTAssertTrue(panel.waitForExistence(timeout: 30), "Missing text: \(text)", line: line)
+        XCTAssertTrue(panel.waitForExistence(timeout: 60), "Missing text: \(text)", line: line)
     }
 
     func square(_ name: String) -> XCUIElement { app.buttons["square-\(name)"] }

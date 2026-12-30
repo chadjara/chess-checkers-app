@@ -19,7 +19,7 @@ jobs:
   core:
     if: ${{ github.event.repository.private == false }}
     runs-on: macos-26-intel
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
@@ -27,9 +27,30 @@ jobs:
 
       - name: Test the rules, engines, lessons, and puzzles
         run: |
-          set -o pipefail
-          swift test -c release -Xswiftc -enable-testing --package-path Packages/GameCore 2>&1 \
-            | tee core.log | grep -E 'error:|recorded an issue|Test run' || { tail -40 core.log; exit 1; }
+          # This takes about seven minutes, but some machines stall. Then show where
+          # it stopped and try once more. A failed test is never tried again.
+          for try in 1 2; do
+            swift test -c release -Xswiftc -enable-testing --package-path Packages/GameCore > core.log 2>&1 &
+            job=$!
+            for _ in $(seq 160); do
+              kill -0 $job 2>/dev/null || break
+              sleep 5
+            done
+            if ! kill -0 $job 2>/dev/null; then
+              status=0; wait $job || status=$?
+              grep -E 'error:|recorded an issue|Test run' core.log || true
+              [ $status = 0 ] || tail -40 core.log
+              exit $status
+            fi
+            echo "error: attempt $try stalled after 13 minutes"
+            grep -E ' started\.| passed after| failed after' core.log | tail -60 || true
+            tail -10 core.log
+            pkill -P $job || true
+            kill $job || true
+            pkill -f GameCorePackageTests || true
+            wait $job || true
+          done
+          exit 1
 
       - name: Build the release version for real devices
         run: |

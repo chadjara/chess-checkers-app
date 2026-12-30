@@ -8,6 +8,7 @@ struct TrainingView: View {
     let open: (Lesson, Part) -> Void
 
     @Environment(\.theme) private var theme
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.featureAccess) private var access
     @Environment(ProgressTracker.self) private var progress
 
@@ -47,10 +48,10 @@ struct TrainingView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)
-            ViewThatFits(in: .horizontal) {
-                HStack { buttons(lesson) }
-                VStack(alignment: .leading) { buttons(lesson) }
-            }
+            // Side by side, unless the text is very large.
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+            layout { buttons(lesson) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(16)
@@ -70,12 +71,34 @@ struct TrainingView: View {
         Button {
             open(lesson, part)
         } label: {
-            Label(title, systemImage: isDone ? "checkmark.circle.fill" : symbol)
+            VStack(spacing: 4) {
+                Image(systemName: isDone ? "checkmark.circle.fill" : symbol)
+                    .font(.body.weight(.semibold))
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.subheadline.weight(.medium))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
         }
-        .buttonStyle(.bordered)
-        .controlSize(.large)
+        .buttonStyle(TileButtonStyle())
         .accessibilityHint(Text(lesson.title))
         .accessibilityValue(isDone ? Text("Finished") : Text(verbatim: ""))
         .accessibilityIdentifier("\(part)-\(lesson.id)")
+    }
+}
+
+/// A wide, softly tinted tile. Tiles in a row share the space evenly.
+private struct TileButtonStyle: ButtonStyle {
+    @Environment(\.theme) private var theme
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(theme.accent)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(theme.accent.opacity(configuration.isPressed ? 0.28 : 0.14), in: .rect(cornerRadius: 12))
+            .contentShape(.rect(cornerRadius: 12))
     }
 }

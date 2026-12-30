@@ -37,7 +37,7 @@ struct UseScreen<Position: CoachedPosition>: View {
         case .play:
             if let name = session.replyName {
                 PanelText(
-                    title: String(localized: "The computer played \(name)"), text: goal, symbol: "arrow.uturn.forward")
+                    title: String(localized: "The computer played: \(name)"), text: goal, symbol: "arrow.uturn.forward")
             } else if session.wasRight {
                 PanelText(title: String(localized: "Right, it works"), text: goal, symbol: "checkmark.circle.fill")
             } else if let win = session.chance.win {
